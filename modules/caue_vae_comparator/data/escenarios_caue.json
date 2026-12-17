@@ -1,0 +1,149 @@
+{
+  "mode": "CAUE",
+  "global_tea": 0.35,
+  "alternatives": [
+    {
+      "id": "alt_epson",
+      "nombre": "Impresora Epson",
+      "vida_util": 5,
+      "inversion_inicial": 7850000.0,
+      "valor_salvamento": 0.0,
+      "tea": 0.35,
+      "usar_tea_global": true,
+      "flujos": [
+        {
+          "concepto": "Energía eléctrica",
+          "tipo_flujo": "Costo Operativo",
+          "importe": 55000.0,
+          "unidad": "Mensual",
+          "dias_custom": 30,
+          "anio_puntual": 1,
+          "gradiente_tipo": "Ninguno",
+          "gradiente_val": 0.0
+        },
+        {
+          "concepto": "Mantenimiento",
+          "tipo_flujo": "Costo Operativo",
+          "importe": 95000.0,
+          "unidad": "Trimestral",
+          "dias_custom": 90,
+          "anio_puntual": 1,
+          "gradiente_tipo": "Ninguno",
+          "gradiente_val": 0.0
+        },
+        {
+          "concepto": "Repuestos mayores",
+          "tipo_flujo": "Costo Operativo",
+          "importe": 250000.0,
+          "unidad": "Otro (días)",
+          "dias_custom": 550,
+          "anio_puntual": 1,
+          "gradiente_tipo": "Ninguno",
+          "gradiente_val": 0.0
+        }
+      ]
+    },
+    {
+      "id": "alt_calibradora",
+      "nombre": "Calibradora Doble",
+      "vida_util": 10,
+      "inversion_inicial": 25000000.0,
+      "valor_salvamento": 0.0,
+      "tea": 0.35,
+      "usar_tea_global": true,
+      "flujos": [
+        {
+          "concepto": "Mantenimiento",
+          "tipo_flujo": "Costo Operativo",
+          "importe": 100000.0,
+          "unidad": "Mensual",
+          "dias_custom": 30,
+          "anio_puntual": 1,
+          "gradiente_tipo": "Ninguno",
+          "gradiente_val": 0.0
+        },
+        {
+          "concepto": "Repuesto especializado",
+          "tipo_flujo": "Costo Operativo",
+          "importe": 1000000.0,
+          "unidad": "Otro (días)",
+          "dias_custom": 720,
+          "anio_puntual": 1,
+          "gradiente_tipo": "Ninguno",
+          "gradiente_val": 0.0
+        },
+        {
+          "concepto": "Energía eléctrica",
+          "tipo_flujo": "Costo Operativo",
+          "importe": 25000.0,
+          "unidad": "Mensual",
+          "dias_custom": 30,
+          "anio_puntual": 1,
+          "gradiente_tipo": "Ninguno",
+          "gradiente_val": 0.0
+        }
+      ]
+    },
+    {
+      "id": "alt_camion",
+      "nombre": "Camión Industrial",
+      "vida_util": 15,
+      "inversion_inicial": 350000000.0,
+      "valor_salvamento": 35000000.0,
+      "tea": 0.35,
+      "usar_tea_global": true,
+      "flujos": [
+        {
+          "concepto": "Combustible",
+          "tipo_flujo": "Costo Operativo",
+          "importe": 25000.0,
+          "unidad": "Semanal",
+          "dias_custom": 7,
+          "anio_puntual": 1,
+          "gradiente_tipo": "Ninguno",
+          "gradiente_val": 0.0
+        },
+        {
+          "concepto": "Repuestos",
+          "tipo_flujo": "Costo Operativo",
+          "importe": 1000000.0,
+          "unidad": "Otro (días)",
+          "dias_custom": 500,
+          "anio_puntual": 1,
+          "gradiente_tipo": "Ninguno",
+          "gradiente_val": 0.0
+        },
+        {
+          "concepto": "Mantenimiento",
+          "tipo_flujo": "Costo Operativo",
+          "importe": 2500000.0,
+          "unidad": "Trimestral",
+          "dias_custom": 90,
+          "anio_puntual": 1,
+          "gradiente_tipo": "Ninguno",
+          "gradiente_val": 0.0
+        },
+        {
+          "concepto": "Operario",
+          "tipo_flujo": "Costo Operativo",
+          "importe": 2500000.0,
+          "unidad": "Mensual",
+          "dias_custom": 30,
+          "anio_puntual": 1,
+          "gradiente_tipo": "Ninguno",
+          "gradiente_val": 0.0
+        },
+        {
+          "concepto": "Reinversión Overhaul",
+          "tipo_flujo": "Reinversión",
+          "importe": 120000000.0,
+          "unidad": "Puntual (Año)",
+          "dias_custom": 360,
+          "anio_puntual": 8,
+          "gradiente_tipo": "Ninguno",
+          "gradiente_val": 0.0
+        }
+      ]
+    }
+  ]
+}

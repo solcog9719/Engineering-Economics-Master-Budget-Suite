@@ -1,0 +1,6331 @@
+{
+  "meta": {
+    "restaurant_name": "RESTAURANTE LA PALENQUERA",
+    "city": "Cartagena",
+    "horizon_years": 5,
+    "start_year": 2026,
+    "tax_rate": 0.35,
+    "cok": 0.2,
+    "inflation_rate": 0.04
+  },
+  "categories": [
+    {
+      "name": "cocteles con fruta fresca",
+      "schedule": "tarde/noche",
+      "schedule_share": 0.24194804000627124,
+      "excel_weighted_price": 27841.45,
+      "excel_weighted_cost": 4251.28
+    },
+    {
+      "name": "limonadas y jugos",
+      "schedule": "bebida_incluida",
+      "schedule_share": 1.0,
+      "excel_weighted_price": 10766.33,
+      "excel_weighted_cost": 3183.24
+    },
+    {
+      "name": "postres",
+      "schedule": "tarde/noche",
+      "schedule_share": 0.26195580628751247,
+      "excel_weighted_price": 11900.28,
+      "excel_weighted_cost": 2220.15
+    },
+    {
+      "name": "acompañantes",
+      "schedule": "medio dia",
+      "schedule_share": 0.05731275624205244,
+      "excel_weighted_price": 7079.72,
+      "excel_weighted_cost": 1053.8
+    },
+    {
+      "name": "menu infantil",
+      "schedule": "menu_infantil",
+      "schedule_share": 1.0,
+      "excel_weighted_price": 28000.0,
+      "excel_weighted_cost": 4201.3
+    },
+    {
+      "name": "ensaladas",
+      "schedule": "mañana",
+      "schedule_share": 0.20721297961151053,
+      "excel_weighted_price": 26861.31,
+      "excel_weighted_cost": 7146.52
+    },
+    {
+      "name": "cerdo",
+      "schedule": "medio dia",
+      "schedule_share": 0.1033595842049588,
+      "excel_weighted_price": 40650.89,
+      "excel_weighted_cost": 9073.33
+    },
+    {
+      "name": "carne",
+      "schedule": "medio dia",
+      "schedule_share": 0.1762410617150422,
+      "excel_weighted_price": 54993.86,
+      "excel_weighted_cost": 13535.88
+    },
+    {
+      "name": "pollo",
+      "schedule": "medio dia",
+      "schedule_share": 0.06715774860526728,
+      "excel_weighted_price": 42915.41,
+      "excel_weighted_cost": 7701.17
+    },
+    {
+      "name": "especialidades del mar",
+      "schedule": "medio dia",
+      "schedule_share": 0.03897501991344185,
+      "excel_weighted_price": 110362.26,
+      "excel_weighted_cost": 37377.52
+    },
+    {
+      "name": "filetes de pescado",
+      "schedule": "medio dia",
+      "schedule_share": 0.18610372082463028,
+      "excel_weighted_price": 50990.36,
+      "excel_weighted_cost": 11025.27
+    },
+    {
+      "name": "pescados fritos",
+      "schedule": "medio dia",
+      "schedule_share": 0.07738215537868795,
+      "excel_weighted_price": 42000.0,
+      "excel_weighted_cost": 14704.0
+    },
+    {
+      "name": "arroces tipicos caribeños",
+      "schedule": "medio dia",
+      "schedule_share": 0.13347220699132042,
+      "excel_weighted_price": 34884.05,
+      "excel_weighted_cost": 8105.78
+    },
+    {
+      "name": "sopas y tradicion costeña",
+      "schedule": "medio dia",
+      "schedule_share": 0.15999574612459866,
+      "excel_weighted_price": 20012.52,
+      "excel_weighted_cost": 8070.0
+    },
+    {
+      "name": "entradas caribeñas",
+      "schedule": "tarde/noche",
+      "schedule_share": 0.4960961537062163,
+      "excel_weighted_price": 20783.5,
+      "excel_weighted_cost": 3886.01
+    },
+    {
+      "name": "desayunos costeños",
+      "schedule": "mañana",
+      "schedule_share": 0.7927870203884895,
+      "excel_weighted_price": 15609.86,
+      "excel_weighted_cost": 3505.64
+    }
+  ],
+  "ingredients": [
+    {
+      "id": 155,
+      "name": "jengibre fresco",
+      "type": "directo",
+      "lot_price": 4000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 154,
+      "name": "miel",
+      "type": "directo",
+      "lot_price": 8000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 153,
+      "name": "maracuya fresca",
+      "type": "directo",
+      "lot_price": 4000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 152,
+      "name": "gaseosa cola",
+      "type": "directo",
+      "lot_price": 4000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "mililitros"
+    },
+    {
+      "id": 151,
+      "name": "ron oscuro",
+      "type": "directo",
+      "lot_price": 40000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "mililitros"
+    },
+    {
+      "id": 150,
+      "name": "cachaca",
+      "type": "directo",
+      "lot_price": 38000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "mililitros"
+    },
+    {
+      "id": 149,
+      "name": "vodka",
+      "type": "directo",
+      "lot_price": 40000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "mililitros"
+    },
+    {
+      "id": 148,
+      "name": "triple sec",
+      "type": "directo",
+      "lot_price": 45000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "mililitros"
+    },
+    {
+      "id": 147,
+      "name": "tequila",
+      "type": "directo",
+      "lot_price": 55000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "mililitros"
+    },
+    {
+      "id": 146,
+      "name": "agua con gas",
+      "type": "directo",
+      "lot_price": 1000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "mililitros"
+    },
+    {
+      "id": 145,
+      "name": "hierbabuena fresca",
+      "type": "directo",
+      "lot_price": 5000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 144,
+      "name": "ron blanco",
+      "type": "directo",
+      "lot_price": 38000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "mililitros"
+    },
+    {
+      "id": 143,
+      "name": "pulpa de corozo",
+      "type": "directo",
+      "lot_price": 24000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 142,
+      "name": "pulpa de mora",
+      "type": "directo",
+      "lot_price": 22000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 141,
+      "name": "pulpa de lulo",
+      "type": "directo",
+      "lot_price": 22000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 140,
+      "name": "pulpa de maracuya",
+      "type": "directo",
+      "lot_price": 22000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 139,
+      "name": "pulpa de mango",
+      "type": "directo",
+      "lot_price": 22000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 138,
+      "name": "pulpa de fresa",
+      "type": "directo",
+      "lot_price": 22000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 137,
+      "name": "pulpa de corozo",
+      "type": "directo",
+      "lot_price": 24000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 136,
+      "name": "pulpa de tamarindo",
+      "type": "directo",
+      "lot_price": 22000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 135,
+      "name": "pulpa de coco",
+      "type": "directo",
+      "lot_price": 26000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 134,
+      "name": "hielo",
+      "type": "directo",
+      "lot_price": 1400.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 133,
+      "name": "agua",
+      "type": "directo",
+      "lot_price": 143.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "mililitros"
+    },
+    {
+      "id": 132,
+      "name": "pulpa de limon",
+      "type": "directo",
+      "lot_price": 22000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 131,
+      "name": "canela",
+      "type": "directo",
+      "lot_price": 50.0,
+      "lot_units": 1.0,
+      "error_margin": 0.0,
+      "unit": "unidad"
+    },
+    {
+      "id": 130,
+      "name": "banano maduro",
+      "type": "directo",
+      "lot_price": 2000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 129,
+      "name": "anis",
+      "type": "directo",
+      "lot_price": 4000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 128,
+      "name": "yuca rallada",
+      "type": "directo",
+      "lot_price": 2000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 127,
+      "name": "leche condensada",
+      "type": "directo",
+      "lot_price": 8000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 126,
+      "name": "bizcocho tres leches",
+      "type": "directo",
+      "lot_price": 10000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 125,
+      "name": "leche entera",
+      "type": "directo",
+      "lot_price": 3800.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "mililitros"
+    },
+    {
+      "id": 124,
+      "name": "papa blanca",
+      "type": "directo",
+      "lot_price": 1800.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 123,
+      "name": "papa criolla/blanca",
+      "type": "directo",
+      "lot_price": 1800.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 122,
+      "name": "yuca fresca",
+      "type": "directo",
+      "lot_price": 2000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 121,
+      "name": "salchicha tipo premium",
+      "type": "directo",
+      "lot_price": 10000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 120,
+      "name": "helado de vainilla",
+      "type": "directo",
+      "lot_price": 18000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 119,
+      "name": "jugo hit en caja",
+      "type": "directo",
+      "lot_price": 1200.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "mililitros"
+    },
+    {
+      "id": 118,
+      "name": "vinagreta tradicional",
+      "type": "directo",
+      "lot_price": 8000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "mililitros"
+    },
+    {
+      "id": 117,
+      "name": "pepino cohombro",
+      "type": "directo",
+      "lot_price": 2000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 116,
+      "name": "vinagreta suave",
+      "type": "directo",
+      "lot_price": 8000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "mililitros"
+    },
+    {
+      "id": 115,
+      "name": "palmito",
+      "type": "directo",
+      "lot_price": 12000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 114,
+      "name": "vinagreta de limon",
+      "type": "directo",
+      "lot_price": 8000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "mililitros"
+    },
+    {
+      "id": 113,
+      "name": "cebolla morada",
+      "type": "directo",
+      "lot_price": 3000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 112,
+      "name": "tomate cherry",
+      "type": "directo",
+      "lot_price": 6000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 111,
+      "name": "aceite de oliva",
+      "type": "directo",
+      "lot_price": 25000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "mililitros"
+    },
+    {
+      "id": 110,
+      "name": "vinagreta citrica",
+      "type": "directo",
+      "lot_price": 8000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 109,
+      "name": "semilla mixta",
+      "type": "directo",
+      "lot_price": 18000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 108,
+      "name": "piña",
+      "type": "directo",
+      "lot_price": 3500.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 107,
+      "name": "mango",
+      "type": "directo",
+      "lot_price": 4000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 106,
+      "name": "mix verde (rucula, lechuga, espinaca)",
+      "type": "directo",
+      "lot_price": 7000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 105,
+      "name": "chuleta de cerdo",
+      "type": "directo",
+      "lot_price": 17000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 104,
+      "name": "yuca frita",
+      "type": "directo",
+      "lot_price": 1800.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 103,
+      "name": "pulpa de maracuya",
+      "type": "directo",
+      "lot_price": 8000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 102,
+      "name": "lomo de cerdo",
+      "type": "directo",
+      "lot_price": 18000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 101,
+      "name": "hierbas frescas (romero, tomillo)",
+      "type": "directo",
+      "lot_price": 20000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 100,
+      "name": "pimienta negra",
+      "type": "directo",
+      "lot_price": 40000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 99,
+      "name": "lomo fino",
+      "type": "directo",
+      "lot_price": 42000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 98,
+      "name": "papa",
+      "type": "directo",
+      "lot_price": 2000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 97,
+      "name": "solomillo fino",
+      "type": "directo",
+      "lot_price": 48000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 96,
+      "name": "papa para fritar",
+      "type": "directo",
+      "lot_price": 2000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "unidad"
+    },
+    {
+      "id": 95,
+      "name": "sal parrillera",
+      "type": "directo",
+      "lot_price": 120.0,
+      "lot_units": 1.0,
+      "error_margin": 0.0,
+      "unit": "unidad"
+    },
+    {
+      "id": 94,
+      "name": "churrasco de res",
+      "type": "directo",
+      "lot_price": 36000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "unidad"
+    },
+    {
+      "id": 93,
+      "name": "comino y especias",
+      "type": "directo",
+      "lot_price": 150.0,
+      "lot_units": 1.0,
+      "error_margin": 0.0,
+      "unit": "unidad"
+    },
+    {
+      "id": 92,
+      "name": "posta negra de res",
+      "type": "directo",
+      "lot_price": 28000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 91,
+      "name": "vinagre",
+      "type": "directo",
+      "lot_price": 2500.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 90,
+      "name": "azucar",
+      "type": "directo",
+      "lot_price": 3000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 89,
+      "name": "pulpa de piña o tamarindo",
+      "type": "directo",
+      "lot_price": 6000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 88,
+      "name": "salsa bbq base",
+      "type": "directo",
+      "lot_price": 8000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 87,
+      "name": "panela",
+      "type": "directo",
+      "lot_price": 3500.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 86,
+      "name": "alitas de pollo",
+      "type": "directo",
+      "lot_price": 12000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 85,
+      "name": "champiñones frescos",
+      "type": "directo",
+      "lot_price": 14000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 84,
+      "name": "vegetales salteados",
+      "type": "directo",
+      "lot_price": 4500.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 83,
+      "name": "queso mozzarella rallado",
+      "type": "directo",
+      "lot_price": 22000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 82,
+      "name": "mantequilla en pure",
+      "type": "directo",
+      "lot_price": 18000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 81,
+      "name": "pure de papa",
+      "type": "directo",
+      "lot_price": 3500.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 80,
+      "name": "langosta fresca",
+      "type": "directo",
+      "lot_price": 120000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 79,
+      "name": "leche",
+      "type": "directo",
+      "lot_price": 4000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 78,
+      "name": "pan rayado",
+      "type": "directo",
+      "lot_price": 6000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 77,
+      "name": "harina de trigo",
+      "type": "directo",
+      "lot_price": 4000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 76,
+      "name": "langostino limpio",
+      "type": "directo",
+      "lot_price": 55000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 75,
+      "name": "queso para gratinar",
+      "type": "directo",
+      "lot_price": 18000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 74,
+      "name": "crema de leche",
+      "type": "directo",
+      "lot_price": 12000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "mililitros"
+    },
+    {
+      "id": 73,
+      "name": "pescado (corvina o robalo)",
+      "type": "directo",
+      "lot_price": 24000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 72,
+      "name": "camaron limpio",
+      "type": "directo",
+      "lot_price": 38000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 71,
+      "name": "posta de robalo",
+      "type": "directo",
+      "lot_price": 38000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 70,
+      "name": "filete de tilapia",
+      "type": "directo",
+      "lot_price": 22000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 69,
+      "name": "tomate",
+      "type": "directo",
+      "lot_price": 2500.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 68,
+      "name": "aceita de fritura",
+      "type": "directo",
+      "lot_price": 9000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "mililitros"
+    },
+    {
+      "id": 67,
+      "name": "pimenton",
+      "type": "directo",
+      "lot_price": 4000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 66,
+      "name": "filete de corvina",
+      "type": "directo",
+      "lot_price": 32000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 65,
+      "name": "limon",
+      "type": "directo",
+      "lot_price": 2000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 64,
+      "name": "mantequilla",
+      "type": "directo",
+      "lot_price": 18000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 63,
+      "name": "filete de robalo",
+      "type": "directo",
+      "lot_price": 38000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 62,
+      "name": "pargo entero",
+      "type": "directo",
+      "lot_price": 26000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 61,
+      "name": "lechuga",
+      "type": "directo",
+      "lot_price": 2500.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 60,
+      "name": "platano verde",
+      "type": "directo",
+      "lot_price": 2200.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 59,
+      "name": "coco rallado natural",
+      "type": "directo",
+      "lot_price": 15000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 58,
+      "name": "arroz blanco crudo",
+      "type": "directo",
+      "lot_price": 6000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 57,
+      "name": "mojarra entera limpia",
+      "type": "directo",
+      "lot_price": 18000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 56,
+      "name": "caldo de pescado",
+      "type": "directo",
+      "lot_price": 750.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 55,
+      "name": "almeja",
+      "type": "directo",
+      "lot_price": 20000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 54,
+      "name": "mejillon",
+      "type": "directo",
+      "lot_price": 22000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 53,
+      "name": "calamar",
+      "type": "directo",
+      "lot_price": 28000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 52,
+      "name": "caldo de cerdo",
+      "type": "directo",
+      "lot_price": 600.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 51,
+      "name": "achiote, comino y sal",
+      "type": "directo",
+      "lot_price": 12000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 50,
+      "name": "cebollin",
+      "type": "directo",
+      "lot_price": 3000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 49,
+      "name": "pimenton rojo",
+      "type": "directo",
+      "lot_price": 4000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 48,
+      "name": "costilla de cerdo",
+      "type": "directo",
+      "lot_price": 16000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 47,
+      "name": "pulpa de cerdo",
+      "type": "directo",
+      "lot_price": 18000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 46,
+      "name": "caldo de pollo",
+      "type": "directo",
+      "lot_price": 580.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "mililitros"
+    },
+    {
+      "id": 45,
+      "name": "sal y especies",
+      "type": "directo",
+      "lot_price": 100.0,
+      "lot_units": 1.0,
+      "error_margin": 0.0,
+      "unit": "unidad"
+    },
+    {
+      "id": 44,
+      "name": "cilantro fresco",
+      "type": "directo",
+      "lot_price": 3000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 43,
+      "name": "pasta de tomate",
+      "type": "directo",
+      "lot_price": 6000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 42,
+      "name": "aceite vegetal",
+      "type": "directo",
+      "lot_price": 8000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "mililitros"
+    },
+    {
+      "id": 41,
+      "name": "tomate chonto",
+      "type": "directo",
+      "lot_price": 2500.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 40,
+      "name": "cebolla larga",
+      "type": "directo",
+      "lot_price": 2000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 39,
+      "name": "maiz tierno",
+      "type": "directo",
+      "lot_price": 3500.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 38,
+      "name": "arveja",
+      "type": "directo",
+      "lot_price": 4000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 37,
+      "name": "zanahoria",
+      "type": "directo",
+      "lot_price": 1800.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 36,
+      "name": "pechuga de pollo",
+      "type": "directo",
+      "lot_price": 14000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 35,
+      "name": "cebolla larga + cabezona",
+      "type": "directo",
+      "lot_price": 3000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 34,
+      "name": "auyama",
+      "type": "directo",
+      "lot_price": 2000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 33,
+      "name": "costilla de res",
+      "type": "directo",
+      "lot_price": 18000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 32,
+      "name": "ajo",
+      "type": "directo",
+      "lot_price": 8000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 31,
+      "name": "cebolla blanca",
+      "type": "directo",
+      "lot_price": 3000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 30,
+      "name": "ñame espino",
+      "type": "directo",
+      "lot_price": 3000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 29,
+      "name": "pan rallado + huevp",
+      "type": "directo",
+      "lot_price": 500.0,
+      "lot_units": 1.0,
+      "error_margin": 0.0,
+      "unit": "unidad"
+    },
+    {
+      "id": 28,
+      "name": "papa/bechamel",
+      "type": "directo",
+      "lot_price": 4000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 27,
+      "name": "pescado molido",
+      "type": "directo",
+      "lot_price": 22000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 26,
+      "name": "empanadita",
+      "type": "directo",
+      "lot_price": 600.0,
+      "lot_units": 1.0,
+      "error_margin": 0.0,
+      "unit": "unidad"
+    },
+    {
+      "id": 25,
+      "name": "arepa frita",
+      "type": "directo",
+      "lot_price": 400.0,
+      "lot_units": 1.0,
+      "error_margin": 0.0,
+      "unit": "unidad"
+    },
+    {
+      "id": 24,
+      "name": "carimañola",
+      "type": "directo",
+      "lot_price": 700.0,
+      "lot_units": 1.0,
+      "error_margin": 0.0,
+      "unit": "unidad"
+    },
+    {
+      "id": 23,
+      "name": "salsa rosada + coco",
+      "type": "directo",
+      "lot_price": 10000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "mililitros"
+    },
+    {
+      "id": 22,
+      "name": "camaron",
+      "type": "directo",
+      "lot_price": 45000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 21,
+      "name": "leche de coco ligera",
+      "type": "directo",
+      "lot_price": 10000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "mililitros"
+    },
+    {
+      "id": 20,
+      "name": "limon, cebolla y cilantro",
+      "type": "directo",
+      "lot_price": 6000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 19,
+      "name": "pescado blanco fresco",
+      "type": "directo",
+      "lot_price": 22000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 18,
+      "name": "platano maduro",
+      "type": "directo",
+      "lot_price": 2800.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 17,
+      "name": "aguacate",
+      "type": "directo",
+      "lot_price": 6000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 16,
+      "name": "ensalada fresca",
+      "type": "directo",
+      "lot_price": 4000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 15,
+      "name": "yuca cocida/bollo",
+      "type": "directo",
+      "lot_price": 2500.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 14,
+      "name": "chicharron",
+      "type": "directo",
+      "lot_price": 22000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 13,
+      "name": "hogao",
+      "type": "directo",
+      "lot_price": 4000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 12,
+      "name": "arepa",
+      "type": "directo",
+      "lot_price": 5000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 11,
+      "name": "arroz cocido",
+      "type": "directo",
+      "lot_price": 4500.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 10,
+      "name": "aceita absorbido",
+      "type": "directo",
+      "lot_price": 20000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "mililitros"
+    },
+    {
+      "id": 9,
+      "name": "carne molida",
+      "type": "directo",
+      "lot_price": 28000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 8,
+      "name": "tomate + cebolla (perico)",
+      "type": "directo",
+      "lot_price": 4000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "unidad"
+    },
+    {
+      "id": 7,
+      "name": "jugo natural pequeño",
+      "type": "directo",
+      "lot_price": 700.0,
+      "lot_units": 1.0,
+      "error_margin": 0.0,
+      "unit": "unidad"
+    },
+    {
+      "id": 6,
+      "name": "café o aromatica",
+      "type": "directo",
+      "lot_price": 600.0,
+      "lot_units": 1.0,
+      "error_margin": 0.0,
+      "unit": "unidad"
+    },
+    {
+      "id": 5,
+      "name": "fruta(patilla,melon,piña o papaya)",
+      "type": "directo",
+      "lot_price": 3000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 4,
+      "name": "suero costeño",
+      "type": "directo",
+      "lot_price": 10000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 3,
+      "name": "queso costeño",
+      "type": "directo",
+      "lot_price": 18000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    },
+    {
+      "id": 2,
+      "name": "huevos",
+      "type": "directo",
+      "lot_price": 800.0,
+      "lot_units": 1.0,
+      "error_margin": 0.0,
+      "unit": "unidad"
+    },
+    {
+      "id": 1,
+      "name": "harina de maiz",
+      "type": "directo",
+      "lot_price": 5000.0,
+      "lot_units": 1000.0,
+      "error_margin": 0.0,
+      "unit": "gramos"
+    }
+  ],
+  "products": [
+    {
+      "id": 85,
+      "name": "coctel firma la palenquera (maracuya fresco)",
+      "price": 32000.0,
+      "category": "cocteles con fruta fresca",
+      "weight_in_category": 0.19420859555512987,
+      "recipe": [
+        {
+          "ingredient": "hielo",
+          "qty": 180.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "jengibre fresco",
+          "qty": 10.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "miel",
+          "qty": 20.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "maracuya fresca",
+          "qty": 150.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "ron blanco",
+          "qty": 60.0,
+          "type": "directo"
+        }
+      ]
+    },
+    {
+      "id": 84,
+      "name": "cuba libre (limon fresco)",
+      "price": 24000.0,
+      "category": "cocteles con fruta fresca",
+      "weight_in_category": 0.23384707805017674,
+      "recipe": [
+        {
+          "ingredient": "hielo",
+          "qty": 180.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "limon",
+          "qty": 40.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "gaseosa cola",
+          "qty": 200.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "ron oscuro",
+          "qty": 60.0,
+          "type": "directo"
+        }
+      ]
+    },
+    {
+      "id": 83,
+      "name": "caipiriña (limon fresco)",
+      "price": 28000.0,
+      "category": "cocteles con fruta fresca",
+      "weight_in_category": 0.05053644866580565,
+      "recipe": [
+        {
+          "ingredient": "hielo",
+          "qty": 180.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "azucar",
+          "qty": 20.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "limon",
+          "qty": 120.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "cachaca",
+          "qty": 60.0,
+          "type": "directo"
+        }
+      ]
+    },
+    {
+      "id": 82,
+      "name": "coco loco (fruta fresca)",
+      "price": 28000.0,
+      "category": "cocteles con fruta fresca",
+      "weight_in_category": 0.039347420923817086,
+      "recipe": [
+        {
+          "ingredient": "hielo",
+          "qty": 180.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "azucar",
+          "qty": 15.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "piña",
+          "qty": 120.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "coco rallado natural",
+          "qty": 120.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "vodka",
+          "qty": 40.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "ron blanco",
+          "qty": 50.0,
+          "type": "directo"
+        }
+      ]
+    },
+    {
+      "id": 81,
+      "name": "piña colada (piña natural)",
+      "price": 28000.0,
+      "category": "cocteles con fruta fresca",
+      "weight_in_category": 0.256545616916849,
+      "recipe": [
+        {
+          "ingredient": "hielo",
+          "qty": 180.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "azucar",
+          "qty": 15.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "leche de coco ligera",
+          "qty": 120.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "piña",
+          "qty": 200.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "ron blanco",
+          "qty": 60.0,
+          "type": "directo"
+        }
+      ]
+    },
+    {
+      "id": 80,
+      "name": "margarita (limon fresco)",
+      "price": 28000.0,
+      "category": "cocteles con fruta fresca",
+      "weight_in_category": 0.2255148398882216,
+      "recipe": [
+        {
+          "ingredient": "hielo",
+          "qty": 180.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "sal y especies",
+          "qty": 4.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "limon",
+          "qty": 120.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "triple sec",
+          "qty": 30.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "tequila",
+          "qty": 60.0,
+          "type": "directo"
+        }
+      ]
+    },
+    {
+      "id": 79,
+      "name": "mojito",
+      "price": 28000.0,
+      "category": "cocteles con fruta fresca",
+      "weight_in_category": 0.0,
+      "recipe": [
+        {
+          "ingredient": "hielo",
+          "qty": 180.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "agua con gas",
+          "qty": 120.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "hierbabuena fresca",
+          "qty": 5.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "azucar",
+          "qty": 15.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "limon",
+          "qty": 80.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "ron blanco",
+          "qty": 60.0,
+          "type": "directo"
+        }
+      ]
+    },
+    {
+      "id": 78,
+      "name": "jugo de corozo",
+      "price": 12000.0,
+      "category": "limonadas y jugos",
+      "weight_in_category": 0.0,
+      "recipe": [
+        {
+          "ingredient": "agua",
+          "qty": 250.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "hielo",
+          "qty": 150.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "pulpa de corozo",
+          "qty": 120.0,
+          "type": "directo"
+        }
+      ]
+    },
+    {
+      "id": 77,
+      "name": "jugo de mora",
+      "price": 9000.0,
+      "category": "limonadas y jugos",
+      "weight_in_category": 0.23659981297793606,
+      "recipe": [
+        {
+          "ingredient": "hielo",
+          "qty": 150.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "agua",
+          "qty": 250.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "pulpa de mora",
+          "qty": 120.0,
+          "type": "directo"
+        }
+      ]
+    },
+    {
+      "id": 76,
+      "name": "jugo de lulo",
+      "price": 9000.0,
+      "category": "limonadas y jugos",
+      "weight_in_category": 0.0867939243690036,
+      "recipe": [
+        {
+          "ingredient": "hielo",
+          "qty": 150.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "agua",
+          "qty": 250.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "pulpa de lulo",
+          "qty": 120.0,
+          "type": "directo"
+        }
+      ]
+    },
+    {
+      "id": 75,
+      "name": "jugo de maracuya",
+      "price": 9000.0,
+      "category": "limonadas y jugos",
+      "weight_in_category": 0.06385420258239044,
+      "recipe": [
+        {
+          "ingredient": "hielo",
+          "qty": 150.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "agua",
+          "qty": 250.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "pulpa de maracuya",
+          "qty": 120.0,
+          "type": "directo"
+        }
+      ]
+    },
+    {
+      "id": 74,
+      "name": "jugo de mango",
+      "price": 9000.0,
+      "category": "limonadas y jugos",
+      "weight_in_category": 0.00011393988071415744,
+      "recipe": [
+        {
+          "ingredient": "hielo",
+          "qty": 150.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "agua",
+          "qty": 250.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "pulpa de mango",
+          "qty": 120.0,
+          "type": "directo"
+        }
+      ]
+    },
+    {
+      "id": 73,
+      "name": "jugo de fresa",
+      "price": 9000.0,
+      "category": "limonadas y jugos",
+      "weight_in_category": 0.20693996749421073,
+      "recipe": [
+        {
+          "ingredient": "hielo",
+          "qty": 120.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "agua",
+          "qty": 250.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "pulpa de fresa",
+          "qty": 120.0,
+          "type": "directo"
+        }
+      ]
+    },
+    {
+      "id": 72,
+      "name": "limonada de corozo",
+      "price": 14000.0,
+      "category": "limonadas y jugos",
+      "weight_in_category": 0.10571155791457677,
+      "recipe": [
+        {
+          "ingredient": "hielo",
+          "qty": 150.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "agua",
+          "qty": 300.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "azucar",
+          "qty": 20.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "pulpa de corozo",
+          "qty": 120.0,
+          "type": "directo"
+        }
+      ]
+    },
+    {
+      "id": 71,
+      "name": "limonada de tamarindo",
+      "price": 12000.0,
+      "category": "limonadas y jugos",
+      "weight_in_category": 0.13108079270741763,
+      "recipe": [
+        {
+          "ingredient": "hielo",
+          "qty": 0.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "agua",
+          "qty": 0.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "azucar",
+          "qty": 0.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "pulpa de tamarindo",
+          "qty": 0.0,
+          "type": "directo"
+        }
+      ]
+    },
+    {
+      "id": 70,
+      "name": "limonada de coco",
+      "price": 14000.0,
+      "category": "limonadas y jugos",
+      "weight_in_category": 0.1689058020737506,
+      "recipe": [
+        {
+          "ingredient": "hielo",
+          "qty": 150.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "agua",
+          "qty": 250.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "pulpa de coco",
+          "qty": 250.0,
+          "type": "directo"
+        }
+      ]
+    },
+    {
+      "id": 69,
+      "name": "limonada de panela",
+      "price": 10000.0,
+      "category": "limonadas y jugos",
+      "weight_in_category": 0.0,
+      "recipe": [
+        {
+          "ingredient": "hielo",
+          "qty": 150.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "agua",
+          "qty": 350.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "azucar",
+          "qty": 20.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "pulpa de limon",
+          "qty": 100.0,
+          "type": "directo"
+        }
+      ]
+    },
+    {
+      "id": 68,
+      "name": "helado de vainilla",
+      "price": 18000.0,
+      "category": "postres",
+      "weight_in_category": 0.0,
+      "recipe": []
+    },
+    {
+      "id": 67,
+      "name": "torta de banano costeña (1 porcion)",
+      "price": 12000.0,
+      "category": "postres",
+      "weight_in_category": 0.8679308789759188,
+      "recipe": [
+        {
+          "ingredient": "canela",
+          "qty": 1.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "mantequilla",
+          "qty": 30.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "huevos",
+          "qty": 1.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "azucar",
+          "qty": 60.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "harina de trigo",
+          "qty": 80.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "banano maduro",
+          "qty": 150.0,
+          "type": "directo"
+        }
+      ]
+    },
+    {
+      "id": 66,
+      "name": "cocadas artesanales (1 porcion)",
+      "price": 10000.0,
+      "category": "postres",
+      "weight_in_category": 0.049860778463616875,
+      "recipe": [
+        {
+          "ingredient": "limon",
+          "qty": 12.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "azucar",
+          "qty": 20.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "panela",
+          "qty": 60.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "coco rallado natural",
+          "qty": 120.0,
+          "type": "directo"
+        }
+      ]
+    },
+    {
+      "id": 65,
+      "name": "enyucado costeño (1 porcion)",
+      "price": 12000.0,
+      "category": "postres",
+      "weight_in_category": 0.08220834256046426,
+      "recipe": [
+        {
+          "ingredient": "anis",
+          "qty": 15.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "mantequilla",
+          "qty": 20.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "queso costeño",
+          "qty": 40.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "panela",
+          "qty": 50.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "coco rallado natural",
+          "qty": 60.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "yuca rallada",
+          "qty": 200.0,
+          "type": "directo"
+        }
+      ]
+    },
+    {
+      "id": 64,
+      "name": "tres leches coco (1 porcion)",
+      "price": 14000.0,
+      "category": "postres",
+      "weight_in_category": 0.0,
+      "recipe": [
+        {
+          "ingredient": "azucar",
+          "qty": 10.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "coco rallado natural",
+          "qty": 20.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "crema de leche",
+          "qty": 60.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "leche condensada",
+          "qty": 60.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "leche de coco ligera",
+          "qty": 120.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "bizcocho tres leches",
+          "qty": 120.0,
+          "type": "directo"
+        }
+      ]
+    },
+    {
+      "id": 63,
+      "name": "ensalada fresca basica (1 porcion)",
+      "price": 5000.0,
+      "category": "acompañantes",
+      "weight_in_category": 0.442409399022782,
+      "recipe": [
+        {
+          "ingredient": "sal y especies",
+          "qty": 0.5,
+          "type": "directo"
+        },
+        {
+          "ingredient": "aceite vegetal",
+          "qty": 10.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "limon",
+          "qty": 15.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "cebolla blanca",
+          "qty": 40.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "tomate chonto",
+          "qty": 80.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "lechuga",
+          "qty": 80.0,
+          "type": "directo"
+        }
+      ]
+    },
+    {
+      "id": 62,
+      "name": "platano en tentacion (1 porcion)",
+      "price": 9000.0,
+      "category": "acompañantes",
+      "weight_in_category": 0.06585950179221399,
+      "recipe": [
+        {
+          "ingredient": "sal y especies",
+          "qty": 15.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "mantequilla",
+          "qty": 40.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "panela",
+          "qty": 300.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "platano maduro",
+          "qty": 0.0,
+          "type": "directo"
+        }
+      ]
+    },
+    {
+      "id": 61,
+      "name": "pure de papa",
+      "price": 10000.0,
+      "category": "acompañantes",
+      "weight_in_category": 0.05817188776635415,
+      "recipe": [
+        {
+          "ingredient": "sal y especies",
+          "qty": 0.5,
+          "type": "directo"
+        },
+        {
+          "ingredient": "mantequilla",
+          "qty": 20.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "leche entera",
+          "qty": 80.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "papa blanca",
+          "qty": 300.0,
+          "type": "directo"
+        }
+      ]
+    },
+    {
+      "id": 60,
+      "name": "papas a la francesa",
+      "price": 10000.0,
+      "category": "acompañantes",
+      "weight_in_category": 0.059027466223521084,
+      "recipe": [
+        {
+          "ingredient": "sal y especies",
+          "qty": 0.5,
+          "type": "directo"
+        },
+        {
+          "ingredient": "aceita de fritura",
+          "qty": 30.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "papa criolla/blanca",
+          "qty": 300.0,
+          "type": "directo"
+        }
+      ]
+    },
+    {
+      "id": 59,
+      "name": "yuca frita (1 porcion)",
+      "price": 8000.0,
+      "category": "acompañantes",
+      "weight_in_category": 0.029969566720620767,
+      "recipe": [
+        {
+          "ingredient": "sal y especies",
+          "qty": 0.5,
+          "type": "directo"
+        },
+        {
+          "ingredient": "aceite vegetal",
+          "qty": 30.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "yuca fresca",
+          "qty": 300.0,
+          "type": "directo"
+        }
+      ]
+    },
+    {
+      "id": 58,
+      "name": "patacones (1 porcion)",
+      "price": 8000.0,
+      "category": "acompañantes",
+      "weight_in_category": 0.23787160602736512,
+      "recipe": [
+        {
+          "ingredient": "sal y especies",
+          "qty": 0.5,
+          "type": "directo"
+        },
+        {
+          "ingredient": "aceita de fritura",
+          "qty": 25.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "platano verde",
+          "qty": 250.0,
+          "type": "directo"
+        }
+      ]
+    },
+    {
+      "id": 57,
+      "name": "arroz con coco frito (1 porcion)",
+      "price": 9000.0,
+      "category": "acompañantes",
+      "weight_in_category": 0.1066905724471429,
+      "recipe": [
+        {
+          "ingredient": "sal y especies",
+          "qty": 0.5,
+          "type": "directo"
+        },
+        {
+          "ingredient": "aceite vegetal",
+          "qty": 15.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "coco rallado natural",
+          "qty": 60.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "arroz blanco crudo",
+          "qty": 120.0,
+          "type": "directo"
+        }
+      ]
+    },
+    {
+      "id": 56,
+      "name": "arroz blanco (1 porcion)",
+      "price": 7000.0,
+      "category": "acompañantes",
+      "weight_in_category": 0.0,
+      "recipe": [
+        {
+          "ingredient": "sal y especies",
+          "qty": 0.5,
+          "type": "directo"
+        },
+        {
+          "ingredient": "aceite vegetal",
+          "qty": 15.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "coco rallado natural",
+          "qty": 60.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "arroz blanco crudo",
+          "qty": 120.0,
+          "type": "directo"
+        }
+      ]
+    },
+    {
+      "id": 55,
+      "name": "filete empanizado de pescado - menu infantil (1 porcion)",
+      "price": 28000.0,
+      "category": "menu infantil",
+      "weight_in_category": 0.09738941820231216,
+      "recipe": [
+        {
+          "ingredient": "sal y especies",
+          "qty": 1.5,
+          "type": "directo"
+        },
+        {
+          "ingredient": "helado de vainilla",
+          "qty": 60.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "jugo hit en caja",
+          "qty": 200.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "papa para fritar",
+          "qty": 120.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "aceite vegetal",
+          "qty": 25.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "pan rayado",
+          "qty": 25.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "huevos",
+          "qty": 1.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "harina de trigo",
+          "qty": 20.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "filete de corvina",
+          "qty": 120.0,
+          "type": "directo"
+        }
+      ]
+    },
+    {
+      "id": 54,
+      "name": "lomo de cerdo a la plancha - menu infantil (1 porcion)",
+      "price": 28000.0,
+      "category": "menu infantil",
+      "weight_in_category": 0.7456526054788936,
+      "recipe": [
+        {
+          "ingredient": "sal y especies",
+          "qty": 1.5,
+          "type": "directo"
+        },
+        {
+          "ingredient": "helado de vainilla",
+          "qty": 60.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "jugo hit en caja",
+          "qty": 200.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "papa para fritar",
+          "qty": 120.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "aceite vegetal",
+          "qty": 10.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "lomo de cerdo",
+          "qty": 130.0,
+          "type": "directo"
+        }
+      ]
+    },
+    {
+      "id": 53,
+      "name": "salchicha a la brasa - menu infantil (1 porcion)",
+      "price": 28000.0,
+      "category": "menu infantil",
+      "weight_in_category": 0.15695797631879427,
+      "recipe": [
+        {
+          "ingredient": "sal y especies",
+          "qty": 1.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "helado de vainilla",
+          "qty": 60.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "jugo hit en caja",
+          "qty": 200.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "papa para fritar",
+          "qty": 120.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "aceite vegetal",
+          "qty": 10.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "salchicha tipo premium",
+          "qty": 120.0,
+          "type": "directo"
+        }
+      ]
+    },
+    {
+      "id": 52,
+      "name": "pechuga de pollo apanada - menu infantil (1 porcion)",
+      "price": 28000.0,
+      "category": "menu infantil",
+      "weight_in_category": 0.0,
+      "recipe": [
+        {
+          "ingredient": "sal y especies",
+          "qty": 1.5,
+          "type": "directo"
+        },
+        {
+          "ingredient": "helado de vainilla",
+          "qty": 60.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "jugo hit en caja",
+          "qty": 200.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "papa para fritar",
+          "qty": 120.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "aceite vegetal",
+          "qty": 25.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "pan rayado",
+          "qty": 25.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "huevos",
+          "qty": 1.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "harina de trigo",
+          "qty": 20.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "pechuga de pollo",
+          "qty": 120.0,
+          "type": "directo"
+        }
+      ]
+    },
+    {
+      "id": 51,
+      "name": "ensalada costeña fresca",
+      "price": 22000.0,
+      "category": "ensaladas",
+      "weight_in_category": 0.2821859675244335,
+      "recipe": [
+        {
+          "ingredient": "sal y especies",
+          "qty": 1.5,
+          "type": "directo"
+        },
+        {
+          "ingredient": "aceite vegetal",
+          "qty": 15.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "vinagreta tradicional",
+          "qty": 50.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "semilla mixta",
+          "qty": 30.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "queso costeño",
+          "qty": 120.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "aguacate",
+          "qty": 120.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "cebolla morada",
+          "qty": 80.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "pepino cohombro",
+          "qty": 150.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "tomate chonto",
+          "qty": 200.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "mix verde (rucula, lechuga, espinaca)",
+          "qty": 150.0,
+          "type": "directo"
+        }
+      ]
+    },
+    {
+      "id": 50,
+      "name": "ensalada de palmito y coco (1 porcion)",
+      "price": 28000.0,
+      "category": "ensaladas",
+      "weight_in_category": 0.5792069476199686,
+      "recipe": [
+        {
+          "ingredient": "sal y especies",
+          "qty": 1.2,
+          "type": "directo"
+        },
+        {
+          "ingredient": "aceite de oliva",
+          "qty": 15.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "vinagreta suave",
+          "qty": 50.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "semilla mixta",
+          "qty": 30.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "tomate cherry",
+          "qty": 100.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "aguacate",
+          "qty": 120.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "coco rallado natural",
+          "qty": 60.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "palmito",
+          "qty": 150.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "mix verde (rucula, lechuga, espinaca)",
+          "qty": 150.0,
+          "type": "directo"
+        }
+      ]
+    },
+    {
+      "id": 49,
+      "name": "ensalada caribe de aguacate y camaron (1 porcion)",
+      "price": 32000.0,
+      "category": "ensaladas",
+      "weight_in_category": 0.13860708485559792,
+      "recipe": [
+        {
+          "ingredient": "sal y especies",
+          "qty": 1.5,
+          "type": "directo"
+        },
+        {
+          "ingredient": "aceite de oliva",
+          "qty": 15.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "vinagreta de limon",
+          "qty": 50.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "semilla mixta",
+          "qty": 30.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "cebolla morada",
+          "qty": 60.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "tomate cherry",
+          "qty": 100.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "aguacate",
+          "qty": 150.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "camaron limpio",
+          "qty": 200.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "mix verde (rucula, lechuga, espinaca)",
+          "qty": 150.0,
+          "type": "directo"
+        }
+      ]
+    },
+    {
+      "id": 48,
+      "name": "ensalada tropical palenquera (1 porcion)",
+      "price": 26000.0,
+      "category": "ensaladas",
+      "weight_in_category": 0.0,
+      "recipe": [
+        {
+          "ingredient": "sal y especies",
+          "qty": 1.2,
+          "type": "directo"
+        },
+        {
+          "ingredient": "aceite de oliva",
+          "qty": 15.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "vinagreta citrica",
+          "qty": 50.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "semilla mixta",
+          "qty": 30.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "coco rallado natural",
+          "qty": 40.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "aguacate",
+          "qty": 150.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "piña",
+          "qty": 120.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "mango",
+          "qty": 120.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "mix verde (rucula, lechuga, espinaca)",
+          "qty": 150.0,
+          "type": "directo"
+        }
+      ]
+    },
+    {
+      "id": 47,
+      "name": "lomo agridulce tropical (1 porcion)",
+      "price": 42000.0,
+      "category": "cerdo",
+      "weight_in_category": 0.10457287684839624,
+      "recipe": [
+        {
+          "ingredient": "sal y especies",
+          "qty": 1.5,
+          "type": "directo"
+        },
+        {
+          "ingredient": "cebolla larga",
+          "qty": 40.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "tomate chonto",
+          "qty": 60.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "lechuga",
+          "qty": 70.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "aceita de fritura",
+          "qty": 20.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "platano verde",
+          "qty": 200.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "arroz blanco crudo",
+          "qty": 120.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "aceite vegetal",
+          "qty": 15.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "vinagre",
+          "qty": 20.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "azucar",
+          "qty": 40.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "pulpa de piña o tamarindo",
+          "qty": 100.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "lomo de cerdo",
+          "qty": 350.0,
+          "type": "directo"
+        }
+      ]
+    },
+    {
+      "id": 46,
+      "name": "chuleta bbq de panela",
+      "price": 40000.0,
+      "category": "cerdo",
+      "weight_in_category": 0.3868310304490148,
+      "recipe": [
+        {
+          "ingredient": "sal y especies",
+          "qty": 1.5,
+          "type": "directo"
+        },
+        {
+          "ingredient": "cebolla blanca",
+          "qty": 40.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "tomate chonto",
+          "qty": 60.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "lechuga",
+          "qty": 70.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "aceita de fritura",
+          "qty": 30.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "papa para fritar",
+          "qty": 300.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "aceite vegetal",
+          "qty": 15.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "salsa bbq base",
+          "qty": 60.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "panela",
+          "qty": 60.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "chuleta de cerdo",
+          "qty": 350.0,
+          "type": "directo"
+        }
+      ]
+    },
+    {
+      "id": 45,
+      "name": "lomo encebollado criollo (1 porcion)",
+      "price": 42000.0,
+      "category": "cerdo",
+      "weight_in_category": 0.016033613120832513,
+      "recipe": [
+        {
+          "ingredient": "sal y especies",
+          "qty": 1.5,
+          "type": "directo"
+        },
+        {
+          "ingredient": "tomate chonto",
+          "qty": 60.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "lechuga",
+          "qty": 70.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "aceita de fritura",
+          "qty": 25.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "yuca frita",
+          "qty": 300.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "aceite vegetal",
+          "qty": 20.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "cebolla blanca",
+          "qty": 180.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "lomo de cerdo",
+          "qty": 350.0,
+          "type": "directo"
+        }
+      ]
+    },
+    {
+      "id": 44,
+      "name": "lomo quisado costeño (1 porcion)",
+      "price": 40000.0,
+      "category": "cerdo",
+      "weight_in_category": 0.3518177060886482,
+      "recipe": [
+        {
+          "ingredient": "cebolla larga",
+          "qty": 40.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "lechuga",
+          "qty": 70.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "aceita de fritura",
+          "qty": 20.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "platano verde",
+          "qty": 200.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "arroz blanco crudo",
+          "qty": 120.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "aceite vegetal",
+          "qty": 20.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "comino y especias",
+          "qty": 1.5,
+          "type": "directo"
+        },
+        {
+          "ingredient": "ajo",
+          "qty": 10.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "tomate chonto",
+          "qty": 120.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "cebolla blanca",
+          "qty": 100.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "lomo de cerdo",
+          "qty": 350.0,
+          "type": "directo"
+        }
+      ]
+    },
+    {
+      "id": 43,
+      "name": "lomo glaseado de maracuya (1 porcion)",
+      "price": 45000.0,
+      "category": "cerdo",
+      "weight_in_category": 0.04272985874617036,
+      "recipe": [
+        {
+          "ingredient": "sal y especies",
+          "qty": 1.5,
+          "type": "directo"
+        },
+        {
+          "ingredient": "cebolla larga",
+          "qty": 40.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "tomate chonto",
+          "qty": 60.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "lechuga",
+          "qty": 70.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "mantequilla",
+          "qty": 20.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "leche",
+          "qty": 70.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "pure de papa",
+          "qty": 300.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "aceite vegetal",
+          "qty": 15.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "vinagre",
+          "qty": 20.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "azucar",
+          "qty": 40.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "pulpa de maracuya",
+          "qty": 120.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "lomo de cerdo",
+          "qty": 350.0,
+          "type": "directo"
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "name": "lomo encocado de cerdo (1 porcion)",
+      "price": 42000.0,
+      "category": "cerdo",
+      "weight_in_category": 0.09801491474693788,
+      "recipe": [
+        {
+          "ingredient": "sal y especies",
+          "qty": 1.8,
+          "type": "directo"
+        },
+        {
+          "ingredient": "cebolla larga",
+          "qty": 40.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "tomate chonto",
+          "qty": 60.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "lechuga",
+          "qty": 70.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "aceita de fritura",
+          "qty": 20.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "platano verde",
+          "qty": 200.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "coco rallado natural",
+          "qty": 60.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "arroz blanco crudo",
+          "qty": 120.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "aceite vegetal",
+          "qty": 20.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "pimenton rojo",
+          "qty": 40.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "ajo",
+          "qty": 10.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "cebolla blanca",
+          "qty": 60.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "leche de coco ligera",
+          "qty": 220.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "lomo de cerdo",
+          "qty": 350.0,
+          "type": "directo"
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "name": "lomo a las finas hierbas troplicales (1 porcion)",
+      "price": 55000.0,
+      "category": "carne",
+      "weight_in_category": 0.25,
+      "recipe": [
+        {
+          "ingredient": "sal y especies",
+          "qty": 1.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "vegetales salteados",
+          "qty": 150.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "leche",
+          "qty": 70.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "papa",
+          "qty": 300.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "aceite vegetal",
+          "qty": 15.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "mantequilla",
+          "qty": 25.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "hierbas frescas (romero, tomillo)",
+          "qty": 5.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "lomo fino",
+          "qty": 250.0,
+          "type": "directo"
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "name": "lomo a la pimienta (1 porcion)",
+      "price": 55000.0,
+      "category": "carne",
+      "weight_in_category": 0.25,
+      "recipe": [
+        {
+          "ingredient": "sal y especies",
+          "qty": 1.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "vegetales salteados",
+          "qty": 150.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "leche",
+          "qty": 70.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "papa",
+          "qty": 300.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "aceite vegetal",
+          "qty": 15.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "mantequilla",
+          "qty": 25.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "crema de leche",
+          "qty": 120.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "pimienta negra",
+          "qty": 5.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "lomo fino",
+          "qty": 250.0,
+          "type": "directo"
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "name": "lomo encebollado costeño (1 porcion)",
+      "price": 52000.0,
+      "category": "carne",
+      "weight_in_category": 0.0,
+      "recipe": [
+        {
+          "ingredient": "sal y especies",
+          "qty": 1.5,
+          "type": "directo"
+        },
+        {
+          "ingredient": "tomate chonto",
+          "qty": 60.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "lechuga",
+          "qty": 70.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "aceita de fritura",
+          "qty": 25.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "yuca cocida/bollo",
+          "qty": 300.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "aceite vegetal",
+          "qty": 20.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "cebolla blanca",
+          "qty": 150.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "lomo fino",
+          "qty": 250.0,
+          "type": "directo"
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "name": "solomillo al ajillo criollo",
+      "price": 55000.0,
+      "category": "carne",
+      "weight_in_category": 0.25,
+      "recipe": [
+        {
+          "ingredient": "mantequilla",
+          "qty": 30.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "cebolla blanca",
+          "qty": 40.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "tomate chonto",
+          "qty": 60.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "lechuga",
+          "qty": 70.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "mantequilla en pure",
+          "qty": 20.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "leche",
+          "qty": 70.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "papa",
+          "qty": 300.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "aceite vegetal",
+          "qty": 15.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "ajo",
+          "qty": 20.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "solomillo fino",
+          "qty": 250.0,
+          "type": "directo"
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "name": "churrasco a la parrilla (1 porcion)",
+      "price": 55000.0,
+      "category": "carne",
+      "weight_in_category": 0.25,
+      "recipe": [
+        {
+          "ingredient": "cebolla blanca",
+          "qty": 40.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "tomate chonto",
+          "qty": 60.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "lechuga",
+          "qty": 70.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "aceita de fritura",
+          "qty": 30.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "papa para fritar",
+          "qty": 300.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "aceite vegetal",
+          "qty": 15.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "sal parrillera",
+          "qty": 1.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "churrasco de res",
+          "qty": 250.0,
+          "type": "directo"
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "name": "posta cartagenera tradicional (1 porcion)",
+      "price": 48000.0,
+      "category": "carne",
+      "weight_in_category": 0.0,
+      "recipe": [
+        {
+          "ingredient": "sal y especies",
+          "qty": 1.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "cebollin",
+          "qty": 40.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "tomate chonto",
+          "qty": 60.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "lechuga",
+          "qty": 70.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "aceita de fritura",
+          "qty": 20.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "platano verde",
+          "qty": 200.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "coco rallado natural",
+          "qty": 60.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "arroz blanco crudo",
+          "qty": 120.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "aceite vegetal",
+          "qty": 20.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "comino y especias",
+          "qty": 1.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "ajo",
+          "qty": 10.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "cebolla blanca",
+          "qty": 80.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "panela",
+          "qty": 80.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "posta negra de res",
+          "qty": 250.0,
+          "type": "directo"
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "name": "posta cartagenera (1 porcion)",
+      "price": 48000.0,
+      "category": "pollo",
+      "weight_in_category": 0.0,
+      "recipe": []
+    },
+    {
+      "id": 34,
+      "name": "alitas agridulces (piña o tamarindo)",
+      "price": 38000.0,
+      "category": "pollo",
+      "weight_in_category": 0.15911320683643404,
+      "recipe": [
+        {
+          "ingredient": "sal y especies",
+          "qty": 1.8,
+          "type": "directo"
+        },
+        {
+          "ingredient": "cebolla blanca",
+          "qty": 40.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "tomate chonto",
+          "qty": 60.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "lechuga",
+          "qty": 60.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "aceite vegetal",
+          "qty": 20.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "vinagre",
+          "qty": 20.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "azucar",
+          "qty": 30.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "pulpa de piña o tamarindo",
+          "qty": 80.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "alitas de pollo",
+          "qty": 400.0,
+          "type": "directo"
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "name": "alitas bbq tropical (panela y limon)",
+      "price": 38000.0,
+      "category": "pollo",
+      "weight_in_category": 0.26532913594876195,
+      "recipe": [
+        {
+          "ingredient": "sal y especies",
+          "qty": 1.8,
+          "type": "directo"
+        },
+        {
+          "ingredient": "cebolla blanca",
+          "qty": 40.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "tomate chonto",
+          "qty": 60.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "lechuga",
+          "qty": 60.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "aceita de fritura",
+          "qty": 20.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "platano verde",
+          "qty": 200.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "aceite vegetal",
+          "qty": 20.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "salsa bbq base",
+          "qty": 60.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "limon",
+          "qty": 40.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "panela",
+          "qty": 60.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "alitas de pollo",
+          "qty": 400.0,
+          "type": "directo"
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "name": "pechuga en salsa de champiñones",
+      "price": 48000.0,
+      "category": "pollo",
+      "weight_in_category": 0.24697961176710218,
+      "recipe": [
+        {
+          "ingredient": "sal y especies",
+          "qty": 1.8,
+          "type": "directo"
+        },
+        {
+          "ingredient": "aceite vegetal",
+          "qty": 15.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "vegetales salteados",
+          "qty": 150.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "pure de papa",
+          "qty": 250.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "ajo",
+          "qty": 8.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "mantequilla",
+          "qty": 20.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "crema de leche",
+          "qty": 100.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "champiñones frescos",
+          "qty": 120.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "pechuga de pollo",
+          "qty": 250.0,
+          "type": "directo"
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "name": "pechuga gratinada costeña (1 porcion)",
+      "price": 46000.0,
+      "category": "pollo",
+      "weight_in_category": 0.2828260220602827,
+      "recipe": [
+        {
+          "ingredient": "sal y especies",
+          "qty": 1.8,
+          "type": "directo"
+        },
+        {
+          "ingredient": "aceite vegetal",
+          "qty": 15.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "vegetales salteados",
+          "qty": 150.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "pure de papa",
+          "qty": 250.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "crema de leche",
+          "qty": 80.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "suero costeño",
+          "qty": 60.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "queso mozzarella rallado",
+          "qty": 80.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "pechuga de pollo",
+          "qty": 250.0,
+          "type": "directo"
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "name": "pechuga al ajillo costeño(1 porcion)",
+      "price": 42000.0,
+      "category": "pollo",
+      "weight_in_category": 0.04575202338741917,
+      "recipe": [
+        {
+          "ingredient": "sal y especies",
+          "qty": 1.8,
+          "type": "directo"
+        },
+        {
+          "ingredient": "cebolla blanca",
+          "qty": 40.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "tomate chonto",
+          "qty": 60.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "lechuga",
+          "qty": 60.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "mantequilla en pure",
+          "qty": 15.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "leche",
+          "qty": 60.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "pure de papa",
+          "qty": 250.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "aceite vegetal",
+          "qty": 15.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "mantequilla",
+          "qty": 25.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "ajo",
+          "qty": 20.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "pechuga de pollo",
+          "qty": 250.0,
+          "type": "directo"
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "name": "pechuga encocada en coco (1 porcion)",
+      "price": 45000.0,
+      "category": "pollo",
+      "weight_in_category": 0.0,
+      "recipe": [
+        {
+          "ingredient": "sal y especies",
+          "qty": 1.8,
+          "type": "directo"
+        },
+        {
+          "ingredient": "cebolla larga",
+          "qty": 40.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "tomate chonto",
+          "qty": 60.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "lechuga",
+          "qty": 200.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "aceite vegetal",
+          "qty": 20.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "pimenton rojo",
+          "qty": 40.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "ajo",
+          "qty": 10.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "cebolla blanca",
+          "qty": 60.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "leche de coco ligera",
+          "qty": 200.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "coco rallado natural",
+          "qty": 60.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "arroz blanco crudo",
+          "qty": 120.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "pechuga de pollo",
+          "qty": 250.0,
+          "type": "directo"
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "name": "langostino caribeño (1 porcion)",
+      "price": 160000.0,
+      "category": "especialidades del mar",
+      "weight_in_category": 0.4537519440618602,
+      "recipe": [
+        {
+          "ingredient": "sal y especies",
+          "qty": 2.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "lechuga",
+          "qty": 60.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "cebolla blanca",
+          "qty": 40.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "tomate chonto",
+          "qty": 60.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "aguacate",
+          "qty": 150.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "aceita de fritura",
+          "qty": 20.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "platano verde",
+          "qty": 200.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "limon",
+          "qty": 1000.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "ajo",
+          "qty": 10.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "mantequilla",
+          "qty": 30.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "langosta fresca",
+          "qty": 450.0,
+          "type": "directo"
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "name": "langostinos apanados",
+      "price": 60000.0,
+      "category": "especialidades del mar",
+      "weight_in_category": 0.047541487301168465,
+      "recipe": [
+        {
+          "ingredient": "sal y especies",
+          "qty": 1.8,
+          "type": "directo"
+        },
+        {
+          "ingredient": "cebolla blanca",
+          "qty": 40.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "tomate chonto",
+          "qty": 60.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "lechuga",
+          "qty": 60.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "leche",
+          "qty": 50.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "mantequilla",
+          "qty": 20.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "platano maduro",
+          "qty": 300.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "aceita de fritura",
+          "qty": 40.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "pan rayado",
+          "qty": 60.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "huevos",
+          "qty": 2.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "harina de trigo",
+          "qty": 40.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "langostino limpio",
+          "qty": 200.0,
+          "type": "directo"
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "name": "cazuela de mariscos gratinada (1 porcion)",
+      "price": 70000.0,
+      "category": "especialidades del mar",
+      "weight_in_category": 0.4987065686369713,
+      "recipe": [
+        {
+          "ingredient": "platano verde",
+          "qty": 180.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "coco rallado natural",
+          "qty": 50.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "arroz blanco crudo",
+          "qty": 100.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "sal y especies",
+          "qty": 2.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "cilantro fresco",
+          "qty": 10.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "aceite vegetal",
+          "qty": 20.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "mantequilla",
+          "qty": 15.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "ajo",
+          "qty": 8.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "pimenton rojo",
+          "qty": 15.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "cebolla larga",
+          "qty": 60.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "queso para gratinar",
+          "qty": 60.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "crema de leche",
+          "qty": 120.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "leche de coco ligera",
+          "qty": 180.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "pescado (corvina o robalo)",
+          "qty": 120.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "almeja",
+          "qty": 80.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "mejillon",
+          "qty": 80.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "calamar",
+          "qty": 80.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "camaron limpio",
+          "qty": 120.0,
+          "type": "directo"
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "name": "cazuela de mariscos (1 porcion)",
+      "price": 60000.0,
+      "category": "especialidades del mar",
+      "weight_in_category": 0.0,
+      "recipe": [
+        {
+          "ingredient": "platano verde",
+          "qty": 180.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "coco rallado natural",
+          "qty": 50.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "arroz blanco crudo",
+          "qty": 100.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "sal y especies",
+          "qty": 2.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "cilantro fresco",
+          "qty": 10.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "aceite vegetal",
+          "qty": 20.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "mantequilla",
+          "qty": 15.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "ajo",
+          "qty": 8.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "zanahoria",
+          "qty": 40.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "pimenton rojo",
+          "qty": 40.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "cebolla larga",
+          "qty": 60.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "crema de leche",
+          "qty": 120.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "leche de coco ligera",
+          "qty": 200.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "pescado (corvina o robalo)",
+          "qty": 120.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "almeja",
+          "qty": 80.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "mejillon",
+          "qty": 80.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "calamar",
+          "qty": 80.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "camaron limpio",
+          "qty": 120.0,
+          "type": "directo"
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "name": "mojarra en zumo de coco (1 porcion)",
+      "price": 55000.0,
+      "category": "filetes de pescado",
+      "weight_in_category": 0.2099231795786731,
+      "recipe": [
+        {
+          "ingredient": "sal y especies",
+          "qty": 1.8,
+          "type": "directo"
+        },
+        {
+          "ingredient": "cebolla blanca",
+          "qty": 40.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "tomate chonto",
+          "qty": 60.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "lechuga",
+          "qty": 60.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "aceita de fritura",
+          "qty": 20.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "platano verde",
+          "qty": 200.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "aceite vegetal",
+          "qty": 15.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "pimenton rojo",
+          "qty": 40.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "ajo",
+          "qty": 10.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "cebolla blanca",
+          "qty": 60.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "leche de coco ligera",
+          "qty": 250.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "mojarra entera limpia",
+          "qty": 450.0,
+          "type": "directo"
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "name": "posta de robalo en leche de coco (1 porcion)",
+      "price": 55000.0,
+      "category": "filetes de pescado",
+      "weight_in_category": 0.2527984266077691,
+      "recipe": [
+        {
+          "ingredient": "sal y especies",
+          "qty": 1.8,
+          "type": "directo"
+        },
+        {
+          "ingredient": "cebolla larga + cabezona",
+          "qty": 40.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "tomate chonto",
+          "qty": 60.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "lechuga",
+          "qty": 60.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "aceita de fritura",
+          "qty": 20.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "platano verde",
+          "qty": 200.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "aceite vegetal",
+          "qty": 15.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "pimenton",
+          "qty": 40.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "ajo",
+          "qty": 10.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "leche de coco ligera",
+          "qty": 200.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "posta de robalo",
+          "qty": 250.0,
+          "type": "directo"
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "name": "filete de tilapia frita(1 porcion)",
+      "price": 45000.0,
+      "category": "filetes de pescado",
+      "weight_in_category": 0.34254375675734333,
+      "recipe": [
+        {
+          "ingredient": "sal y especies",
+          "qty": 1.2,
+          "type": "directo"
+        },
+        {
+          "ingredient": "cebolla blanca",
+          "qty": 40.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "tomate chonto",
+          "qty": 60.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "lechuga",
+          "qty": 60.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "aceita de fritura",
+          "qty": 20.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "platano verde",
+          "qty": 200.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "limon",
+          "qty": 30.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "aceite vegetal",
+          "qty": 30.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "filete de tilapia",
+          "qty": 250.0,
+          "type": "directo"
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "name": "filete de corvina a la marinera",
+      "price": 52000.0,
+      "category": "filetes de pescado",
+      "weight_in_category": 0.1947346370562145,
+      "recipe": [
+        {
+          "ingredient": "sal y especies",
+          "qty": 1.8,
+          "type": "directo"
+        },
+        {
+          "ingredient": "cebolla larga + cabezona",
+          "qty": 40.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "tomate",
+          "qty": 60.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "lechuga",
+          "qty": 60.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "aceita de fritura",
+          "qty": 20.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "platano verde",
+          "qty": 200.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "aceite vegetal",
+          "qty": 20.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "ajo",
+          "qty": 10.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "tomate chonto",
+          "qty": 80.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "pimenton",
+          "qty": 40.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "cebolla blanca",
+          "qty": 50.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "calamar",
+          "qty": 50.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "camaron",
+          "qty": 60.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "filete de corvina",
+          "qty": 250.0,
+          "type": "directo"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "name": "filete de robalo al ajillo  costeño (1 porcion)",
+      "price": 48000.0,
+      "category": "filetes de pescado",
+      "weight_in_category": 0.0,
+      "recipe": [
+        {
+          "ingredient": "sal y especies",
+          "qty": 1.5,
+          "type": "directo"
+        },
+        {
+          "ingredient": "cebolla blanca",
+          "qty": 40.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "tomate chonto",
+          "qty": 60.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "lechuga",
+          "qty": 60.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "aceite vegetal",
+          "qty": 20.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "platano verde",
+          "qty": 200.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "limon",
+          "qty": 30.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "aceite vegetal",
+          "qty": 15.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "mantequilla",
+          "qty": 20.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "ajo",
+          "qty": 15.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "filete de robalo",
+          "qty": 250.0,
+          "type": "directo"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "name": "pargo frito (1 porcion)",
+      "price": 42000.0,
+      "category": "pescados fritos",
+      "weight_in_category": 1.0,
+      "recipe": [
+        {
+          "ingredient": "limon, cebolla y cilantro",
+          "qty": 34.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "cebolla blanca",
+          "qty": 40.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "tomate chonto",
+          "qty": 60.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "lechuga",
+          "qty": 60.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "platano verde",
+          "qty": 200.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "aceite vegetal",
+          "qty": 40.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "coco rallado natural",
+          "qty": 60.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "arroz blanco crudo",
+          "qty": 120.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "pargo entero",
+          "qty": 450.0,
+          "type": "directo"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "name": "mojarra frita (1 porcion)",
+      "price": 34000.0,
+      "category": "pescados fritos",
+      "weight_in_category": 0.0,
+      "recipe": [
+        {
+          "ingredient": "limon, cebolla y cilantro",
+          "qty": 34.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "cebolla blanca",
+          "qty": 40.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "tomate chonto",
+          "qty": 60.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "lechuga",
+          "qty": 60.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "platano verde",
+          "qty": 200.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "aceite vegetal",
+          "qty": 40.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "coco rallado natural",
+          "qty": 60.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "arroz blanco crudo",
+          "qty": 120.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "mojarra entera limpia",
+          "qty": 450.0,
+          "type": "directo"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "name": "arroz de mariscos",
+      "price": 45000.0,
+      "category": "arroces tipicos caribeños",
+      "weight_in_category": 0.4049440726724287,
+      "recipe": [
+        {
+          "ingredient": "sal y especies",
+          "qty": 1.5,
+          "type": "directo"
+        },
+        {
+          "ingredient": "caldo de pescado",
+          "qty": 400.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "aceite vegetal",
+          "qty": 20.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "cilantro fresco",
+          "qty": 10.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "ajo",
+          "qty": 8.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "tomate chonto",
+          "qty": 70.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "pimenton rojo",
+          "qty": 30.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "cebolla blanca",
+          "qty": 40.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "pescado blanco fresco",
+          "qty": 80.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "almeja",
+          "qty": 80.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "mejillon",
+          "qty": 80.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "calamar",
+          "qty": 80.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "camaron",
+          "qty": 100.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "arroz cocido",
+          "qty": 120.0,
+          "type": "directo"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "name": "arroz apastelado de cerdo (1 porcion)",
+      "price": 28000.0,
+      "category": "arroces tipicos caribeños",
+      "weight_in_category": 0.0,
+      "recipe": [
+        {
+          "ingredient": "caldo de cerdo",
+          "qty": 340.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "achiote, comino y sal",
+          "qty": 10.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "aceite vegetal",
+          "qty": 15.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "pasta de tomate",
+          "qty": 15.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "cebollin",
+          "qty": 10.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "cilantro fresco",
+          "qty": 10.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "ajo",
+          "qty": 8.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "tomate chonto",
+          "qty": 70.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "pimenton rojo",
+          "qty": 30.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "cebolla larga",
+          "qty": 20.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "cebolla blanca",
+          "qty": 40.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "chicharron",
+          "qty": 60.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "costilla de cerdo",
+          "qty": 100.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "pulpa de cerdo",
+          "qty": 150.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "arroz cocido",
+          "qty": 120.0,
+          "type": "directo"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "name": "arroz con pollo costeño (1 porcion)",
+      "price": 28000.0,
+      "category": "arroces tipicos caribeños",
+      "weight_in_category": 0.5950559273275713,
+      "recipe": [
+        {
+          "ingredient": "caldo de pollo",
+          "qty": 350.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "sal y especies",
+          "qty": 1.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "cilantro fresco",
+          "qty": 10.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "pasta de tomate",
+          "qty": 20.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "aceite vegetal",
+          "qty": 15.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "ajo",
+          "qty": 8.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "tomate chonto",
+          "qty": 70.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "cebolla larga",
+          "qty": 20.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "cebolla blanca",
+          "qty": 40.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "maiz tierno",
+          "qty": 40.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "arveja",
+          "qty": 40.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "zanahoria",
+          "qty": 50.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "pechuga de pollo",
+          "qty": 180.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "arroz cocido",
+          "qty": 120.0,
+          "type": "directo"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "name": "sancocho de costilla",
+      "price": 19000.0,
+      "category": "sopas y tradicion costeña",
+      "weight_in_category": 0.4937397365390409,
+      "recipe": [
+        {
+          "ingredient": "aceita absorbido",
+          "qty": 10.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "limon, cebolla y cilantro",
+          "qty": 10.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "ajo",
+          "qty": 5.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "cebolla larga + cabezona",
+          "qty": 70.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "auyama",
+          "qty": 100.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "platano maduro",
+          "qty": 100.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "ñame espino",
+          "qty": 120.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "papa/bechamel",
+          "qty": 120.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "yuca cocida/bollo",
+          "qty": 120.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "arroz cocido",
+          "qty": 120.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "costilla de res",
+          "qty": 300.0,
+          "type": "directo"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "name": "sancocho de pescado",
+      "price": 21000.0,
+      "category": "sopas y tradicion costeña",
+      "weight_in_category": 0.5062602634609591,
+      "recipe": [
+        {
+          "ingredient": "aceita absorbido",
+          "qty": 10.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "limon, cebolla y cilantro",
+          "qty": 10.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "ajo",
+          "qty": 5.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "cebolla larga + cabezona",
+          "qty": 70.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "auyama",
+          "qty": 100.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "platano maduro",
+          "qty": 100.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "ñame espino",
+          "qty": 120.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "papa/bechamel",
+          "qty": 120.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "yuca cocida/bollo",
+          "qty": 120.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "arroz cocido",
+          "qty": 120.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "costilla de res",
+          "qty": 300.0,
+          "type": "directo"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "name": "mote de queso (individual)",
+      "price": 21000.0,
+      "category": "sopas y tradicion costeña",
+      "weight_in_category": 0.0,
+      "recipe": [
+        {
+          "ingredient": "leche de coco ligera",
+          "qty": 50.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "aceita absorbido",
+          "qty": 10.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "ajo",
+          "qty": 5.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "cebolla blanca",
+          "qty": 40.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "suero costeño",
+          "qty": 40.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "queso costeño",
+          "qty": 120.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "ñame espino",
+          "qty": 250.0,
+          "type": "directo"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "name": "croquetas de pescado",
+      "price": 21000.0,
+      "category": "entradas caribeñas",
+      "weight_in_category": 0.3273635346612872,
+      "recipe": [
+        {
+          "ingredient": "aceita absorbido",
+          "qty": 60.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "pan rallado + huevp",
+          "qty": 1.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "papa/bechamel",
+          "qty": 60.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "pescado molido",
+          "qty": 120.0,
+          "type": "directo"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "name": "bandeja de fritos costeños",
+      "price": 19000.0,
+      "category": "entradas caribeñas",
+      "weight_in_category": 0.3694673024146891,
+      "recipe": [
+        {
+          "ingredient": "aceita absorbido",
+          "qty": 60.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "yuca cocida/bollo",
+          "qty": 50.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "empanadita",
+          "qty": 1.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "arepa frita",
+          "qty": 1.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "carimañola",
+          "qty": 1.0,
+          "type": "directo"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "name": "coctel de camaron con coco",
+      "price": 31000.0,
+      "category": "entradas caribeñas",
+      "weight_in_category": 0.09853289042621136,
+      "recipe": [
+        {
+          "ingredient": "limon, cebolla y cilantro",
+          "qty": 50.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "salsa rosada + coco",
+          "qty": 60.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "camaron",
+          "qty": 150.0,
+          "type": "directo"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "ceviche cartagenero",
+      "price": 27000.0,
+      "category": "entradas caribeñas",
+      "weight_in_category": 0.050935156760789566,
+      "recipe": [
+        {
+          "ingredient": "leche de coco ligera",
+          "qty": 30.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "limon, cebolla y cilantro",
+          "qty": 50.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "pescado blanco fresco",
+          "qty": 150.0,
+          "type": "directo"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "patacones con hogao y queso",
+      "price": 16000.0,
+      "category": "entradas caribeñas",
+      "weight_in_category": 0.15370111573702275,
+      "recipe": [
+        {
+          "ingredient": "aceita absorbido",
+          "qty": 15.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "hogao",
+          "qty": 50.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "queso costeño",
+          "qty": 40.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "platano maduro",
+          "qty": 300.0,
+          "type": "directo"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "cabeza gato (platano + hogao + guacamola + chicharron)",
+      "price": 16000.0,
+      "category": "entradas caribeñas",
+      "weight_in_category": 0.0,
+      "recipe": [
+        {
+          "ingredient": "platano maduro",
+          "qty": 250.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "queso costeño",
+          "qty": 20.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "hogao",
+          "qty": 60.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "aguacate",
+          "qty": 60.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "chicharron",
+          "qty": 80.0,
+          "type": "directo"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "desayuno beggie caribe",
+      "price": 19000.0,
+      "category": "desayunos costeños",
+      "weight_in_category": 0.23552331060422074,
+      "recipe": [
+        {
+          "ingredient": "fruta(patilla,melon,piña o papaya)",
+          "qty": 250.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "aguacate",
+          "qty": 60.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "ensalada fresca",
+          "qty": 80.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "hogao",
+          "qty": 60.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "yuca cocida/bollo",
+          "qty": 200.0,
+          "type": "directo"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "chicharron con yuca o bollo",
+      "price": 23000.0,
+      "category": "desayunos costeños",
+      "weight_in_category": 0.04958796660951259,
+      "recipe": [
+        {
+          "ingredient": "suero costeño",
+          "qty": 30.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "yuca cocida/bollo",
+          "qty": 180.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "chicharron",
+          "qty": 250.0,
+          "type": "directo"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "calentado costeño",
+      "price": 20000.0,
+      "category": "desayunos costeños",
+      "weight_in_category": 0.34068176048688514,
+      "recipe": [
+        {
+          "ingredient": "hogao",
+          "qty": 40.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "arepa",
+          "qty": 80.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "huevos",
+          "qty": 1.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "carne molida",
+          "qty": 70.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "arroz cocido",
+          "qty": 120.0,
+          "type": "directo"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "arepa de huevo tradicional(con carne molida)",
+      "price": 8500.0,
+      "category": "desayunos costeños",
+      "weight_in_category": 0.3742069622993815,
+      "recipe": [
+        {
+          "ingredient": "aceita absorbido",
+          "qty": 15.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "carne molida",
+          "qty": 70.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "huevos",
+          "qty": 1.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "harina de maiz",
+          "qty": 120.0,
+          "type": "directo"
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "name": "desayuno la palenquera (costeño mixto)",
+      "price": 21000.0,
+      "category": "desayunos costeños",
+      "weight_in_category": 0.0,
+      "recipe": [
+        {
+          "ingredient": "jugo natural pequeño",
+          "qty": 1.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "café o aromatica",
+          "qty": 1.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "fruta(patilla,melon,piña o papaya)",
+          "qty": 250.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "suero costeño",
+          "qty": 30.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "queso costeño",
+          "qty": 40.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "tomate + cebolla (perico)",
+          "qty": 80.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "huevos",
+          "qty": 3.0,
+          "type": "directo"
+        },
+        {
+          "ingredient": "harina de maiz",
+          "qty": 120.0,
+          "type": "directo"
+        }
+      ]
+    }
+  ],
+  "demand": {
+    "hist_years": [
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022
+    ],
+    "hist_tourists": [
+      828313,
+      835859,
+      844348,
+      854289,
+      866053,
+      879262,
+      892767,
+      904962,
+      914972,
+      921616,
+      925055
+    ],
+    "purchasing_power_pct": 0.85,
+    "seafood_preference_pct": 0.75,
+    "service_probability_pct": 0.3,
+    "market_shares": [
+      0.13,
+      0.14,
+      0.14,
+      0.15,
+      0.15
+    ],
+    "schedule_shares": {
+      "mañana": 0.2,
+      "medio dia": 0.65,
+      "tarde/noche": 0.15
+    },
+    "client_types": [
+      {
+        "name": "1 persona",
+        "share": 0.05,
+        "adults": 1,
+        "kids": 0
+      },
+      {
+        "name": "2 personas",
+        "share": 0.15,
+        "adults": 2,
+        "kids": 0
+      },
+      {
+        "name": "1 familia (1 pareja + 1 hijo)",
+        "share": 0.3,
+        "adults": 2,
+        "kids": 1
+      },
+      {
+        "name": "1 familia (1 pareja + 2 hijo)",
+        "share": 0.25,
+        "adults": 2,
+        "kids": 2
+      },
+      {
+        "name": "1 familia (1 pareja + 3 hijo)",
+        "share": 0.25,
+        "adults": 2,
+        "kids": 3
+      }
+    ],
+    "frequency_per_year": 5.0
+  },
+  "payroll_rules": {
+    "primas": 0.08333333333333333,
+    "vacaciones": 0.041666666666666664,
+    "cesantias": 0.08333333333333333,
+    "intereses_cesantias": 0.01,
+    "salud": 0.12,
+    "pension": 0.085,
+    "arl": 0.005,
+    "caja_compensacion": 0.04
+  },
+  "fixed_items": [
+    {
+      "tipo": "gasto",
+      "departamento": "ventas",
+      "categoria": "otros",
+      "concepto": "reemplazo de cristaleria",
+      "importe_anual": 5000000.0
+    },
+    {
+      "tipo": "gasto",
+      "departamento": "ventas",
+      "categoria": "nomina",
+      "concepto": "guarda de seguridad",
+      "importe_anual": 105720000.0
+    },
+    {
+      "tipo": "gasto",
+      "departamento": "ventas",
+      "categoria": "honorarios",
+      "concepto": "Campañas de pauta digital (estacional)",
+      "importe_anual": 6000000.0
+    },
+    {
+      "tipo": "gasto",
+      "departamento": "ventas",
+      "categoria": "honorarios",
+      "concepto": "Campañas de pauta digital (estacional)",
+      "importe_anual": 6000000.0
+    },
+    {
+      "tipo": "gasto",
+      "departamento": "ventas",
+      "categoria": "honorarios",
+      "concepto": "Creador externo bimensual (foto/video profesional)",
+      "importe_anual": 9000000.0
+    },
+    {
+      "tipo": "gasto",
+      "departamento": "ventas",
+      "categoria": "nomina",
+      "concepto": "Pasante interno (gestión diaria digital)",
+      "importe_anual": 14096000.0
+    },
+    {
+      "tipo": "costo",
+      "departamento": "produccion",
+      "categoria": "otros",
+      "concepto": "Uniformes + zapatos (dotación completa del restaurante)",
+      "importe_anual": 71654666.67
+    },
+    {
+      "tipo": "gasto",
+      "departamento": "ventas",
+      "categoria": "otros",
+      "concepto": "WhatsApp Business + líneas corporativas",
+      "importe_anual": 1920000.0
+    },
+    {
+      "tipo": "gasto",
+      "departamento": "ventas",
+      "categoria": "otros",
+      "concepto": "Compliance operativo (control de cargas, higiene y normatividad)",
+      "importe_anual": 4800000.0
+    },
+    {
+      "tipo": "gasto",
+      "departamento": "ventas",
+      "categoria": "otros",
+      "concepto": "Señalización + reposición normativa (BPM / evacuación / seguridad)",
+      "importe_anual": 1800000.0
+    },
+    {
+      "tipo": "gasto",
+      "departamento": "ventas",
+      "categoria": "otros",
+      "concepto": "reposicion por rotura",
+      "importe_anual": 24000000.0
+    },
+    {
+      "tipo": "gasto",
+      "departamento": "ventas",
+      "categoria": "otros",
+      "concepto": "trampa de grasas",
+      "importe_anual": 9600000.0
+    },
+    {
+      "tipo": "gasto",
+      "departamento": "ventas",
+      "categoria": "otros",
+      "concepto": "mantenimiento de lockers",
+      "importe_anual": 14400000.0
+    },
+    {
+      "tipo": "gasto",
+      "departamento": "ventas",
+      "categoria": "otros",
+      "concepto": "servilleta premium",
+      "importe_anual": 10800000.0
+    },
+    {
+      "tipo": "gasto",
+      "departamento": "ventas",
+      "categoria": "otros",
+      "concepto": "consumibles",
+      "importe_anual": 26400000.0
+    },
+    {
+      "tipo": "costo",
+      "departamento": "produccion",
+      "categoria": "servicios",
+      "concepto": "mantenimiento",
+      "importe_anual": 147999984.0
+    },
+    {
+      "tipo": "gasto",
+      "departamento": "administracion",
+      "categoria": "servicios",
+      "concepto": "datafonos",
+      "importe_anual": 5400000.0
+    },
+    {
+      "tipo": "gasto",
+      "departamento": "administracion",
+      "categoria": "servicios",
+      "concepto": "internet",
+      "importe_anual": 6000000.0
+    },
+    {
+      "tipo": "costo",
+      "departamento": "produccion",
+      "categoria": "servicios",
+      "concepto": "gas",
+      "importe_anual": 75999996.0
+    },
+    {
+      "tipo": "gasto",
+      "departamento": "ventas",
+      "categoria": "servicios",
+      "concepto": "agua",
+      "importe_anual": 53599992.0
+    },
+    {
+      "tipo": "gasto",
+      "departamento": "ventas",
+      "categoria": "servicios",
+      "concepto": "energia",
+      "importe_anual": 255999996.0
+    },
+    {
+      "tipo": "gasto",
+      "departamento": "ventas",
+      "categoria": "nomina",
+      "concepto": "auxiliar de reservas",
+      "importe_anual": 35240000.0
+    },
+    {
+      "tipo": "gasto",
+      "departamento": "ventas",
+      "categoria": "nomina",
+      "concepto": "bartender",
+      "importe_anual": 126864000.0
+    },
+    {
+      "tipo": "gasto",
+      "departamento": "ventas",
+      "categoria": "nomina",
+      "concepto": "runners",
+      "importe_anual": 66956000.0
+    },
+    {
+      "tipo": "gasto",
+      "departamento": "ventas",
+      "categoria": "nomina",
+      "concepto": "capitanes de servicio",
+      "importe_anual": 77528000.0
+    },
+    {
+      "tipo": "costo",
+      "departamento": "produccion",
+      "categoria": "nomina",
+      "concepto": "cocineros multifuncion",
+      "importe_anual": 193820000.0
+    },
+    {
+      "tipo": "costo",
+      "departamento": "produccion",
+      "categoria": "nomina",
+      "concepto": "segundo de cocina",
+      "importe_anual": 49336000.0
+    },
+    {
+      "tipo": "costo",
+      "departamento": "produccion",
+      "categoria": "nomina",
+      "concepto": "chef ejecutivo",
+      "importe_anual": 74004000.0
+    },
+    {
+      "tipo": "gasto",
+      "departamento": "administracion",
+      "categoria": "nomina",
+      "concepto": "asistente administrativo",
+      "importe_anual": 38764000.0
+    },
+    {
+      "tipo": "gasto",
+      "departamento": "administracion",
+      "categoria": "nomina",
+      "concepto": "administrador general",
+      "importe_anual": 79290000.0
+    },
+    {
+      "tipo": "costo",
+      "departamento": "produccion",
+      "categoria": "nomina",
+      "concepto": "auxiliar de compras",
+      "importe_anual": 35240000.0
+    },
+    {
+      "tipo": "gasto",
+      "departamento": "ventas",
+      "categoria": "nomina",
+      "concepto": "stewards",
+      "importe_anual": 105720000.0
+    },
+    {
+      "tipo": "gasto",
+      "departamento": "ventas",
+      "categoria": "nomina",
+      "concepto": "hostess",
+      "importe_anual": 70480000.0
+    },
+    {
+      "tipo": "gasto",
+      "departamento": "ventas",
+      "categoria": "nomina",
+      "concepto": "meseros",
+      "importe_anual": 493360000.0
+    },
+    {
+      "tipo": "gasto",
+      "departamento": "ventas",
+      "categoria": "nomina",
+      "concepto": "auxiliar de bar",
+      "importe_anual": 70480000.0
+    },
+    {
+      "tipo": "gasto",
+      "departamento": "ventas",
+      "categoria": "nomina",
+      "concepto": "baristas",
+      "importe_anual": 70480000.0
+    },
+    {
+      "tipo": "gasto",
+      "departamento": "ventas",
+      "categoria": "nomina",
+      "concepto": "cajero",
+      "importe_anual": 105720000.0
+    },
+    {
+      "tipo": "costo",
+      "departamento": "produccion",
+      "categoria": "nomina",
+      "concepto": "limpieza",
+      "importe_anual": 140960000.0
+    },
+    {
+      "tipo": "costo",
+      "departamento": "produccion",
+      "categoria": "nomina",
+      "concepto": "mantenimiento",
+      "importe_anual": 35240000.0
+    },
+    {
+      "tipo": "gasto",
+      "departamento": "administracion",
+      "categoria": "servicios",
+      "concepto": "Seguros obligatorios/recomendados (RC, multirriesgo)",
+      "importe_anual": 12000000.0
+    },
+    {
+      "tipo": "gasto",
+      "departamento": "administracion",
+      "categoria": "honorarios",
+      "concepto": "Revisoría / contabilidad (cumplimiento legal y tributario)",
+      "importe_anual": 18000000.0
+    },
+    {
+      "tipo": "costo",
+      "departamento": "produccion",
+      "categoria": "permisos y licencias",
+      "concepto": "Certificados manipulación de alimentos (personal)",
+      "importe_anual": 2400000.0
+    },
+    {
+      "tipo": "gasto",
+      "departamento": "produccion",
+      "categoria": "servicios",
+      "concepto": "Gestión de residuos sólidos (recolección comercial)",
+      "importe_anual": 9600000.0
+    },
+    {
+      "tipo": "gasto",
+      "departamento": "ventas",
+      "categoria": "permisos y licencias",
+      "concepto": "SAYCO + ACINPRO (música y comunicación pública)",
+      "importe_anual": 14400000.0
+    },
+    {
+      "tipo": "gasto",
+      "departamento": "ventas",
+      "categoria": "permisos y licencias",
+      "concepto": "Permiso de publicidad exterior (aviso/letrero)",
+      "importe_anual": 2500000.0
+    },
+    {
+      "tipo": "gasto",
+      "departamento": "ventas",
+      "categoria": "permisos y licencias",
+      "concepto": "Permiso / autorización venta de alcohol",
+      "importe_anual": 5000000.0
+    },
+    {
+      "tipo": "gasto",
+      "departamento": "administracion",
+      "categoria": "permisos y licencias",
+      "concepto": "Facturación electrónica (software/proveedor tecnológico)",
+      "importe_anual": 1500000.0
+    },
+    {
+      "tipo": "gasto",
+      "departamento": "administracion",
+      "categoria": "servicios",
+      "concepto": "Renovación matrícula mercantil",
+      "importe_anual": 1800000.0
+    },
+    {
+      "tipo": "gasto",
+      "departamento": "administracion",
+      "categoria": "servicios",
+      "concepto": "Plan de Gestión del Riesgo (documento + señalización + simulacro)",
+      "importe_anual": 2500000.0
+    },
+    {
+      "tipo": "costo",
+      "departamento": "produccion",
+      "categoria": "servicios",
+      "concepto": "Inspección / concepto de Bomberos (seguridad humana)",
+      "importe_anual": 2500000.0
+    },
+    {
+      "tipo": "costo",
+      "departamento": "produccion",
+      "categoria": "servicios",
+      "concepto": "Control de plagas / saneamiento",
+      "importe_anual": 6000000.0
+    },
+    {
+      "tipo": "gasto",
+      "departamento": "administracion",
+      "categoria": "permisos y licencias",
+      "concepto": "viabilidad ambiental + Plan de Manejo Ambiental (PMA)",
+      "importe_anual": 4000000.0
+    },
+    {
+      "tipo": "gasto",
+      "departamento": "administracion",
+      "categoria": "permisos y licencias",
+      "concepto": "Aprovechamiento económico del espacio público (ocupación playa)",
+      "importe_anual": 60000000.0
+    },
+    {
+      "tipo": "gasto",
+      "departamento": "administracion",
+      "categoria": "permisos y licencias",
+      "concepto": "concesión para ocupación playa-bajamar",
+      "importe_anual": 5000000.0
+    }
+  ],
+  "payroll_items": [
+    {
+      "departamento": "ventas",
+      "role": "guarda de seguridad",
+      "has_benefits": true,
+      "qty": 3,
+      "monthly_salary": 2000000.0
+    },
+    {
+      "departamento": "ventas",
+      "role": "Pasante interno (gestión diaria digital)",
+      "has_benefits": false,
+      "qty": 1,
+      "monthly_salary": 1174666.6666666667
+    },
+    {
+      "departamento": "ventas",
+      "role": "auxiliar de reservas",
+      "has_benefits": true,
+      "qty": 1,
+      "monthly_salary": 2000000.0
+    },
+    {
+      "departamento": "ventas",
+      "role": "bartender",
+      "has_benefits": true,
+      "qty": 4,
+      "monthly_salary": 1800000.0
+    },
+    {
+      "departamento": "ventas",
+      "role": "runners",
+      "has_benefits": true,
+      "qty": 2,
+      "monthly_salary": 1900000.0000000002
+    },
+    {
+      "departamento": "ventas",
+      "role": "capitanes de servicio",
+      "has_benefits": true,
+      "qty": 2,
+      "monthly_salary": 2200000.0
+    },
+    {
+      "departamento": "produccion",
+      "role": "cocineros multifuncion",
+      "has_benefits": true,
+      "qty": 5,
+      "monthly_salary": 2200000.0
+    },
+    {
+      "departamento": "produccion",
+      "role": "segundo de cocina",
+      "has_benefits": true,
+      "qty": 1,
+      "monthly_salary": 2800000.0
+    },
+    {
+      "departamento": "produccion",
+      "role": "chef ejecutivo",
+      "has_benefits": true,
+      "qty": 1,
+      "monthly_salary": 4200000.0
+    },
+    {
+      "departamento": "administracion",
+      "role": "asistente administrativo",
+      "has_benefits": true,
+      "qty": 1,
+      "monthly_salary": 2200000.0
+    },
+    {
+      "departamento": "administracion",
+      "role": "administrador general",
+      "has_benefits": true,
+      "qty": 1,
+      "monthly_salary": 4500000.0
+    },
+    {
+      "departamento": "produccion",
+      "role": "auxiliar de compras",
+      "has_benefits": true,
+      "qty": 1,
+      "monthly_salary": 2000000.0
+    },
+    {
+      "departamento": "ventas",
+      "role": "stewards",
+      "has_benefits": true,
+      "qty": 3,
+      "monthly_salary": 2000000.0
+    },
+    {
+      "departamento": "ventas",
+      "role": "hostess",
+      "has_benefits": true,
+      "qty": 2,
+      "monthly_salary": 2000000.0
+    },
+    {
+      "departamento": "ventas",
+      "role": "meseros",
+      "has_benefits": true,
+      "qty": 14,
+      "monthly_salary": 2000000.0000000002
+    },
+    {
+      "departamento": "ventas",
+      "role": "auxiliar de bar",
+      "has_benefits": true,
+      "qty": 2,
+      "monthly_salary": 2000000.0
+    },
+    {
+      "departamento": "ventas",
+      "role": "baristas",
+      "has_benefits": true,
+      "qty": 2,
+      "monthly_salary": 2000000.0
+    },
+    {
+      "departamento": "ventas",
+      "role": "cajero",
+      "has_benefits": true,
+      "qty": 3,
+      "monthly_salary": 2000000.0
+    },
+    {
+      "departamento": "produccion",
+      "role": "limpieza",
+      "has_benefits": true,
+      "qty": 4,
+      "monthly_salary": 2000000.0
+    },
+    {
+      "departamento": "produccion",
+      "role": "mantenimiento",
+      "has_benefits": true,
+      "qty": 1,
+      "monthly_salary": 2000000.0
+    }
+  ],
+  "permits_op": [
+    {
+      "departamento": "produccion",
+      "concepto": "Certificados manipulación de alimentos (personal)",
+      "importe_anual": 2400000.0
+    },
+    {
+      "departamento": "ventas",
+      "concepto": "SAYCO + ACINPRO (música y comunicación pública)",
+      "importe_anual": 14400000.0
+    },
+    {
+      "departamento": "ventas",
+      "concepto": "Permiso de publicidad exterior (aviso/letrero)",
+      "importe_anual": 2500000.0
+    },
+    {
+      "departamento": "ventas",
+      "concepto": "Permiso / autorización venta de alcohol",
+      "importe_anual": 5000000.0
+    },
+    {
+      "departamento": "administracion",
+      "concepto": "Facturación electrónica (software/proveedor tecnológico)",
+      "importe_anual": 1500000.0
+    },
+    {
+      "departamento": "administracion",
+      "concepto": "viabilidad ambiental + Plan de Manejo Ambiental (PMA)",
+      "importe_anual": 4000000.0
+    },
+    {
+      "departamento": "administracion",
+      "concepto": "Aprovechamiento económico del espacio público (ocupación playa)",
+      "importe_anual": 60000000.0
+    },
+    {
+      "departamento": "administracion",
+      "concepto": "concesión para ocupación playa-bajamar",
+      "importe_anual": 5000000.0
+    }
+  ],
+  "investments": [
+    {
+      "tipo": "activo diferido",
+      "concepto": "Cámara de Comercio Cartagena",
+      "importe": 1200000.0,
+      "vida_util": 5.0,
+      "salvage_pct": 0.0,
+      "valor_mercado": 0.0,
+      "annual_depr": 240000.0
+    },
+    {
+      "tipo": "activo diferido",
+      "concepto": "Gestión del riesgo / consultor",
+      "importe": 6000000.0,
+      "vida_util": 5.0,
+      "salvage_pct": 0.0,
+      "valor_mercado": 0.0,
+      "annual_depr": 1200000.0
+    },
+    {
+      "tipo": "activo intangible",
+      "concepto": "Implementación BPM inicial (sanidad real)",
+      "importe": 6000000.0,
+      "vida_util": 5.0,
+      "salvage_pct": 0.0,
+      "valor_mercado": 0.0,
+      "annual_depr": 1200000.0
+    },
+    {
+      "tipo": "activo intangible",
+      "concepto": "Trámite / viabilidad ambiental + Plan de Manejo Ambiental (PMA)",
+      "importe": 18000000.0,
+      "vida_util": 5.0,
+      "salvage_pct": 0.0,
+      "valor_mercado": 0.0,
+      "annual_depr": 3600000.0
+    },
+    {
+      "tipo": "activo intangible",
+      "concepto": "Permiso / concesión para ocupación playa-bajamar",
+      "importe": 25000000.0,
+      "vida_util": 5.0,
+      "salvage_pct": 0.0,
+      "valor_mercado": 0.0,
+      "annual_depr": 5000000.0
+    },
+    {
+      "tipo": "activo fijo",
+      "concepto": "bar y cafeteria",
+      "importe": 55000000.0,
+      "vida_util": 45.0,
+      "salvage_pct": 0.9,
+      "valor_mercado": 49500000.0,
+      "annual_depr": 1222222.22222222
+    },
+    {
+      "tipo": "activo fijo",
+      "concepto": "vegetacion y ambientacion",
+      "importe": 5000000.0,
+      "vida_util": 10.0,
+      "salvage_pct": 0.1,
+      "valor_mercado": 500000.0,
+      "annual_depr": 500000.0
+    },
+    {
+      "tipo": "activo fijo",
+      "concepto": "decoracion interior",
+      "importe": 6000000.0,
+      "vida_util": 10.0,
+      "salvage_pct": 0.3,
+      "valor_mercado": 1800000.0,
+      "annual_depr": 600000.0
+    },
+    {
+      "tipo": "activo fijo",
+      "concepto": "oficina y recepcion administrativa",
+      "importe": 12000000.0,
+      "vida_util": 45.0,
+      "salvage_pct": 0.9,
+      "valor_mercado": 10800000.0,
+      "annual_depr": 266666.6666666667
+    },
+    {
+      "tipo": "activo fijo",
+      "concepto": "baños",
+      "importe": 18000000.0,
+      "vida_util": 45.0,
+      "salvage_pct": 0.9,
+      "valor_mercado": 16200000.0,
+      "annual_depr": 400000.0
+    },
+    {
+      "tipo": "activo fijo",
+      "concepto": "productos de limpieza",
+      "importe": 7500000.0,
+      "vida_util": 5.0,
+      "salvage_pct": 0.12,
+      "valor_mercado": 900000.0,
+      "annual_depr": 1500000.0
+    },
+    {
+      "tipo": "activo fijo",
+      "concepto": "mobiliario y equipos",
+      "importe": 84000000.0,
+      "vida_util": 10.0,
+      "salvage_pct": 0.12,
+      "valor_mercado": 10080000.0,
+      "annual_depr": 4200000.0
+    },
+    {
+      "tipo": "activo fijo",
+      "concepto": "climatizacion",
+      "importe": 40000000.0,
+      "vida_util": 10.0,
+      "salvage_pct": 0.12,
+      "valor_mercado": 4800000.0,
+      "annual_depr": 3500000.0
+    },
+    {
+      "tipo": "activo fijo",
+      "concepto": "iluminacion",
+      "importe": 13000000.0,
+      "vida_util": 10.0,
+      "salvage_pct": 0.12,
+      "valor_mercado": 1560000.0,
+      "annual_depr": 1300000.0
+    },
+    {
+      "tipo": "activo fijo",
+      "concepto": "electrodomestricos + cocina industrial",
+      "importe": 70000000.0,
+      "vida_util": 10.0,
+      "salvage_pct": 0.12,
+      "valor_mercado": 8400000.0,
+      "annual_depr": 3500000.0
+    },
+    {
+      "tipo": "activo fijo",
+      "concepto": "utencilios de cocina",
+      "importe": 42000000.0,
+      "vida_util": 5.0,
+      "salvage_pct": 0.12,
+      "valor_mercado": 5040000.0,
+      "annual_depr": 4200000.0
+    },
+    {
+      "tipo": "activo fijo",
+      "concepto": "utencilios de bar",
+      "importe": 32000000.0,
+      "vida_util": 5.0,
+      "salvage_pct": 0.12,
+      "valor_mercado": 3840000.0,
+      "annual_depr": 3200000.0
+    },
+    {
+      "tipo": "activo fijo",
+      "concepto": "cuberteria",
+      "importe": 14000000.0,
+      "vida_util": 5.0,
+      "salvage_pct": 0.12,
+      "valor_mercado": 1680000.0,
+      "annual_depr": 2800000.0
+    },
+    {
+      "tipo": "activo fijo",
+      "concepto": "cristaleria",
+      "importe": 90000000.0,
+      "vida_util": 5.0,
+      "salvage_pct": 0.12,
+      "valor_mercado": 10800000.0,
+      "annual_depr": 9000000.0
+    },
+    {
+      "tipo": "activo fijo",
+      "concepto": "construccion y edificacion",
+      "importe": 470000000.0,
+      "vida_util": 45.0,
+      "salvage_pct": 0.9,
+      "valor_mercado": 423000000.0,
+      "annual_depr": 10444444.444444444
+    },
+    {
+      "tipo": "activo fijo",
+      "concepto": "Cocina industrial y lockers",
+      "importe": 41750000.0,
+      "vida_util": 10.0,
+      "salvage_pct": 0.9,
+      "valor_mercado": 37575000.0,
+      "annual_depr": 10444444.444444444
+    }
+  ],
+  "seasonality": [
+    0.2,
+    0.14,
+    0.03,
+    0.05,
+    0.02,
+    0.1,
+    0.15,
+    0.02,
+    0.02,
+    0.05,
+    0.03,
+    0.19
+  ],
+  "financing": {
+    "loan_amount": 300000000.0,
+    "nominal_rate": 0.4,
+    "years": 5,
+    "rate_type": "nominal",
+    "payment_timing": "Vencida",
+    "days_per_year": 360,
+    "comp_days": 30,
+    "pay_days": 30
+  },
+  "scenarios": [
+    {
+      "name": "Optimista",
+      "probability": 0.7,
+      "quotas": [
+        0.13,
+        0.13,
+        0.15,
+        0.15,
+        0.16
+      ],
+      "ticket_growth": 0.04,
+      "cv_growth": 0.04,
+      "fixed_growth": 0.04
+    },
+    {
+      "name": "Base",
+      "probability": 0.2,
+      "quotas": [
+        0.13,
+        0.13,
+        0.14,
+        0.14,
+        0.15
+      ],
+      "ticket_growth": 0.04,
+      "cv_growth": 0.04,
+      "fixed_growth": 0.04
+    },
+    {
+      "name": "Pesimista",
+      "probability": 0.1,
+      "quotas": [
+        0.12,
+        0.12,
+        0.13,
+        0.13,
+        0.14
+      ],
+      "ticket_growth": 0.04,
+      "cv_growth": 0.04,
+      "fixed_growth": 0.04
+    }
+  ]
+}

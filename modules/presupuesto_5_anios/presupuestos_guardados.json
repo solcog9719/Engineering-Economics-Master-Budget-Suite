@@ -1,0 +1,1959 @@
+[
+  {
+    "nombre": "aceite de cerdo",
+    "actualizado": "2026-12-10 16:30",
+    "params": {
+      "demanda_mensual": 100.0,
+      "margen_pct": 45.0,
+      "modo_margen": "sobre_costo",
+      "items_cv": [
+        [
+          "Materia prima directa",
+          6000.0
+        ],
+        [
+          "Costos de Conversion",
+          1000.0
+        ],
+        [
+          "Empaque y logística unitaria",
+          15000.0
+        ]
+      ],
+      "items_cf": [
+        [
+          "Arriendo y servicios operativos",
+          50000.0
+        ],
+        [
+          "Nómina administrativa y ventas",
+          3500000.0
+        ],
+        [
+          "Software, seguros y mantenimiento",
+          0.0
+        ]
+      ],
+      "crec_demanda_pct": 5.0,
+      "crec_precio_pct": 5.0,
+      "crec_cv_pct": 7.0,
+      "crec_cf_pct": 7.0,
+      "capital_trabajo_inicial": 1000000.0,
+      "inversion_activos_fijos": 2000000.0,
+      "vida_util_anios": 10,
+      "valor_residual": 200000.0,
+      "tasa_impuesto_pct": 0.0,
+      "dias_anio_comercial": 300,
+      "pct_venta_contado": 50.0,
+      "pct_compra_contado": 100.0,
+      "tasa_descuento_pct": 12.0
+    },
+    "resultado": {
+      "resumen_base": {
+        "cv_unit_base": 22000.0,
+        "cf_anual_base": 3550000.0,
+        "precio_base": 31900.0,
+        "dep_anual_base": 180000.0
+      },
+      "proyeccion_operativa": [
+        {
+          "periodo": "Año 1",
+          "demanda": 1200.0,
+          "precio": 31900.0,
+          "cv_unit": 22000.0,
+          "cf_total": 3550000.0,
+          "dep": 180000.0
+        },
+        {
+          "periodo": "Año 2",
+          "demanda": 1260.0,
+          "precio": 33495.0,
+          "cv_unit": 23540.0,
+          "cf_total": 3798500.0,
+          "dep": 180000.0
+        },
+        {
+          "periodo": "Año 3",
+          "demanda": 1323.0,
+          "precio": 35169.75,
+          "cv_unit": 25187.8,
+          "cf_total": 4064395.0,
+          "dep": 180000.0
+        },
+        {
+          "periodo": "Año 4",
+          "demanda": 1389.15,
+          "precio": 36928.2375,
+          "cv_unit": 26950.946000000004,
+          "cf_total": 4348902.65,
+          "dep": 180000.0
+        },
+        {
+          "periodo": "Año 5",
+          "demanda": 1458.6075000000003,
+          "precio": 38774.64937500001,
+          "cv_unit": 28837.512220000004,
+          "cf_total": 4653325.835500001,
+          "dep": 180000.0
+        }
+      ],
+      "metas_ventas": [
+        {
+          "periodo": "Año 1",
+          "precio": 31900.0,
+          "vta_anual_usd": 38280000.0,
+          "vta_mensual_usd": 3190000.0,
+          "vta_quincenal_usd": 1595000.0,
+          "vta_semanal_usd": 893200.0000000001,
+          "vta_diaria_usd": 127600.0,
+          "und_anual": 1200.0,
+          "und_mensual": 100.0,
+          "und_quincenal": 50.0,
+          "und_semanal": 28.000000000000004,
+          "und_diaria": 4.0
+        },
+        {
+          "periodo": "Año 2",
+          "precio": 33495.0,
+          "vta_anual_usd": 42203700.0,
+          "vta_mensual_usd": 3516975.0,
+          "vta_quincenal_usd": 1758487.5,
+          "vta_semanal_usd": 984753.0000000001,
+          "vta_diaria_usd": 140679.0,
+          "und_anual": 1260.0,
+          "und_mensual": 105.0,
+          "und_quincenal": 52.5,
+          "und_semanal": 29.400000000000002,
+          "und_diaria": 4.2
+        },
+        {
+          "periodo": "Año 3",
+          "precio": 35169.75,
+          "vta_anual_usd": 46529579.25,
+          "vta_mensual_usd": 3877464.9375,
+          "vta_quincenal_usd": 1938732.46875,
+          "vta_semanal_usd": 1085690.1825,
+          "vta_diaria_usd": 155098.5975,
+          "und_anual": 1323.0,
+          "und_mensual": 110.25,
+          "und_quincenal": 55.125,
+          "und_semanal": 30.87,
+          "und_diaria": 4.41
+        },
+        {
+          "periodo": "Año 4",
+          "precio": 36928.2375,
+          "vta_anual_usd": 51298861.12312501,
+          "vta_mensual_usd": 4274905.093593751,
+          "vta_quincenal_usd": 2137452.5467968755,
+          "vta_semanal_usd": 1196973.4262062502,
+          "vta_diaria_usd": 170996.20374375003,
+          "und_anual": 1389.15,
+          "und_mensual": 115.7625,
+          "und_quincenal": 57.88125,
+          "und_semanal": 32.413500000000006,
+          "und_diaria": 4.6305000000000005
+        },
+        {
+          "periodo": "Año 5",
+          "precio": 38774.64937500001,
+          "vta_anual_usd": 56556994.38824534,
+          "vta_mensual_usd": 4713082.865687111,
+          "vta_quincenal_usd": 2356541.4328435557,
+          "vta_semanal_usd": 1319663.2023923914,
+          "vta_diaria_usd": 188523.31462748445,
+          "und_anual": 1458.6075000000003,
+          "und_mensual": 121.55062500000003,
+          "und_quincenal": 60.77531250000001,
+          "und_semanal": 34.03417500000001,
+          "und_diaria": 4.862025000000001
+        }
+      ],
+      "estado_resultados": [
+        {
+          "periodo": "Año 1",
+          "ingresos": 38280000.0,
+          "costo_variable": 26400000.0,
+          "margen_contribucion": 11880000.0,
+          "costos_fijos": 3550000.0,
+          "ebitda": 8330000.0,
+          "depreciacion": 180000.0,
+          "utilidad_operativa": 8150000.0,
+          "impuestos": 0.0,
+          "utilidad_neta": 8150000.0
+        },
+        {
+          "periodo": "Año 2",
+          "ingresos": 42203700.0,
+          "costo_variable": 29660400.0,
+          "margen_contribucion": 12543300.0,
+          "costos_fijos": 3798500.0,
+          "ebitda": 8744800.0,
+          "depreciacion": 180000.0,
+          "utilidad_operativa": 8564800.0,
+          "impuestos": 0.0,
+          "utilidad_neta": 8564800.0
+        },
+        {
+          "periodo": "Año 3",
+          "ingresos": 46529579.25,
+          "costo_variable": 33323459.4,
+          "margen_contribucion": 13206119.850000001,
+          "costos_fijos": 4064395.0,
+          "ebitda": 9141724.850000001,
+          "depreciacion": 180000.0,
+          "utilidad_operativa": 8961724.850000001,
+          "impuestos": 0.0,
+          "utilidad_neta": 8961724.850000001
+        },
+        {
+          "periodo": "Año 4",
+          "ingresos": 51298861.12312501,
+          "costo_variable": 37438906.635900006,
+          "margen_contribucion": 13859954.487225004,
+          "costos_fijos": 4348902.65,
+          "ebitda": 9511051.837225003,
+          "depreciacion": 180000.0,
+          "utilidad_operativa": 9331051.837225003,
+          "impuestos": 0.0,
+          "utilidad_neta": 9331051.837225003
+        },
+        {
+          "periodo": "Año 5",
+          "ingresos": 56556994.38824534,
+          "costo_variable": 42062611.605433665,
+          "margen_contribucion": 14494382.782811671,
+          "costos_fijos": 4653325.835500001,
+          "ebitda": 9841056.94731167,
+          "depreciacion": 180000.0,
+          "utilidad_operativa": 9661056.94731167,
+          "impuestos": 0.0,
+          "utilidad_neta": 9661056.94731167
+        }
+      ],
+      "flujo_caja": [
+        {
+          "periodo": "Año 1",
+          "saldo_inicial": 1000000.0,
+          "entradas": 19140000.0,
+          "salidas": 29950000.0,
+          "flujo_neto": -10810000.0,
+          "saldo_final": -9810000.0
+        },
+        {
+          "periodo": "Año 2",
+          "saldo_inicial": -9810000.0,
+          "entradas": 40241850.0,
+          "salidas": 33458900.0,
+          "flujo_neto": 6782950.0,
+          "saldo_final": -3027050.0
+        },
+        {
+          "periodo": "Año 3",
+          "saldo_inicial": -3027050.0,
+          "entradas": 44366639.625,
+          "salidas": 37387854.4,
+          "flujo_neto": 6978785.2250000015,
+          "saldo_final": 3951735.2250000015
+        },
+        {
+          "periodo": "Año 4",
+          "saldo_inicial": 3951735.2250000015,
+          "entradas": 48914220.18656251,
+          "salidas": 41787809.285900004,
+          "flujo_neto": 7126410.900662504,
+          "saldo_final": 11078146.125662506
+        },
+        {
+          "periodo": "Año 5",
+          "saldo_inicial": 11078146.125662506,
+          "entradas": 53927927.75568517,
+          "salidas": 46715937.44093367,
+          "flujo_neto": 7211990.314751506,
+          "saldo_final": 18290136.44041401
+        }
+      ],
+      "balance_general": [
+        {
+          "periodo": "Año 1",
+          "caja": -9810000.0,
+          "cxc": 19140000.0,
+          "af_neto": 1820000.0,
+          "total_activos": 11150000.0,
+          "cxp": 0.0,
+          "capital_social": 3000000.0,
+          "util_retenidas": 8150000.0,
+          "total_patrimonio": 11150000.0,
+          "pasivo_mas_pat": 11150000.0,
+          "diferencia": 0.0
+        },
+        {
+          "periodo": "Año 2",
+          "caja": -3027050.0,
+          "cxc": 21101850.0,
+          "af_neto": 1640000.0,
+          "total_activos": 19714800.0,
+          "cxp": 0.0,
+          "capital_social": 3000000.0,
+          "util_retenidas": 16714800.0,
+          "total_patrimonio": 19714800.0,
+          "pasivo_mas_pat": 19714800.0,
+          "diferencia": 0.0
+        },
+        {
+          "periodo": "Año 3",
+          "caja": 3951735.2250000015,
+          "cxc": 23264789.625,
+          "af_neto": 1460000.0,
+          "total_activos": 28676524.85,
+          "cxp": 0.0,
+          "capital_social": 3000000.0,
+          "util_retenidas": 25676524.85,
+          "total_patrimonio": 28676524.85,
+          "pasivo_mas_pat": 28676524.85,
+          "diferencia": 0.0
+        },
+        {
+          "periodo": "Año 4",
+          "caja": 11078146.125662506,
+          "cxc": 25649430.561562505,
+          "af_neto": 1280000.0,
+          "total_activos": 38007576.687225014,
+          "cxp": 0.0,
+          "capital_social": 3000000.0,
+          "util_retenidas": 35007576.68722501,
+          "total_patrimonio": 38007576.68722501,
+          "pasivo_mas_pat": 38007576.68722501,
+          "diferencia": 7.450580596923828e-09
+        },
+        {
+          "periodo": "Año 5",
+          "caja": 18290136.44041401,
+          "cxc": 28278497.19412267,
+          "af_neto": 1100000.0,
+          "total_activos": 47668633.63453668,
+          "cxp": 0.0,
+          "capital_social": 3000000.0,
+          "util_retenidas": 44668633.634536676,
+          "total_patrimonio": 47668633.634536676,
+          "pasivo_mas_pat": 47668633.634536676,
+          "diferencia": 7.450580596923828e-09
+        }
+      ]
+    },
+    "montecarlo": {
+      "opcion": "Costo fijo",
+      "iteraciones": "1000",
+      "escenarios": [
+        {
+          "nombre": "Optimista",
+          "prob": "0.20",
+          "campos": {
+            "costo_fijo": {
+              "media": "3,017,500.00",
+              "sd": "301,750.00"
+            }
+          }
+        },
+        {
+          "nombre": "Conservador",
+          "prob": "0.60",
+          "campos": {
+            "costo_fijo": {
+              "media": "3,550,000.00",
+              "sd": "355,000.00"
+            }
+          }
+        },
+        {
+          "nombre": "Pesimista",
+          "prob": "0.20",
+          "campos": {
+            "costo_fijo": {
+              "media": "4,260,000.00",
+              "sd": "426,000.00"
+            }
+          }
+        }
+      ],
+      "columnas": [
+        "Escenario",
+        "VAN media",
+        "VAN SD",
+        "TIR media",
+        "BC media",
+        "Payback",
+        "N"
+      ],
+      "resultados": []
+    }
+  },
+  {
+    "nombre": "Asesorias IA",
+    "actualizado": "2026-12-10 16:48",
+    "params": {
+      "demanda_mensual": 100.0,
+      "margen_pct": 45.0,
+      "modo_margen": "sobre_costo",
+      "items_cv": [
+        [
+          "Materia prima directa",
+          6000.0
+        ],
+        [
+          "Costos de Conversion",
+          1000.0
+        ],
+        [
+          "Empaque y logística unitaria",
+          15000.0
+        ]
+      ],
+      "items_cf": [
+        [
+          "Arriendo y servicios operativos",
+          50000.0
+        ],
+        [
+          "Nómina administrativa y ventas",
+          3500000.0
+        ],
+        [
+          "Software, seguros y mantenimiento",
+          0.0
+        ]
+      ],
+      "crec_demanda_pct": 5.0,
+      "crec_precio_pct": 5.0,
+      "crec_cv_pct": 7.0,
+      "crec_cf_pct": 7.0,
+      "capital_trabajo_inicial": 1000000.0,
+      "inversion_activos_fijos": 2000000.0,
+      "vida_util_anios": 10,
+      "valor_residual": 200000.0,
+      "tasa_impuesto_pct": 0.0,
+      "dias_anio_comercial": 300,
+      "pct_venta_contado": 50.0,
+      "pct_compra_contado": 100.0,
+      "tasa_descuento_pct": 12.0
+    },
+    "resultado": {
+      "resumen_base": {
+        "cv_unit_base": 22000.0,
+        "cf_anual_base": 3550000.0,
+        "precio_base": 31900.0,
+        "dep_anual_base": 180000.0
+      },
+      "proyeccion_operativa": [
+        {
+          "periodo": "Año 1",
+          "demanda": 1200.0,
+          "precio": 31900.0,
+          "cv_unit": 22000.0,
+          "cf_total": 3550000.0,
+          "dep": 180000.0
+        },
+        {
+          "periodo": "Año 2",
+          "demanda": 1260.0,
+          "precio": 33495.0,
+          "cv_unit": 23540.0,
+          "cf_total": 3798500.0,
+          "dep": 180000.0
+        },
+        {
+          "periodo": "Año 3",
+          "demanda": 1323.0,
+          "precio": 35169.75,
+          "cv_unit": 25187.8,
+          "cf_total": 4064395.0,
+          "dep": 180000.0
+        },
+        {
+          "periodo": "Año 4",
+          "demanda": 1389.15,
+          "precio": 36928.2375,
+          "cv_unit": 26950.946000000004,
+          "cf_total": 4348902.65,
+          "dep": 180000.0
+        },
+        {
+          "periodo": "Año 5",
+          "demanda": 1458.6075000000003,
+          "precio": 38774.64937500001,
+          "cv_unit": 28837.512220000004,
+          "cf_total": 4653325.835500001,
+          "dep": 180000.0
+        }
+      ],
+      "metas_ventas": [
+        {
+          "periodo": "Año 1",
+          "precio": 31900.0,
+          "vta_anual_usd": 38280000.0,
+          "vta_mensual_usd": 3190000.0,
+          "vta_quincenal_usd": 1595000.0,
+          "vta_semanal_usd": 893200.0000000001,
+          "vta_diaria_usd": 127600.0,
+          "und_anual": 1200.0,
+          "und_mensual": 100.0,
+          "und_quincenal": 50.0,
+          "und_semanal": 28.000000000000004,
+          "und_diaria": 4.0
+        },
+        {
+          "periodo": "Año 2",
+          "precio": 33495.0,
+          "vta_anual_usd": 42203700.0,
+          "vta_mensual_usd": 3516975.0,
+          "vta_quincenal_usd": 1758487.5,
+          "vta_semanal_usd": 984753.0000000001,
+          "vta_diaria_usd": 140679.0,
+          "und_anual": 1260.0,
+          "und_mensual": 105.0,
+          "und_quincenal": 52.5,
+          "und_semanal": 29.400000000000002,
+          "und_diaria": 4.2
+        },
+        {
+          "periodo": "Año 3",
+          "precio": 35169.75,
+          "vta_anual_usd": 46529579.25,
+          "vta_mensual_usd": 3877464.9375,
+          "vta_quincenal_usd": 1938732.46875,
+          "vta_semanal_usd": 1085690.1825,
+          "vta_diaria_usd": 155098.5975,
+          "und_anual": 1323.0,
+          "und_mensual": 110.25,
+          "und_quincenal": 55.125,
+          "und_semanal": 30.87,
+          "und_diaria": 4.41
+        },
+        {
+          "periodo": "Año 4",
+          "precio": 36928.2375,
+          "vta_anual_usd": 51298861.12312501,
+          "vta_mensual_usd": 4274905.093593751,
+          "vta_quincenal_usd": 2137452.5467968755,
+          "vta_semanal_usd": 1196973.4262062502,
+          "vta_diaria_usd": 170996.20374375003,
+          "und_anual": 1389.15,
+          "und_mensual": 115.7625,
+          "und_quincenal": 57.88125,
+          "und_semanal": 32.413500000000006,
+          "und_diaria": 4.6305000000000005
+        },
+        {
+          "periodo": "Año 5",
+          "precio": 38774.64937500001,
+          "vta_anual_usd": 56556994.38824534,
+          "vta_mensual_usd": 4713082.865687111,
+          "vta_quincenal_usd": 2356541.4328435557,
+          "vta_semanal_usd": 1319663.2023923914,
+          "vta_diaria_usd": 188523.31462748445,
+          "und_anual": 1458.6075000000003,
+          "und_mensual": 121.55062500000003,
+          "und_quincenal": 60.77531250000001,
+          "und_semanal": 34.03417500000001,
+          "und_diaria": 4.862025000000001
+        }
+      ],
+      "estado_resultados": [
+        {
+          "periodo": "Año 1",
+          "ingresos": 38280000.0,
+          "costo_variable": 26400000.0,
+          "margen_contribucion": 11880000.0,
+          "costos_fijos": 3550000.0,
+          "ebitda": 8330000.0,
+          "depreciacion": 180000.0,
+          "utilidad_operativa": 8150000.0,
+          "impuestos": 0.0,
+          "utilidad_neta": 8150000.0
+        },
+        {
+          "periodo": "Año 2",
+          "ingresos": 42203700.0,
+          "costo_variable": 29660400.0,
+          "margen_contribucion": 12543300.0,
+          "costos_fijos": 3798500.0,
+          "ebitda": 8744800.0,
+          "depreciacion": 180000.0,
+          "utilidad_operativa": 8564800.0,
+          "impuestos": 0.0,
+          "utilidad_neta": 8564800.0
+        },
+        {
+          "periodo": "Año 3",
+          "ingresos": 46529579.25,
+          "costo_variable": 33323459.4,
+          "margen_contribucion": 13206119.850000001,
+          "costos_fijos": 4064395.0,
+          "ebitda": 9141724.850000001,
+          "depreciacion": 180000.0,
+          "utilidad_operativa": 8961724.850000001,
+          "impuestos": 0.0,
+          "utilidad_neta": 8961724.850000001
+        },
+        {
+          "periodo": "Año 4",
+          "ingresos": 51298861.12312501,
+          "costo_variable": 37438906.635900006,
+          "margen_contribucion": 13859954.487225004,
+          "costos_fijos": 4348902.65,
+          "ebitda": 9511051.837225003,
+          "depreciacion": 180000.0,
+          "utilidad_operativa": 9331051.837225003,
+          "impuestos": 0.0,
+          "utilidad_neta": 9331051.837225003
+        },
+        {
+          "periodo": "Año 5",
+          "ingresos": 56556994.38824534,
+          "costo_variable": 42062611.605433665,
+          "margen_contribucion": 14494382.782811671,
+          "costos_fijos": 4653325.835500001,
+          "ebitda": 9841056.94731167,
+          "depreciacion": 180000.0,
+          "utilidad_operativa": 9661056.94731167,
+          "impuestos": 0.0,
+          "utilidad_neta": 9661056.94731167
+        }
+      ],
+      "flujo_caja": [
+        {
+          "periodo": "Año 1",
+          "saldo_inicial": 1000000.0,
+          "entradas": 19140000.0,
+          "salidas": 29950000.0,
+          "flujo_neto": -10810000.0,
+          "saldo_final": -9810000.0
+        },
+        {
+          "periodo": "Año 2",
+          "saldo_inicial": -9810000.0,
+          "entradas": 40241850.0,
+          "salidas": 33458900.0,
+          "flujo_neto": 6782950.0,
+          "saldo_final": -3027050.0
+        },
+        {
+          "periodo": "Año 3",
+          "saldo_inicial": -3027050.0,
+          "entradas": 44366639.625,
+          "salidas": 37387854.4,
+          "flujo_neto": 6978785.2250000015,
+          "saldo_final": 3951735.2250000015
+        },
+        {
+          "periodo": "Año 4",
+          "saldo_inicial": 3951735.2250000015,
+          "entradas": 48914220.18656251,
+          "salidas": 41787809.285900004,
+          "flujo_neto": 7126410.900662504,
+          "saldo_final": 11078146.125662506
+        },
+        {
+          "periodo": "Año 5",
+          "saldo_inicial": 11078146.125662506,
+          "entradas": 53927927.75568517,
+          "salidas": 46715937.44093367,
+          "flujo_neto": 7211990.314751506,
+          "saldo_final": 18290136.44041401
+        }
+      ],
+      "balance_general": [
+        {
+          "periodo": "Año 1",
+          "caja": -9810000.0,
+          "cxc": 19140000.0,
+          "af_neto": 1820000.0,
+          "total_activos": 11150000.0,
+          "cxp": 0.0,
+          "capital_social": 3000000.0,
+          "util_retenidas": 8150000.0,
+          "total_patrimonio": 11150000.0,
+          "pasivo_mas_pat": 11150000.0,
+          "diferencia": 0.0
+        },
+        {
+          "periodo": "Año 2",
+          "caja": -3027050.0,
+          "cxc": 21101850.0,
+          "af_neto": 1640000.0,
+          "total_activos": 19714800.0,
+          "cxp": 0.0,
+          "capital_social": 3000000.0,
+          "util_retenidas": 16714800.0,
+          "total_patrimonio": 19714800.0,
+          "pasivo_mas_pat": 19714800.0,
+          "diferencia": 0.0
+        },
+        {
+          "periodo": "Año 3",
+          "caja": 3951735.2250000015,
+          "cxc": 23264789.625,
+          "af_neto": 1460000.0,
+          "total_activos": 28676524.85,
+          "cxp": 0.0,
+          "capital_social": 3000000.0,
+          "util_retenidas": 25676524.85,
+          "total_patrimonio": 28676524.85,
+          "pasivo_mas_pat": 28676524.85,
+          "diferencia": 0.0
+        },
+        {
+          "periodo": "Año 4",
+          "caja": 11078146.125662506,
+          "cxc": 25649430.561562505,
+          "af_neto": 1280000.0,
+          "total_activos": 38007576.687225014,
+          "cxp": 0.0,
+          "capital_social": 3000000.0,
+          "util_retenidas": 35007576.68722501,
+          "total_patrimonio": 38007576.68722501,
+          "pasivo_mas_pat": 38007576.68722501,
+          "diferencia": 7.450580596923828e-09
+        },
+        {
+          "periodo": "Año 5",
+          "caja": 18290136.44041401,
+          "cxc": 28278497.19412267,
+          "af_neto": 1100000.0,
+          "total_activos": 47668633.63453668,
+          "cxp": 0.0,
+          "capital_social": 3000000.0,
+          "util_retenidas": 44668633.634536676,
+          "total_patrimonio": 47668633.634536676,
+          "pasivo_mas_pat": 47668633.634536676,
+          "diferencia": 7.450580596923828e-09
+        }
+      ]
+    },
+    "montecarlo": {
+      "opcion": "Costo fijo",
+      "iteraciones": "1000",
+      "escenarios": [
+        {
+          "nombre": "Optimista",
+          "prob": "0.20",
+          "campos": {
+            "costo_fijo": {
+              "media": "3,017,500.00",
+              "sd": "301,750.00"
+            }
+          }
+        },
+        {
+          "nombre": "Conservador",
+          "prob": "0.60",
+          "campos": {
+            "costo_fijo": {
+              "media": "3,550,000.00",
+              "sd": "355,000.00"
+            }
+          }
+        },
+        {
+          "nombre": "Pesimista",
+          "prob": "0.20",
+          "campos": {
+            "costo_fijo": {
+              "media": "4,260,000.00",
+              "sd": "426,000.00"
+            }
+          }
+        }
+      ],
+      "columnas": [
+        "Escenario",
+        "VAN media",
+        "VAN SD",
+        "TIR media",
+        "BC media",
+        "Payback",
+        "N"
+      ],
+      "resultados": []
+    }
+  },
+  {
+    "nombre": "Camisetas",
+    "actualizado": "2026-12-10 22:11",
+    "params": {
+      "demanda_mensual": 10.0,
+      "margen_pct": 300.0,
+      "modo_margen": "sobre_costo",
+      "items_cv": [
+        [
+          "Materia prima directa",
+          0.0
+        ],
+        [
+          "Costos de Conversion",
+          200000.0
+        ],
+        [
+          "Empaque y logística unitaria",
+          0.0
+        ]
+      ],
+      "items_cf": [
+        [
+          "Agentes IA traductor",
+          0.0
+        ],
+        [
+          "Agente IA desarrollador",
+          0.0
+        ],
+        [
+          "Mantenimiento PC",
+          100000.0
+        ]
+      ],
+      "crec_demanda_pct": 5.0,
+      "crec_precio_pct": 5.0,
+      "crec_cv_pct": 7.0,
+      "crec_cf_pct": 7.0,
+      "capital_trabajo_inicial": 100000.0,
+      "inversion_activos_fijos": 3000000.0,
+      "vida_util_anios": 5,
+      "valor_residual": 200000.0,
+      "tasa_impuesto_pct": 0.0,
+      "dias_anio_comercial": 300,
+      "pct_venta_contado": 70.0,
+      "pct_compra_contado": 100.0,
+      "tasa_descuento_pct": 12.0
+    },
+    "resultado": {
+      "resumen_base": {
+        "cv_unit_base": 200000.0,
+        "cf_anual_base": 100000.0,
+        "precio_base": 800000.0,
+        "dep_anual_base": 560000.0
+      },
+      "proyeccion_operativa": [
+        {
+          "periodo": "Año 1",
+          "demanda": 120.0,
+          "precio": 800000.0,
+          "cv_unit": 200000.0,
+          "cf_total": 100000.0,
+          "dep": 560000.0
+        },
+        {
+          "periodo": "Año 2",
+          "demanda": 126.0,
+          "precio": 840000.0,
+          "cv_unit": 214000.0,
+          "cf_total": 107000.0,
+          "dep": 560000.0
+        },
+        {
+          "periodo": "Año 3",
+          "demanda": 132.3,
+          "precio": 882000.0,
+          "cv_unit": 228980.0,
+          "cf_total": 114490.0,
+          "dep": 560000.0
+        },
+        {
+          "periodo": "Año 4",
+          "demanda": 138.91500000000002,
+          "precio": 926100.0000000001,
+          "cv_unit": 245008.60000000003,
+          "cf_total": 122504.30000000002,
+          "dep": 560000.0
+        },
+        {
+          "periodo": "Año 5",
+          "demanda": 145.86075000000002,
+          "precio": 972405.0000000002,
+          "cv_unit": 262159.20200000005,
+          "cf_total": 131079.60100000002,
+          "dep": 560000.0
+        }
+      ],
+      "metas_ventas": [
+        {
+          "periodo": "Año 1",
+          "precio": 800000.0,
+          "vta_anual_usd": 96000000.0,
+          "vta_mensual_usd": 8000000.0,
+          "vta_quincenal_usd": 4000000.0,
+          "vta_semanal_usd": 2240000.0,
+          "vta_diaria_usd": 320000.0,
+          "und_anual": 120.0,
+          "und_mensual": 10.0,
+          "und_quincenal": 5.0,
+          "und_semanal": 2.8000000000000003,
+          "und_diaria": 0.4
+        },
+        {
+          "periodo": "Año 2",
+          "precio": 840000.0,
+          "vta_anual_usd": 105840000.0,
+          "vta_mensual_usd": 8820000.0,
+          "vta_quincenal_usd": 4410000.0,
+          "vta_semanal_usd": 2469600.0,
+          "vta_diaria_usd": 352800.0,
+          "und_anual": 126.0,
+          "und_mensual": 10.5,
+          "und_quincenal": 5.25,
+          "und_semanal": 2.9400000000000004,
+          "und_diaria": 0.42
+        },
+        {
+          "periodo": "Año 3",
+          "precio": 882000.0,
+          "vta_anual_usd": 116688600.00000001,
+          "vta_mensual_usd": 9724050.000000002,
+          "vta_quincenal_usd": 4862025.000000001,
+          "vta_semanal_usd": 2722734.0000000005,
+          "vta_diaria_usd": 388962.00000000006,
+          "und_anual": 132.3,
+          "und_mensual": 11.025,
+          "und_quincenal": 5.5125,
+          "und_semanal": 3.0870000000000006,
+          "und_diaria": 0.44100000000000006
+        },
+        {
+          "periodo": "Año 4",
+          "precio": 926100.0000000001,
+          "vta_anual_usd": 128649181.50000003,
+          "vta_mensual_usd": 10720765.125000002,
+          "vta_quincenal_usd": 5360382.562500001,
+          "vta_semanal_usd": 3001814.235000001,
+          "vta_diaria_usd": 428830.6050000001,
+          "und_anual": 138.91500000000002,
+          "und_mensual": 11.576250000000002,
+          "und_quincenal": 5.788125000000001,
+          "und_semanal": 3.2413500000000006,
+          "und_diaria": 0.4630500000000001
+        },
+        {
+          "periodo": "Año 5",
+          "precio": 972405.0000000002,
+          "vta_anual_usd": 141835722.60375005,
+          "vta_mensual_usd": 11819643.550312504,
+          "vta_quincenal_usd": 5909821.775156252,
+          "vta_semanal_usd": 3309500.1940875016,
+          "vta_diaria_usd": 472785.7420125002,
+          "und_anual": 145.86075000000002,
+          "und_mensual": 12.155062500000001,
+          "und_quincenal": 6.077531250000001,
+          "und_semanal": 3.4034175000000007,
+          "und_diaria": 0.4862025000000001
+        }
+      ],
+      "estado_resultados": [
+        {
+          "periodo": "Año 1",
+          "ingresos": 96000000.0,
+          "costo_variable": 24000000.0,
+          "margen_contribucion": 72000000.0,
+          "costos_fijos": 100000.0,
+          "ebitda": 71900000.0,
+          "depreciacion": 560000.0,
+          "utilidad_operativa": 71340000.0,
+          "impuestos": 0.0,
+          "utilidad_neta": 71340000.0
+        },
+        {
+          "periodo": "Año 2",
+          "ingresos": 105840000.0,
+          "costo_variable": 26964000.0,
+          "margen_contribucion": 78876000.0,
+          "costos_fijos": 107000.0,
+          "ebitda": 78769000.0,
+          "depreciacion": 560000.0,
+          "utilidad_operativa": 78209000.0,
+          "impuestos": 0.0,
+          "utilidad_neta": 78209000.0
+        },
+        {
+          "periodo": "Año 3",
+          "ingresos": 116688600.00000001,
+          "costo_variable": 30294054.000000004,
+          "margen_contribucion": 86394546.00000001,
+          "costos_fijos": 114490.0,
+          "ebitda": 86280056.00000001,
+          "depreciacion": 560000.0,
+          "utilidad_operativa": 85720056.00000001,
+          "impuestos": 0.0,
+          "utilidad_neta": 85720056.00000001
+        },
+        {
+          "periodo": "Año 4",
+          "ingresos": 128649181.50000003,
+          "costo_variable": 34035369.66900001,
+          "margen_contribucion": 94613811.83100003,
+          "costos_fijos": 122504.30000000002,
+          "ebitda": 94491307.53100003,
+          "depreciacion": 560000.0,
+          "utilidad_operativa": 93931307.53100003,
+          "impuestos": 0.0,
+          "utilidad_neta": 93931307.53100003
+        },
+        {
+          "periodo": "Año 5",
+          "ingresos": 141835722.60375005,
+          "costo_variable": 38238737.82312151,
+          "margen_contribucion": 103596984.78062853,
+          "costos_fijos": 131079.60100000002,
+          "ebitda": 103465905.17962854,
+          "depreciacion": 560000.0,
+          "utilidad_operativa": 102905905.17962854,
+          "impuestos": 0.0,
+          "utilidad_neta": 102905905.17962854
+        }
+      ],
+      "flujo_caja": [
+        {
+          "periodo": "Año 1",
+          "saldo_inicial": 100000.0,
+          "entradas": 67200000.0,
+          "salidas": 24100000.0,
+          "flujo_neto": 43100000.0,
+          "saldo_final": 43200000.0
+        },
+        {
+          "periodo": "Año 2",
+          "saldo_inicial": 43200000.0,
+          "entradas": 102888000.0,
+          "salidas": 27071000.0,
+          "flujo_neto": 75817000.0,
+          "saldo_final": 119017000.0
+        },
+        {
+          "periodo": "Año 3",
+          "saldo_inicial": 119017000.0,
+          "entradas": 113434020.0,
+          "salidas": 30408544.000000004,
+          "flujo_neto": 83025476.0,
+          "saldo_final": 202042476.0
+        },
+        {
+          "periodo": "Año 4",
+          "saldo_inicial": 202042476.0,
+          "entradas": 125061007.05000001,
+          "salidas": 34157873.969000004,
+          "flujo_neto": 90903133.081,
+          "saldo_final": 292945609.081
+        },
+        {
+          "periodo": "Año 5",
+          "saldo_inicial": 292945609.081,
+          "entradas": 137879760.27262503,
+          "salidas": 38369817.424121514,
+          "flujo_neto": 99509942.84850352,
+          "saldo_final": 392455551.9295035
+        }
+      ],
+      "balance_general": [
+        {
+          "periodo": "Año 1",
+          "caja": 43200000.0,
+          "cxc": 28800000.000000004,
+          "af_neto": 2440000.0,
+          "total_activos": 74440000.0,
+          "cxp": 0.0,
+          "capital_social": 3100000.0,
+          "util_retenidas": 71340000.0,
+          "total_patrimonio": 74440000.0,
+          "pasivo_mas_pat": 74440000.0,
+          "diferencia": 0.0
+        },
+        {
+          "periodo": "Año 2",
+          "caja": 119017000.0,
+          "cxc": 31752000.000000004,
+          "af_neto": 1880000.0,
+          "total_activos": 152649000.0,
+          "cxp": 0.0,
+          "capital_social": 3100000.0,
+          "util_retenidas": 149549000.0,
+          "total_patrimonio": 152649000.0,
+          "pasivo_mas_pat": 152649000.0,
+          "diferencia": 0.0
+        },
+        {
+          "periodo": "Año 3",
+          "caja": 202042476.0,
+          "cxc": 35006580.00000001,
+          "af_neto": 1320000.0,
+          "total_activos": 238369056.0,
+          "cxp": 0.0,
+          "capital_social": 3100000.0,
+          "util_retenidas": 235269056.0,
+          "total_patrimonio": 238369056.0,
+          "pasivo_mas_pat": 238369056.0,
+          "diferencia": 0.0
+        },
+        {
+          "periodo": "Año 4",
+          "caja": 292945609.081,
+          "cxc": 38594754.45000002,
+          "af_neto": 760000.0,
+          "total_activos": 332300363.531,
+          "cxp": 0.0,
+          "capital_social": 3100000.0,
+          "util_retenidas": 329200363.531,
+          "total_patrimonio": 332300363.531,
+          "pasivo_mas_pat": 332300363.531,
+          "diferencia": 0.0
+        },
+        {
+          "periodo": "Año 5",
+          "caja": 392455551.9295035,
+          "cxc": 42550716.781125024,
+          "af_neto": 200000.0,
+          "total_activos": 435206268.7106285,
+          "cxp": 0.0,
+          "capital_social": 3100000.0,
+          "util_retenidas": 432106268.71062857,
+          "total_patrimonio": 435206268.71062857,
+          "pasivo_mas_pat": 435206268.71062857,
+          "diferencia": -5.960464477539063e-08
+        }
+      ]
+    },
+    "montecarlo": {
+      "opcion": "Costo fijo",
+      "iteraciones": "1000",
+      "escenarios": [
+        {
+          "nombre": "Optimista",
+          "prob": "0.20",
+          "campos": {
+            "costo_fijo": {
+              "media": "3,017,500.00",
+              "sd": "301,750.00"
+            }
+          }
+        },
+        {
+          "nombre": "Conservador",
+          "prob": "0.60",
+          "campos": {
+            "costo_fijo": {
+              "media": "3,550,000.00",
+              "sd": "355,000.00"
+            }
+          }
+        },
+        {
+          "nombre": "Pesimista",
+          "prob": "0.20",
+          "campos": {
+            "costo_fijo": {
+              "media": "4,260,000.00",
+              "sd": "426,000.00"
+            }
+          }
+        }
+      ],
+      "columnas": [
+        "Escenario",
+        "VAN media",
+        "VAN SD",
+        "TIR media",
+        "BC media",
+        "Payback",
+        "N"
+      ],
+      "resultados": []
+    }
+  },
+  {
+    "nombre": "Postres Fit",
+    "actualizado": "2026-12-10 22:20",
+    "params": {
+      "demanda_mensual": 150.0,
+      "margen_pct": 30.0,
+      "modo_margen": "sobre_precio",
+      "items_cv": [
+        [
+          "Camiseta",
+          20000.0
+        ],
+        [
+          "Estampado",
+          20000.0
+        ],
+        [
+          "Empaque y logística unitaria",
+          3000.0
+        ]
+      ],
+      "items_cf": [
+        [
+          "Marketing",
+          6000000.0
+        ],
+        [
+          "Gerente General",
+          0.0
+        ],
+        [
+          "Mantenimiento PC",
+          0.0
+        ]
+      ],
+      "crec_demanda_pct": 5.0,
+      "crec_precio_pct": 5.0,
+      "crec_cv_pct": 7.0,
+      "crec_cf_pct": 7.0,
+      "capital_trabajo_inicial": 1000000.0,
+      "inversion_activos_fijos": 0.0,
+      "vida_util_anios": 5,
+      "valor_residual": 0.0,
+      "tasa_impuesto_pct": 0.0,
+      "dias_anio_comercial": 360,
+      "pct_venta_contado": 100.0,
+      "pct_compra_contado": 100.0,
+      "tasa_descuento_pct": 12.0
+    },
+    "resultado": {
+      "resumen_base": {
+        "cv_unit_base": 43000.0,
+        "cf_anual_base": 6000000.0,
+        "precio_base": 61428.571428571435,
+        "dep_anual_base": 0.0
+      },
+      "proyeccion_operativa": [
+        {
+          "periodo": "Año 1",
+          "demanda": 1800.0,
+          "precio": 61428.571428571435,
+          "cv_unit": 43000.0,
+          "cf_total": 6000000.0,
+          "dep": 0.0
+        },
+        {
+          "periodo": "Año 2",
+          "demanda": 1890.0,
+          "precio": 64500.00000000001,
+          "cv_unit": 46010.0,
+          "cf_total": 6420000.0,
+          "dep": 0.0
+        },
+        {
+          "periodo": "Año 3",
+          "demanda": 1984.5,
+          "precio": 67725.00000000001,
+          "cv_unit": 49230.700000000004,
+          "cf_total": 6869400.0,
+          "dep": 0.0
+        },
+        {
+          "periodo": "Año 4",
+          "demanda": 2083.7250000000004,
+          "precio": 71111.25000000001,
+          "cv_unit": 52676.849,
+          "cf_total": 7350258.000000001,
+          "dep": 0.0
+        },
+        {
+          "periodo": "Año 5",
+          "demanda": 2187.9112500000006,
+          "precio": 74666.81250000003,
+          "cv_unit": 56364.22843000001,
+          "cf_total": 7864776.060000001,
+          "dep": 0.0
+        }
+      ],
+      "metas_ventas": [
+        {
+          "periodo": "Año 1",
+          "precio": 61428.571428571435,
+          "vta_anual_usd": 110571428.57142858,
+          "vta_mensual_usd": 9214285.714285715,
+          "vta_quincenal_usd": 4607142.857142857,
+          "vta_semanal_usd": 2150000.0,
+          "vta_diaria_usd": 307142.85714285716,
+          "und_anual": 1800.0,
+          "und_mensual": 150.0,
+          "und_quincenal": 75.0,
+          "und_semanal": 35.0,
+          "und_diaria": 5.0
+        },
+        {
+          "periodo": "Año 2",
+          "precio": 64500.00000000001,
+          "vta_anual_usd": 121905000.00000001,
+          "vta_mensual_usd": 10158750.000000002,
+          "vta_quincenal_usd": 5079375.000000001,
+          "vta_semanal_usd": 2370375.0,
+          "vta_diaria_usd": 338625.00000000006,
+          "und_anual": 1890.0,
+          "und_mensual": 157.5,
+          "und_quincenal": 78.75,
+          "und_semanal": 36.75,
+          "und_diaria": 5.25
+        },
+        {
+          "periodo": "Año 3",
+          "precio": 67725.00000000001,
+          "vta_anual_usd": 134400262.50000003,
+          "vta_mensual_usd": 11200021.875000002,
+          "vta_quincenal_usd": 5600010.937500001,
+          "vta_semanal_usd": 2613338.4375000005,
+          "vta_diaria_usd": 373334.06250000006,
+          "und_anual": 1984.5,
+          "und_mensual": 165.375,
+          "und_quincenal": 82.6875,
+          "und_semanal": 38.5875,
+          "und_diaria": 5.5125
+        },
+        {
+          "periodo": "Año 4",
+          "precio": 71111.25000000001,
+          "vta_anual_usd": 148176289.40625006,
+          "vta_mensual_usd": 12348024.117187506,
+          "vta_quincenal_usd": 6174012.058593753,
+          "vta_semanal_usd": 2881205.627343751,
+          "vta_diaria_usd": 411600.80390625016,
+          "und_anual": 2083.7250000000004,
+          "und_mensual": 173.64375000000004,
+          "und_quincenal": 86.82187500000002,
+          "und_semanal": 40.516875000000006,
+          "und_diaria": 5.788125000000001
+        },
+        {
+          "periodo": "Año 5",
+          "precio": 74666.81250000003,
+          "vta_anual_usd": 163364359.07039073,
+          "vta_mensual_usd": 13613696.589199228,
+          "vta_quincenal_usd": 6806848.294599614,
+          "vta_semanal_usd": 3176529.2041464862,
+          "vta_diaria_usd": 453789.8863066409,
+          "und_anual": 2187.9112500000006,
+          "und_mensual": 182.32593750000004,
+          "und_quincenal": 91.16296875000002,
+          "und_semanal": 42.542718750000006,
+          "und_diaria": 6.077531250000002
+        }
+      ],
+      "estado_resultados": [
+        {
+          "periodo": "Año 1",
+          "ingresos": 110571428.57142858,
+          "costo_variable": 77400000.0,
+          "margen_contribucion": 33171428.571428582,
+          "costos_fijos": 6000000.0,
+          "ebitda": 27171428.571428582,
+          "depreciacion": 0.0,
+          "utilidad_operativa": 27171428.571428582,
+          "impuestos": 0.0,
+          "utilidad_neta": 27171428.571428582
+        },
+        {
+          "periodo": "Año 2",
+          "ingresos": 121905000.00000001,
+          "costo_variable": 86958900.0,
+          "margen_contribucion": 34946100.000000015,
+          "costos_fijos": 6420000.0,
+          "ebitda": 28526100.000000015,
+          "depreciacion": 0.0,
+          "utilidad_operativa": 28526100.000000015,
+          "impuestos": 0.0,
+          "utilidad_neta": 28526100.000000015
+        },
+        {
+          "periodo": "Año 3",
+          "ingresos": 134400262.50000003,
+          "costo_variable": 97698324.15,
+          "margen_contribucion": 36701938.350000024,
+          "costos_fijos": 6869400.0,
+          "ebitda": 29832538.350000024,
+          "depreciacion": 0.0,
+          "utilidad_operativa": 29832538.350000024,
+          "impuestos": 0.0,
+          "utilidad_neta": 29832538.350000024
+        },
+        {
+          "periodo": "Año 4",
+          "ingresos": 148176289.40625006,
+          "costo_variable": 109764067.18252502,
+          "margen_contribucion": 38412222.223725036,
+          "costos_fijos": 7350258.000000001,
+          "ebitda": 31061964.223725036,
+          "depreciacion": 0.0,
+          "utilidad_operativa": 31061964.223725036,
+          "impuestos": 0.0,
+          "utilidad_neta": 31061964.223725036
+        },
+        {
+          "periodo": "Año 5",
+          "ingresos": 163364359.07039073,
+          "costo_variable": 123319929.47956689,
+          "margen_contribucion": 40044429.590823844,
+          "costos_fijos": 7864776.060000001,
+          "ebitda": 32179653.53082384,
+          "depreciacion": 0.0,
+          "utilidad_operativa": 32179653.53082384,
+          "impuestos": 0.0,
+          "utilidad_neta": 32179653.53082384
+        }
+      ],
+      "flujo_caja": [
+        {
+          "periodo": "Año 1",
+          "saldo_inicial": 1000000.0,
+          "entradas": 110571428.57142858,
+          "salidas": 83400000.0,
+          "flujo_neto": 27171428.571428582,
+          "saldo_final": 28171428.571428582
+        },
+        {
+          "periodo": "Año 2",
+          "saldo_inicial": 28171428.571428582,
+          "entradas": 121905000.00000001,
+          "salidas": 93378900.0,
+          "flujo_neto": 28526100.000000015,
+          "saldo_final": 56697528.5714286
+        },
+        {
+          "periodo": "Año 3",
+          "saldo_inicial": 56697528.5714286,
+          "entradas": 134400262.50000003,
+          "salidas": 104567724.15,
+          "flujo_neto": 29832538.350000024,
+          "saldo_final": 86530066.92142862
+        },
+        {
+          "periodo": "Año 4",
+          "saldo_inicial": 86530066.92142862,
+          "entradas": 148176289.40625006,
+          "salidas": 117114325.18252502,
+          "flujo_neto": 31061964.223725036,
+          "saldo_final": 117592031.14515366
+        },
+        {
+          "periodo": "Año 5",
+          "saldo_inicial": 117592031.14515366,
+          "entradas": 163364359.07039073,
+          "salidas": 131184705.53956689,
+          "flujo_neto": 32179653.53082384,
+          "saldo_final": 149771684.6759775
+        }
+      ],
+      "balance_general": [
+        {
+          "periodo": "Año 1",
+          "caja": 28171428.571428582,
+          "cxc": 0.0,
+          "af_neto": 0.0,
+          "total_activos": 28171428.571428582,
+          "cxp": 0.0,
+          "capital_social": 1000000.0,
+          "util_retenidas": 27171428.571428582,
+          "total_patrimonio": 28171428.571428582,
+          "pasivo_mas_pat": 28171428.571428582,
+          "diferencia": 0.0
+        },
+        {
+          "periodo": "Año 2",
+          "caja": 56697528.5714286,
+          "cxc": 0.0,
+          "af_neto": 0.0,
+          "total_activos": 56697528.5714286,
+          "cxp": 0.0,
+          "capital_social": 1000000.0,
+          "util_retenidas": 55697528.5714286,
+          "total_patrimonio": 56697528.5714286,
+          "pasivo_mas_pat": 56697528.5714286,
+          "diferencia": 0.0
+        },
+        {
+          "periodo": "Año 3",
+          "caja": 86530066.92142862,
+          "cxc": 0.0,
+          "af_neto": 0.0,
+          "total_activos": 86530066.92142862,
+          "cxp": 0.0,
+          "capital_social": 1000000.0,
+          "util_retenidas": 85530066.92142862,
+          "total_patrimonio": 86530066.92142862,
+          "pasivo_mas_pat": 86530066.92142862,
+          "diferencia": 0.0
+        },
+        {
+          "periodo": "Año 4",
+          "caja": 117592031.14515366,
+          "cxc": 0.0,
+          "af_neto": 0.0,
+          "total_activos": 117592031.14515366,
+          "cxp": 0.0,
+          "capital_social": 1000000.0,
+          "util_retenidas": 116592031.14515366,
+          "total_patrimonio": 117592031.14515366,
+          "pasivo_mas_pat": 117592031.14515366,
+          "diferencia": 0.0
+        },
+        {
+          "periodo": "Año 5",
+          "caja": 149771684.6759775,
+          "cxc": 0.0,
+          "af_neto": 0.0,
+          "total_activos": 149771684.6759775,
+          "cxp": 0.0,
+          "capital_social": 1000000.0,
+          "util_retenidas": 148771684.6759775,
+          "total_patrimonio": 149771684.6759775,
+          "pasivo_mas_pat": 149771684.6759775,
+          "diferencia": 0.0
+        }
+      ]
+    },
+    "montecarlo": {
+      "opcion": "Costo fijo",
+      "iteraciones": "1000",
+      "escenarios": [
+        {
+          "nombre": "Optimista",
+          "prob": "0.20",
+          "campos": {
+            "costo_fijo": {
+              "media": "3,017,500.00",
+              "sd": "301,750.00"
+            }
+          }
+        },
+        {
+          "nombre": "Conservador",
+          "prob": "0.60",
+          "campos": {
+            "costo_fijo": {
+              "media": "3,550,000.00",
+              "sd": "355,000.00"
+            }
+          }
+        },
+        {
+          "nombre": "Pesimista",
+          "prob": "0.20",
+          "campos": {
+            "costo_fijo": {
+              "media": "4,260,000.00",
+              "sd": "426,000.00"
+            }
+          }
+        }
+      ],
+      "columnas": [
+        "Escenario",
+        "VAN media",
+        "VAN SD",
+        "TIR media",
+        "BC media",
+        "Payback",
+        "N"
+      ],
+      "resultados": []
+    }
+  },
+  {
+    "nombre": "MarketPlace",
+    "actualizado": "2026-12-13 17:48",
+    "params": {
+      "demanda_mensual": 500.0,
+      "margen_pct": 10000.0,
+      "modo_margen": "sobre_costo",
+      "items_cv": [
+        [
+          "Materia prima directa",
+          0.0
+        ],
+        [
+          "Mano de obra directa",
+          40.0
+        ],
+        [
+          "Empaque y logística unitaria",
+          0.0
+        ]
+      ],
+      "items_cf": [
+        [
+          "Arriendo y servicios operativos",
+          0.0
+        ],
+        [
+          "Nómina administrativa y ventas",
+          0.0
+        ],
+        [
+          "Software, seguros y mantenimiento",
+          1100000.0
+        ]
+      ],
+      "crec_demanda_pct": -5.0,
+      "crec_precio_pct": 0.0,
+      "crec_cv_pct": 0.0,
+      "crec_cf_pct": 7.0,
+      "capital_trabajo_inicial": 0.0,
+      "inversion_activos_fijos": 65000000.0,
+      "vida_util_anios": 5,
+      "valor_residual": 0.0,
+      "tasa_impuesto_pct": 0.0,
+      "dias_anio_comercial": 320,
+      "pct_venta_contado": 70.0,
+      "pct_compra_contado": 100.0,
+      "tasa_descuento_pct": 12.0
+    },
+    "resultado": {
+      "resumen_base": {
+        "cv_unit_base": 40.0,
+        "cf_anual_base": 1100000.0,
+        "precio_base": 4040.0,
+        "dep_anual_base": 13000000.0
+      },
+      "proyeccion_operativa": [
+        {
+          "periodo": "Año 1",
+          "demanda": 6000.0,
+          "precio": 4040.0,
+          "cv_unit": 40.0,
+          "cf_total": 1100000.0,
+          "dep": 13000000.0
+        },
+        {
+          "periodo": "Año 2",
+          "demanda": 5700.0,
+          "precio": 4040.0,
+          "cv_unit": 40.0,
+          "cf_total": 1177000.0,
+          "dep": 13000000.0
+        },
+        {
+          "periodo": "Año 3",
+          "demanda": 5415.0,
+          "precio": 4040.0,
+          "cv_unit": 40.0,
+          "cf_total": 1259390.0,
+          "dep": 13000000.0
+        },
+        {
+          "periodo": "Año 4",
+          "demanda": 5144.249999999999,
+          "precio": 4040.0,
+          "cv_unit": 40.0,
+          "cf_total": 1347547.3,
+          "dep": 13000000.0
+        },
+        {
+          "periodo": "Año 5",
+          "demanda": 4887.037499999999,
+          "precio": 4040.0,
+          "cv_unit": 40.0,
+          "cf_total": 1441875.6110000003,
+          "dep": 13000000.0
+        }
+      ],
+      "metas_ventas": [
+        {
+          "periodo": "Año 1",
+          "precio": 4040.0,
+          "vta_anual_usd": 24240000.0,
+          "vta_mensual_usd": 2020000.0,
+          "vta_quincenal_usd": 1010000.0,
+          "vta_semanal_usd": 530250.0,
+          "vta_diaria_usd": 75750.0,
+          "und_anual": 6000.0,
+          "und_mensual": 500.0,
+          "und_quincenal": 250.0,
+          "und_semanal": 131.25,
+          "und_diaria": 18.75
+        },
+        {
+          "periodo": "Año 2",
+          "precio": 4040.0,
+          "vta_anual_usd": 23028000.0,
+          "vta_mensual_usd": 1919000.0,
+          "vta_quincenal_usd": 959500.0,
+          "vta_semanal_usd": 503737.5,
+          "vta_diaria_usd": 71962.5,
+          "und_anual": 5700.0,
+          "und_mensual": 475.0,
+          "und_quincenal": 237.5,
+          "und_semanal": 124.6875,
+          "und_diaria": 17.8125
+        },
+        {
+          "periodo": "Año 3",
+          "precio": 4040.0,
+          "vta_anual_usd": 21876600.0,
+          "vta_mensual_usd": 1823050.0,
+          "vta_quincenal_usd": 911525.0,
+          "vta_semanal_usd": 478550.625,
+          "vta_diaria_usd": 68364.375,
+          "und_anual": 5415.0,
+          "und_mensual": 451.25,
+          "und_quincenal": 225.625,
+          "und_semanal": 118.453125,
+          "und_diaria": 16.921875
+        },
+        {
+          "periodo": "Año 4",
+          "precio": 4040.0,
+          "vta_anual_usd": 20782769.999999996,
+          "vta_mensual_usd": 1731897.4999999998,
+          "vta_quincenal_usd": 865948.7499999999,
+          "vta_semanal_usd": 454623.0937499999,
+          "vta_diaria_usd": 64946.156249999985,
+          "und_anual": 5144.249999999999,
+          "und_mensual": 428.68749999999994,
+          "und_quincenal": 214.34374999999997,
+          "und_semanal": 112.53046874999998,
+          "und_diaria": 16.07578125
+        },
+        {
+          "periodo": "Año 5",
+          "precio": 4040.0,
+          "vta_anual_usd": 19743631.499999996,
+          "vta_mensual_usd": 1645302.6249999998,
+          "vta_quincenal_usd": 822651.3124999999,
+          "vta_semanal_usd": 431891.9390624999,
+          "vta_diaria_usd": 61698.84843749999,
+          "und_anual": 4887.037499999999,
+          "und_mensual": 407.25312499999995,
+          "und_quincenal": 203.62656249999998,
+          "und_semanal": 106.90394531249999,
+          "und_diaria": 15.271992187499999
+        }
+      ],
+      "estado_resultados": [
+        {
+          "periodo": "Año 1",
+          "ingresos": 24240000.0,
+          "costo_variable": 240000.0,
+          "margen_contribucion": 24000000.0,
+          "costos_fijos": 1100000.0,
+          "ebitda": 22900000.0,
+          "depreciacion": 13000000.0,
+          "utilidad_operativa": 9900000.0,
+          "impuestos": 0.0,
+          "utilidad_neta": 9900000.0
+        },
+        {
+          "periodo": "Año 2",
+          "ingresos": 23028000.0,
+          "costo_variable": 228000.0,
+          "margen_contribucion": 22800000.0,
+          "costos_fijos": 1177000.0,
+          "ebitda": 21623000.0,
+          "depreciacion": 13000000.0,
+          "utilidad_operativa": 8623000.0,
+          "impuestos": 0.0,
+          "utilidad_neta": 8623000.0
+        },
+        {
+          "periodo": "Año 3",
+          "ingresos": 21876600.0,
+          "costo_variable": 216600.0,
+          "margen_contribucion": 21660000.0,
+          "costos_fijos": 1259390.0,
+          "ebitda": 20400610.0,
+          "depreciacion": 13000000.0,
+          "utilidad_operativa": 7400610.0,
+          "impuestos": 0.0,
+          "utilidad_neta": 7400610.0
+        },
+        {
+          "periodo": "Año 4",
+          "ingresos": 20782769.999999996,
+          "costo_variable": 205769.99999999997,
+          "margen_contribucion": 20576999.999999996,
+          "costos_fijos": 1347547.3,
+          "ebitda": 19229452.699999996,
+          "depreciacion": 13000000.0,
+          "utilidad_operativa": 6229452.6999999955,
+          "impuestos": 0.0,
+          "utilidad_neta": 6229452.6999999955
+        },
+        {
+          "periodo": "Año 5",
+          "ingresos": 19743631.499999996,
+          "costo_variable": 195481.49999999997,
+          "margen_contribucion": 19548149.999999996,
+          "costos_fijos": 1441875.6110000003,
+          "ebitda": 18106274.388999995,
+          "depreciacion": 13000000.0,
+          "utilidad_operativa": 5106274.388999995,
+          "impuestos": 0.0,
+          "utilidad_neta": 5106274.388999995
+        }
+      ],
+      "flujo_caja": [
+        {
+          "periodo": "Año 1",
+          "saldo_inicial": 0.0,
+          "entradas": 16968000.0,
+          "salidas": 1340000.0,
+          "flujo_neto": 15628000.0,
+          "saldo_final": 15628000.0
+        },
+        {
+          "periodo": "Año 2",
+          "saldo_inicial": 15628000.0,
+          "entradas": 23391600.0,
+          "salidas": 1405000.0,
+          "flujo_neto": 21986600.0,
+          "saldo_final": 37614600.0
+        },
+        {
+          "periodo": "Año 3",
+          "saldo_inicial": 37614600.0,
+          "entradas": 22222020.0,
+          "salidas": 1475990.0,
+          "flujo_neto": 20746030.0,
+          "saldo_final": 58360630.0
+        },
+        {
+          "periodo": "Año 4",
+          "saldo_inicial": 58360630.0,
+          "entradas": 21110918.999999996,
+          "salidas": 1553317.3,
+          "flujo_neto": 19557601.699999996,
+          "saldo_final": 77918231.69999999
+        },
+        {
+          "periodo": "Año 5",
+          "saldo_inicial": 77918231.69999999,
+          "entradas": 20055373.049999997,
+          "salidas": 1637357.1110000003,
+          "flujo_neto": 18418015.938999996,
+          "saldo_final": 96336247.63899998
+        }
+      ],
+      "balance_general": [
+        {
+          "periodo": "Año 1",
+          "caja": 15628000.0,
+          "cxc": 7272000.000000001,
+          "af_neto": 52000000.0,
+          "total_activos": 74900000.0,
+          "cxp": 0.0,
+          "capital_social": 65000000.0,
+          "util_retenidas": 9900000.0,
+          "total_patrimonio": 74900000.0,
+          "pasivo_mas_pat": 74900000.0,
+          "diferencia": 0.0
+        },
+        {
+          "periodo": "Año 2",
+          "caja": 37614600.0,
+          "cxc": 6908400.000000001,
+          "af_neto": 39000000.0,
+          "total_activos": 83523000.0,
+          "cxp": 0.0,
+          "capital_social": 65000000.0,
+          "util_retenidas": 18523000.0,
+          "total_patrimonio": 83523000.0,
+          "pasivo_mas_pat": 83523000.0,
+          "diferencia": 0.0
+        },
+        {
+          "periodo": "Año 3",
+          "caja": 58360630.0,
+          "cxc": 6562980.000000001,
+          "af_neto": 26000000.0,
+          "total_activos": 90923610.0,
+          "cxp": 0.0,
+          "capital_social": 65000000.0,
+          "util_retenidas": 25923610.0,
+          "total_patrimonio": 90923610.0,
+          "pasivo_mas_pat": 90923610.0,
+          "diferencia": 0.0
+        },
+        {
+          "periodo": "Año 4",
+          "caja": 77918231.69999999,
+          "cxc": 6234831.0,
+          "af_neto": 13000000.0,
+          "total_activos": 97153062.69999999,
+          "cxp": 0.0,
+          "capital_social": 65000000.0,
+          "util_retenidas": 32153062.699999996,
+          "total_patrimonio": 97153062.69999999,
+          "pasivo_mas_pat": 97153062.69999999,
+          "diferencia": 0.0
+        },
+        {
+          "periodo": "Año 5",
+          "caja": 96336247.63899998,
+          "cxc": 5923089.45,
+          "af_neto": 0.0,
+          "total_activos": 102259337.08899999,
+          "cxp": 0.0,
+          "capital_social": 65000000.0,
+          "util_retenidas": 37259337.08899999,
+          "total_patrimonio": 102259337.08899999,
+          "pasivo_mas_pat": 102259337.08899999,
+          "diferencia": 0.0
+        }
+      ]
+    },
+    "montecarlo": {
+      "opcion": "Precio / margen / costo variable",
+      "iteraciones": "1000",
+      "escenarios": [
+        {
+          "nombre": "Optimista",
+          "prob": "0.20",
+          "campos": {
+            "costo_variable": {
+              "media": "18,700.00",
+              "sd": "1,870.00"
+            },
+            "margen_pct": {
+              "media": "49.50",
+              "sd": "4.95"
+            }
+          }
+        },
+        {
+          "nombre": "Conservador",
+          "prob": "0.60",
+          "campos": {
+            "costo_variable": {
+              "media": "22,000.00",
+              "sd": "2,200.00"
+            },
+            "margen_pct": {
+              "media": "45.00",
+              "sd": "4.50"
+            }
+          }
+        },
+        {
+          "nombre": "Pesimista",
+          "prob": "0.20",
+          "campos": {
+            "costo_variable": {
+              "media": "26,400.00",
+              "sd": "2,640.00"
+            },
+            "margen_pct": {
+              "media": "40.50",
+              "sd": "4.05"
+            }
+          }
+        }
+      ],
+      "columnas": [
+        "Escenario",
+        "VAN media",
+        "VAN SD",
+        "TIR media",
+        "BC media",
+        "Payback",
+        "N"
+      ],
+      "resultados": []
+    }
+  }
+]
