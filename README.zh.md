@@ -2,7 +2,7 @@
 
 🌐 **语言:** [English](README.md) | [Español](README.es.md) | [Português](README.pt.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Italiano](README.it.md) | [日本語](README.ja.md) | **简体中文**
 
-**模块化 Python 桌面财务套件（`Tkinter + Matplotlib + Pillow + NumPy + OpenPyXL + SQLite`）**：通过统一启动器（`main.py`）一键开启 **4 大独立应用**：**五年全面预算与蒙特卡洛**、**餐饮预算 Pro（8 语）**、**等年值 CAUE & VAE 方案比选**、**货币时间价值 TVM（现值/终值/梯度）**。
+**模块化 Python 桌面财务套件（`Tkinter + Matplotlib + Pillow + NumPy + OpenPyXL + SQLite`）**：统一启动器（`main.py`）及全套 **4 大独立应用**均支持 **8 语实时切换**（`ES · EN · PT · FR · DE · IT · JA · ZH`）：**五年全面预算与蒙特卡洛**、**餐饮预算 Pro**、**等年值 CAUE & VAE 方案比选**、**货币时间价值 TVM（现值/终值/梯度）**。
 
 ---
 
@@ -30,10 +30,10 @@
 
 ```mermaid
 flowchart TB
-    L["2x2 企业启动器<br/>main.py"] --> M1["1. 五年全面预算"]
-    L --> M2["2. 餐饮预算 Pro"]
-    L --> M3["3. CAUE & VAE 比选"]
-    L --> M4["4. 现值与终值 TVM"]
+    L["2x2 企业启动器（8 语）<br/>main.py"] --> M1["1. 五年全面预算（8 语）"]
+    L --> M2["2. 餐饮预算 Pro（8 语）"]
+    L --> M3["3. CAUE & VAE 比选（8 语）"]
+    L --> M4["4. 现值与终值 TVM（8 语）"]
 ```
 
 ---

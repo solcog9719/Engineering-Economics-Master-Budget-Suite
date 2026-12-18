@@ -2,7 +2,7 @@
 
 🌐 **言語:** [English](README.md) | [Español](README.es.md) | [Português](README.pt.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Italiano](README.it.md) | **日本語** | [简体中文](README.zh.md)
 
-**モジュラーPythonデスクトップスイート（`Tkinter + Matplotlib + Pillow + NumPy + OpenPyXL + SQLite`）**：統合ランチャー（`main.py`）から **5カ年総合予算＆モンテカルロ**、**レストラン総合予算Pro（8言語）**、**CAUE / VAE 代替案比較**、**現在価値・将来価値（TVM）** の4アプリを起動します。
+**モジュラーPythonデスクトップスイート（`Tkinter + Matplotlib + Pillow + NumPy + OpenPyXL + SQLite`）**：統合ランチャー（`main.py`）と全4アプリが **8言語ライブ切替**（`ES · EN · PT · FR · DE · IT · JA · ZH`）に対応。**5カ年総合予算＆モンテカルロ**、**レストラン総合予算Pro**、**CAUE / VAE 代替案比較**、**現在価値・将来価値（TVM）** の4アプリを起動します。
 
 ---
 
@@ -30,10 +30,10 @@
 
 ```mermaid
 flowchart TB
-    L["2x2 統合ランチャー<br/>main.py"] --> M1["1. 5カ年総合予算"]
-    L --> M2["2. レストラン予算Pro"]
-    L --> M3["3. CAUE & VAE比較"]
-    L --> M4["4. 現在・将来価値 TVM"]
+    L["2x2 統合ランチャー（8言語）<br/>main.py"] --> M1["1. 5カ年総合予算（8言語）"]
+    L --> M2["2. レストラン予算Pro（8言語）"]
+    L --> M3["3. CAUE & VAE比較（8言語）"]
+    L --> M4["4. 現在・将来価値 TVM（8言語）"]
 ```
 
 ---

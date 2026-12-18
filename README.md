@@ -2,7 +2,7 @@
 
 🌐 **Language:** **English** | [Español](README.es.md) | [Português](README.pt.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Italiano](README.it.md) | [日本語](README.ja.md) | [简体中文](README.zh.md)
 
-**Modular Python financial desktop suite (`Tkinter + Matplotlib + Pillow + NumPy + OpenPyXL + SQLite`)** launching **4 specialized applications** from a unified dark executive hub (`main.py`): **5-Year Master Budget & Monte Carlo**, **Restaurant Master Budget Pro (8 languages)**, **CAUE & VAE Unequal-Life Comparator**, and **Present & Future Value TVM Pro**.
+**Modular Python financial desktop suite (`Tkinter + Matplotlib + Pillow + NumPy + OpenPyXL + SQLite`)** launching **4 specialized applications** in **8 live languages** (`ES · EN · PT · FR · DE · IT · JA · ZH`) from a unified dark executive hub (`main.py`): **5-Year Master Budget & Monte Carlo**, **Restaurant Master Budget Pro**, **CAUE & VAE Unequal-Life Comparator**, and **Present & Future Value TVM Pro**.
 
 ---
 
@@ -38,10 +38,10 @@
 
 ```mermaid
 flowchart TB
-    L["Corporate 2x2 Launcher<br/>main.py / launch_suite.py"] --> M1["1. 5-Year Master Budget<br/>PresupuestoMaestro.py (11 Tabs)"]
+    L["Corporate 2x2 Launcher (8 Langs)<br/>main.py / launch_suite.py"] --> M1["1. 5-Year Master Budget<br/>PresupuestoMaestro.py (11 Tabs, 8 Langs)"]
     L --> M2["2. Restaurant Master Budget<br/>restaurant_app.py (8 Tabs, 8 Langs)"]
-    L --> M3["3. CAUE & VAE Comparator<br/>caue_vae_comparator/desktop_app.py"]
-    L --> M4["4. Present & Future Value (TVM)<br/>valor_presente_futuro/desktop_app.py"]
+    L --> M3["3. CAUE & VAE Comparator<br/>caue_vae_comparator/desktop_app.py (8 Langs)"]
+    L --> M4["4. Present & Future Value (TVM)<br/>valor_presente_futuro/desktop_app.py (8 Langs)"]
 ```
 
 ---
@@ -66,7 +66,8 @@ pytest modules/valor_presente_futuro/tests -v
 ## Repository Structure
 
 ```text
-├── main.py                                        # Executive 4-Module Corporate Launcher (2x2 Grid)
+├── main.py                                        # Executive 4-Module Corporate Launcher (2x2 Grid, 8 Langs)
+├── launcher_ie_i18n.py                            # 8-language runtime dictionary for the launcher
 ├── launch_suite.py                                # Windowless Windows launcher
 ├── requirements.txt                               # matplotlib, numpy, numpy-financial, openpyxl, pillow, pytest
 ├── .gitignore                                     # Excludes caches, .venv, SQLite history DB, media & .xlsx
@@ -81,7 +82,8 @@ pytest modules/valor_presente_futuro/tests -v
 ├── README.zh.md                                   # Documentation (简体中文)
 └── modules/
     ├── presupuesto_5_anios/
-    │   ├── PresupuestoMaestro.py                  # AppPresupuestoMaestro5Anios (11 tabs & Monte Carlo)
+    │   ├── PresupuestoMaestro.py                  # AppPresupuestoMaestro5Anios (11 tabs, Monte Carlo, 8 langs)
+    │   ├── presupuesto_maestro_i18n.py            # 8-language runtime dictionary
     │   └── presupuestos_guardados.json            # Saved presets JSON
     ├── presupuesto_restaurante/
     │   ├── main.py                                # Restaurant module launcher
@@ -90,13 +92,15 @@ pytest modules/valor_presente_futuro/tests -v
     │   ├── restaurant_i18n.py                     # 8-language runtime dictionary
     │   └── data/la_palenquera_default.json        # Catalog (85 dishes, 155 supplies, 54 employees)
     ├── caue_vae_comparator/
-    │   ├── desktop_app.py                         # CAUE & VAE Comparator Pro (Fisher rate & MCM chain)
+    │   ├── desktop_app.py                         # CAUE & VAE Comparator Pro (Fisher rate, MCM, 8 langs)
+    │   ├── i18n_caue.py                           # 8-language runtime dictionary
     │   ├── engine/caue_vae.py                     # Evaluates unequal-life alternatives, sensitivity & MCM
     │   ├── engine/storage.py                      # Presets JSON + Excel export
     │   ├── data/escenarios_caue.json              # Saved alternative comparison scenarios
     │   └── tests/test_caue_vae.py                 # Unit tests for CAUE/VAE & replacement chain
     └── valor_presente_futuro/
-        ├── desktop_app.py                         # Time Value of Money Pro (6 modules + amort. + image capture)
+        ├── desktop_app.py                         # Time Value of Money Pro (6 modules, amort., photos, 8 langs)
+        ├── i18n_tvm.py                            # 8-language runtime dictionary
         ├── engine/tvm_engine.py                   # Simple, Compound, Annuities, Arithmetic/Geometric Gradients, Rates
         ├── engine/database.py                     # SQLite history repository (TvmHistoryRepository)
         ├── engine/storage.py                      # Excel export

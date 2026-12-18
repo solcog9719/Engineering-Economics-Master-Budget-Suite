@@ -17,6 +17,9 @@ env/
 *.db
 data/media/
 .rest_ui_prefs.json
+.ie_ui_prefs.json
+.caue_ui_prefs.json
+.tvm_ui_prefs.json
 *.xlsx
 *.xlsm
 *.log

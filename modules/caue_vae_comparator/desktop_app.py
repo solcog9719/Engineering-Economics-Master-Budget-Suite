@@ -38,6 +38,7 @@ from engine.caue_vae import (
     evaluate_alternative,
 )
 from engine.storage import default_presets, export_comparison_excel, load_workspace, save_workspace
+from i18n_caue import UI_LANGUAGES, load_ui_lang_pref, save_ui_lang_pref, tr
 
 # Corporate Dark Theme (aligned with Menu Maestro Pro)
 BG = "#0F172A"
@@ -57,7 +58,7 @@ SECTION_BG = "#1E3A5F"
 
 PALETTE = [OK, ACCENT, WARN, CYAN, PURPLE, ERR]
 
-matplotlib.rcParams["font.sans-serif"] = ["Segoe UI", "DejaVu Sans"]
+matplotlib.rcParams["font.sans-serif"] = ["Segoe UI", "Microsoft YaHei", "Yu Gothic", "Meiryo", "SimHei", "DejaVu Sans"]
 matplotlib.rcParams["axes.unicode_minus"] = False
 
 
@@ -84,12 +85,15 @@ def style_ax(ax, title: str = "") -> None:
 class CaueVaeApp(tk.Tk):
     def __init__(self) -> None:
         super().__init__()
-        self.title("CAUE & VAE Comparator Pro — Ingeniería Económica")
+        self.lang_name = load_ui_lang_pref(BASE_DIR)
+        self.lang_var = tk.StringVar(value=self.lang_name)
+
+        self.title(self._tr("win_title"))
         self.geometry("1460x900")
         self.minsize(1240, 760)
         self.configure(bg=BG)
 
-        ico = Path(r"C:\Users\mlope\Desktop\SOLUCIONES\GITHUB\presupuesto_empleo.ico")
+        ico = Path(r"C:\Users\mlope\Desktop\SOLUCIONES\GITHUB\ingenieria_economica.ico")
         try:
             if ico.is_file():
                 self.iconbitmap(str(ico))
@@ -104,9 +108,9 @@ class CaueVaeApp(tk.Tk):
         )
 
         # Vars
-        self.status_var = tk.StringVar(value="Listo. Mueve cualquier barra de desplazamiento para simular en vivo.")
+        self.status_var = tk.StringVar(value=self._tr("status_ready"))
         self.mode_var = tk.StringVar(value=self.state_data.get("mode", "CAUE"))
-        self.scope_var = tk.StringVar(value="Global (Todas)")
+        self.scope_var = tk.StringVar(value=self._tr("scope_global"))
 
         # Sliders vars
         tea_init = round(float(self.state_data.get("global_tea", 0.35)) * 100.0, 1)
@@ -118,12 +122,40 @@ class CaueVaeApp(tk.Tk):
         self.sl_life = tk.DoubleVar(value=0.0)
 
         self._setup_styles()
+        self._build_all()
+
+    def _tr(self, key: str, **kwargs: Any) -> str:
+        return tr(self.lang_name, key, **kwargs)
+
+    def _build_all(self) -> None:
+        self.title(self._tr("win_title"))
         self._build_header()
         self._build_notebook()
         self._build_footer()
-
         self._load_editor_from_selected()
         self.refresh_all()
+
+    def _on_language_change(self, _event: Any = None) -> None:
+        chosen = self.lang_var.get()
+        if chosen in UI_LANGUAGES and chosen != self.lang_name:
+            was_global = self._slider_scope_id() == "ALL"
+            tab_idx = 0
+            try:
+                tab_idx = self.nb.index(self.nb.select())
+            except Exception:
+                pass
+            self.lang_name = chosen
+            save_ui_lang_pref(BASE_DIR, chosen)
+            if was_global:
+                self.scope_var.set(self._tr("scope_global"))
+            self.status_var.set(self._tr("status_ready"))
+            for child in self.winfo_children():
+                child.destroy()
+            self._build_all()
+            try:
+                self.nb.select(tab_idx)
+            except Exception:
+                pass
 
     def _setup_styles(self) -> None:
         st = ttk.Style(self)
@@ -159,10 +191,10 @@ class CaueVaeApp(tk.Tk):
 
         left = tk.Frame(hdr, bg=PANEL)
         left.pack(side="left", fill="x", expand=True)
-        tk.Label(left, text="CAUE & VAE Comparator Pro", bg=PANEL, fg=TEXT, font=("Segoe UI", 14, "bold"), anchor="w").pack(anchor="w")
+        tk.Label(left, text=self._tr("hdr_title"), bg=PANEL, fg=TEXT, font=("Segoe UI", 14, "bold"), anchor="w").pack(anchor="w")
         tk.Label(
             left,
-            text="Evaluación de Alternativas con Distinta Vida Útil · Sliders en Vivo · Tasa de Cruce (Fisher) · Cadena MCM",
+            text=self._tr("hdr_sub"),
             bg=PANEL,
             fg=MUTED,
             font=("Segoe UI", 9),
@@ -172,13 +204,18 @@ class CaueVaeApp(tk.Tk):
         right = tk.Frame(hdr, bg=PANEL)
         right.pack(side="right")
 
-        tk.Label(right, text="Criterio:", bg=PANEL, fg=MUTED, font=("Segoe UI", 9, "bold")).pack(side="left", padx=(6, 4))
+        tk.Label(right, text=self._tr("lbl_lang"), bg=PANEL, fg=MUTED, font=("Segoe UI", 9, "bold")).pack(side="left", padx=(6, 4))
+        cb_lang = ttk.Combobox(right, textvariable=self.lang_var, values=list(UI_LANGUAGES.keys()), state="readonly", width=11)
+        cb_lang.pack(side="left", padx=(0, 8))
+        cb_lang.bind("<<ComboboxSelected>>", self._on_language_change)
+
+        tk.Label(right, text=self._tr("lbl_mode"), bg=PANEL, fg=MUTED, font=("Segoe UI", 9, "bold")).pack(side="left", padx=(6, 4))
         cb_mode = ttk.Combobox(right, textvariable=self.mode_var, values=["CAUE", "VAE"], state="readonly", width=8)
         cb_mode.pack(side="left", padx=(0, 8))
         cb_mode.bind("<<ComboboxSelected>>", lambda _e: self._on_mode_changed())
 
-        ttk.Button(right, text="↺ Resetear Barras", style="Warn.TButton", command=self._reset_sliders).pack(side="left", padx=4)
-        ttk.Button(right, text="📥 Exportar Excel (.xlsx)", style="Success.TButton", command=self._export_excel).pack(side="left", padx=4)
+        ttk.Button(right, text=self._tr("btn_reset_hdr"), style="Warn.TButton", command=self._reset_sliders).pack(side="left", padx=4)
+        ttk.Button(right, text=self._tr("btn_export"), style="Success.TButton", command=self._export_excel).pack(side="left", padx=4)
 
         tk.Frame(self, bg=BORDER, height=1).pack(fill="x")
 
@@ -188,7 +225,7 @@ class CaueVaeApp(tk.Tk):
         ft.pack(fill="x")
         tk.Label(
             ft,
-            text="Motor basado en FLUJOS_CAJA.xlsm (COMPARACION_MAQUINAS) · Salvamento descontado a vida útil n · Guardado automático JSON",
+            text=self._tr("footer_info"),
             bg=PANEL,
             fg=MUTED,
             font=("Segoe UI", 8),
@@ -204,10 +241,10 @@ class CaueVaeApp(tk.Tk):
         self.tab_mcm = ttk.Frame(self.nb)
         self.tab_presets = ttk.Frame(self.nb)
 
-        self.nb.add(self.tab_comp, text="  📊 Comparador & Barras de Sensibilidad  ")
-        self.nb.add(self.tab_editor, text="  🛠️ Alternativas & Flujos  ")
-        self.nb.add(self.tab_mcm, text="  🔁 Cadena de Reemplazo (MCM) & Equivalencias  ")
-        self.nb.add(self.tab_presets, text="  📚 Escenarios Precargados & Fórmulas  ")
+        self.nb.add(self.tab_comp, text=self._tr("tab_comp"))
+        self.nb.add(self.tab_editor, text=self._tr("tab_editor"))
+        self.nb.add(self.tab_mcm, text=self._tr("tab_mcm"))
+        self.nb.add(self.tab_presets, text=self._tr("tab_presets"))
 
         self._build_comp_tab()
         self._build_editor_tab()
@@ -227,7 +264,7 @@ class CaueVaeApp(tk.Tk):
 
     def _slider_scope_id(self) -> str:
         val = self.scope_var.get()
-        if val.startswith("Global"):
+        if val == self._tr("scope_global") or val.startswith("Global"):
             return "ALL"
         for a in self.state_data.get("alternatives", []):
             if a["nombre"] == val:
@@ -247,10 +284,10 @@ class CaueVaeApp(tk.Tk):
         self.sl_ing.set(100.0)
         self.sl_salv.set(100.0)
         self.sl_life.set(0.0)
-        self.scope_var.set("Global (Todas)")
+        self.scope_var.set(self._tr("scope_global"))
         self._update_slider_readouts()
         self.refresh_all()
-        self.status_var.set("Barras de desplazamiento restablecidas a los valores base (100% / +0 años).")
+        self.status_var.set(self._tr("status_reset"))
 
     def _apply_tea_to_base(self) -> None:
         new_tea = float(self.sl_tea.get()) / 100.0
@@ -260,7 +297,7 @@ class CaueVaeApp(tk.Tk):
                 a["tea"] = new_tea
         save_workspace(BASE_DIR, self.state_data)
         self.refresh_all()
-        self.status_var.set(f"TEA global base actualizada a {new_tea * 100:.1f}%.")
+        self.status_var.set(self._tr("status_tea", pct=new_tea * 100))
 
     def _on_slider_moved(self, _val: Any = None) -> None:
         self._update_slider_readouts()
@@ -279,11 +316,11 @@ class CaueVaeApp(tk.Tk):
             self.lbl_ro_ing.configure(text=f"{self.sl_ing.get():.0f}%")
             self.lbl_ro_salv.configure(text=f"{self.sl_salv.get():.0f}%")
             ld = int(round(self.sl_life.get()))
-            self.lbl_ro_life.configure(text=f"{ld:+d} años")
+            self.lbl_ro_life.configure(text=f"{ld:+d} {self._tr('unit_yrs')}")
 
     def _export_excel(self) -> None:
         path = filedialog.asksaveasfilename(
-            title="Exportar Comparación CAUE / VAE a Excel",
+            title=self._tr("dlg_export_title"),
             defaultextension=".xlsx",
             filetypes=[("Excel Workbook", "*.xlsx")],
             initialfile="comparacion_caue_vae.xlsx",
@@ -293,10 +330,10 @@ class CaueVaeApp(tk.Tk):
             return
         try:
             export_comparison_excel(path, self.state_data, sliders=self._current_sliders(), slider_scope=self._slider_scope_id())
-            self.status_var.set(f"Excel exportado: {Path(path).name}")
-            messagebox.showinfo("Exportación exitosa", f"Reporte guardado en:\n{path}", parent=self)
+            self.status_var.set(self._tr("status_excel", name=Path(path).name))
+            messagebox.showinfo(self._tr("dlg_export_ok"), self._tr("dlg_export_saved", path=path), parent=self)
         except Exception as exc:
-            messagebox.showerror("Error exportando", str(exc), parent=self)
+            messagebox.showerror(self._tr("dlg_export_err"), str(exc), parent=self)
 
     # ------------------------------------------------------------------ Tab 1: Comparator & Live Sliders
     def _build_comp_tab(self) -> None:
@@ -309,10 +346,10 @@ class CaueVaeApp(tk.Tk):
         paned.add(left, minsize=310)
         paned.add(right, minsize=720)
 
-        tk.Label(left, text="🎛️ BARRAS DE SENSIBILIDAD EN VIVO", bg=CARD, fg=CYAN, font=("Segoe UI", 10, "bold")).pack(anchor="w")
+        tk.Label(left, text=self._tr("sliders_title"), bg=CARD, fg=CYAN, font=("Segoe UI", 10, "bold")).pack(anchor="w")
         tk.Label(
             left,
-            text="Desliza cualquier variable para recalcular CAUE / VAE, ganador y gráficas al instante.",
+            text=self._tr("sliders_sub"),
             bg=CARD,
             fg=MUTED,
             font=("Segoe UI", 8),
@@ -322,7 +359,7 @@ class CaueVaeApp(tk.Tk):
 
         sc_row = tk.Frame(left, bg=CARD)
         sc_row.pack(fill="x", pady=(0, 8))
-        tk.Label(sc_row, text="Aplicar a:", bg=CARD, fg=TEXT, font=("Segoe UI", 8, "bold")).pack(side="left", padx=(0, 6))
+        tk.Label(sc_row, text=self._tr("lbl_apply_to"), bg=CARD, fg=TEXT, font=("Segoe UI", 8, "bold")).pack(side="left", padx=(0, 6))
         self.cb_scope = ttk.Combobox(sc_row, textvariable=self.scope_var, state="readonly", width=26)
         self.cb_scope.pack(side="left", fill="x", expand=True)
         self.cb_scope.bind("<<ComboboxSelected>>", lambda _e: self.refresh_analysis_views())
@@ -354,19 +391,19 @@ class CaueVaeApp(tk.Tk):
             sc.pack(fill="x", pady=(2, 0))
             return ro
 
-        self.lbl_ro_tea = make_slider(left, "Tasa de Descuento / TEA (%):", self.sl_tea, 1.0, 60.0, 0.5, CYAN)
-        self.lbl_ro_inv = make_slider(left, "Inversión Inicial (% base):", self.sl_inv, 40.0, 220.0, 1.0, ACCENT)
-        self.lbl_ro_opex = make_slider(left, "Costos Operativos (% base):", self.sl_opex, 40.0, 220.0, 1.0, WARN)
-        self.lbl_ro_ing = make_slider(left, "Ingresos (% base — VAE):", self.sl_ing, 40.0, 220.0, 1.0, OK)
-        self.lbl_ro_salv = make_slider(left, "Valor de Salvamento (% base):", self.sl_salv, 0.0, 250.0, 5.0, PURPLE)
-        self.lbl_ro_life = make_slider(left, "Ajuste Vida Útil (años):", self.sl_life, -5.0, 10.0, 1.0, TEXT)
+        self.lbl_ro_tea = make_slider(left, self._tr("sl_tea"), self.sl_tea, 1.0, 60.0, 0.5, CYAN)
+        self.lbl_ro_inv = make_slider(left, self._tr("sl_inv"), self.sl_inv, 40.0, 220.0, 1.0, ACCENT)
+        self.lbl_ro_opex = make_slider(left, self._tr("sl_opex"), self.sl_opex, 40.0, 220.0, 1.0, WARN)
+        self.lbl_ro_ing = make_slider(left, self._tr("sl_ing"), self.sl_ing, 40.0, 220.0, 1.0, OK)
+        self.lbl_ro_salv = make_slider(left, self._tr("sl_salv"), self.sl_salv, 0.0, 250.0, 5.0, PURPLE)
+        self.lbl_ro_life = make_slider(left, self._tr("sl_life"), self.sl_life, -5.0, 10.0, 1.0, TEXT)
 
         b_act = tk.Frame(left, bg=CARD)
         b_act.pack(fill="x", pady=(10, 4))
-        ttk.Button(b_act, text="💾 Fijar TEA al Escenario", style="Accent.TButton", command=self._apply_tea_to_base).pack(
+        ttk.Button(b_act, text=self._tr("btn_fix_tea"), style="Accent.TButton", command=self._apply_tea_to_base).pack(
             side="left", fill="x", expand=True, padx=(0, 4)
         )
-        ttk.Button(b_act, text="↺ Resetear", style="Ghost.TButton", command=self._reset_sliders).pack(side="left")
+        ttk.Button(b_act, text=self._tr("btn_reset"), style="Ghost.TButton", command=self._reset_sliders).pack(side="left")
 
         self.lbl_crossover_box = tk.Label(
             left,
@@ -410,17 +447,17 @@ class CaueVaeApp(tk.Tk):
         cols = ["name", "life", "tea", "inv", "vp_op", "vp_sal", "vac", "crf", "eq", "mon", "rk"]
         self.tree_comp = ttk.Treeview(right, columns=cols, show="headings", height=5)
         specs = [
-            ("name", "Alternativa", 175, "w"),
-            ("life", "Vida", 50, "center"),
-            ("tea", "TEA", 65, "e"),
-            ("inv", "Inv. Inicial", 105, "e"),
-            ("vp_op", "VP Costos Op.", 110, "e"),
-            ("vp_sal", "VP Salv.", 95, "e"),
-            ("vac", "VAC / VPN", 115, "e"),
-            ("crf", "Factor A/P", 80, "e"),
-            ("eq", "CAUE / VAE Anual", 120, "e"),
-            ("mon", "Equiv. Mensual", 110, "e"),
-            ("rk", "Orden", 60, "center"),
+            ("name", self._tr("col_alt"), 175, "w"),
+            ("life", self._tr("col_life"), 50, "center"),
+            ("tea", self._tr("col_tea"), 65, "e"),
+            ("inv", self._tr("col_inv"), 105, "e"),
+            ("vp_op", self._tr("col_vpop"), 110, "e"),
+            ("vp_sal", self._tr("col_vpsal"), 95, "e"),
+            ("vac", self._tr("col_vac"), 115, "e"),
+            ("crf", self._tr("col_crf"), 80, "e"),
+            ("eq", self._tr("col_eq"), 120, "e"),
+            ("mon", self._tr("col_mon"), 110, "e"),
+            ("rk", self._tr("col_rk"), 60, "center"),
         ]
         for cid, txt, w, anc in specs:
             self.tree_comp.heading(cid, text=txt, anchor=anc)
@@ -446,7 +483,7 @@ class CaueVaeApp(tk.Tk):
         paned.add(right, minsize=620)
 
         # Left: List of Alternatives + Metadata
-        tk.Label(left, text="⚙️ ALTERNATIVAS DE INVERSIÓN", bg=CARD, fg=CYAN, font=("Segoe UI", 10, "bold")).pack(anchor="w")
+        tk.Label(left, text=self._tr("ed_alts_hdr"), bg=CARD, fg=CYAN, font=("Segoe UI", 10, "bold")).pack(anchor="w")
         self.lb_alts = tk.Listbox(
             left,
             bg=BG,
@@ -464,11 +501,11 @@ class CaueVaeApp(tk.Tk):
 
         ab = tk.Frame(left, bg=CARD)
         ab.pack(fill="x", pady=(0, 10))
-        ttk.Button(ab, text="+ Nueva", style="Success.TButton", command=self._new_alternative).pack(side="left", padx=(0, 4))
-        ttk.Button(ab, text="📋 Duplicar", style="Ghost.TButton", command=self._duplicate_alternative).pack(side="left", padx=(0, 4))
-        ttk.Button(ab, text="🗑️ Eliminar", style="Danger.TButton", command=self._delete_alternative).pack(side="right")
+        ttk.Button(ab, text=self._tr("btn_new"), style="Success.TButton", command=self._new_alternative).pack(side="left", padx=(0, 4))
+        ttk.Button(ab, text=self._tr("btn_dup"), style="Ghost.TButton", command=self._duplicate_alternative).pack(side="left", padx=(0, 4))
+        ttk.Button(ab, text=self._tr("btn_del"), style="Danger.TButton", command=self._delete_alternative).pack(side="right")
 
-        tk.Label(left, text="PARÁMETROS DEL ACTIVO / PROYECTO", bg=CARD, fg=MUTED, font=("Segoe UI", 8, "bold")).pack(anchor="w", pady=(2, 4))
+        tk.Label(left, text=self._tr("ed_params_hdr"), bg=CARD, fg=MUTED, font=("Segoe UI", 8, "bold")).pack(anchor="w", pady=(2, 4))
         form = tk.Frame(left, bg=CARD)
         form.pack(fill="x")
         form.columnconfigure(1, weight=1)
@@ -481,11 +518,11 @@ class CaueVaeApp(tk.Tk):
         self.ed_use_global = tk.BooleanVar(value=True)
 
         rows = [
-            ("Nombre:", self.ed_name),
-            ("Vida útil (años):", self.ed_life),
-            ("Inversión inicial ($):", self.ed_inv),
-            ("Valor salvamento ($):", self.ed_salv),
-            ("TEA propia (%):", self.ed_tea),
+            (self._tr("lbl_name"), self.ed_name),
+            (self._tr("lbl_life_yrs"), self.ed_life),
+            (self._tr("lbl_inv_init"), self.ed_inv),
+            (self._tr("lbl_salv_val"), self.ed_salv),
+            (self._tr("lbl_tea_own"), self.ed_tea),
         ]
         for idx, (lbl, var) in enumerate(rows):
             tk.Label(form, text=lbl, bg=CARD, fg=TEXT, font=("Segoe UI", 9)).grid(row=idx, column=0, sticky="w", pady=3, padx=(0, 8))
@@ -493,7 +530,7 @@ class CaueVaeApp(tk.Tk):
 
         tk.Checkbutton(
             left,
-            text="Usar TEA Global de las Barras de Sensibilidad",
+            text=self._tr("chk_use_global"),
             variable=self.ed_use_global,
             bg=CARD,
             fg=CYAN,
@@ -503,7 +540,7 @@ class CaueVaeApp(tk.Tk):
             font=("Segoe UI", 8, "bold"),
         ).pack(anchor="w", pady=(6, 8))
 
-        ttk.Button(left, text="💾 Guardar Parámetros de Alternativa", style="Accent.TButton", command=self._save_alt_params).pack(fill="x")
+        ttk.Button(left, text=self._tr("btn_save_alt"), style="Accent.TButton", command=self._save_alt_params).pack(fill="x")
 
         self.var_alt_preview = tk.StringVar(value="")
         tk.Label(
@@ -518,7 +555,7 @@ class CaueVaeApp(tk.Tk):
         ).pack(fill="x", pady=(12, 0))
 
         # Right: Flows builder
-        tk.Label(right, text="💵 ESTRUCTURA DE FLUJOS MULTI-FRECUENCIA Y GRADIENTES", bg=CARD, fg=CYAN, font=("Segoe UI", 10, "bold")).pack(anchor="w")
+        tk.Label(right, text=self._tr("ed_flows_hdr"), bg=CARD, fg=CYAN, font=("Segoe UI", 10, "bold")).pack(anchor="w")
 
         fbox = tk.Frame(right, bg=PANEL, highlightbackground=BORDER, highlightthickness=1, padx=10, pady=8)
         fbox.pack(fill="x", pady=(6, 8))
@@ -534,38 +571,38 @@ class CaueVaeApp(tk.Tk):
 
         r1 = tk.Frame(fbox, bg=PANEL)
         r1.pack(fill="x", pady=(0, 5))
-        tk.Label(r1, text="Concepto:", bg=PANEL, fg=TEXT).pack(side="left", padx=(0, 4))
+        tk.Label(r1, text=self._tr("lbl_concept"), bg=PANEL, fg=TEXT).pack(side="left", padx=(0, 4))
         ttk.Entry(r1, textvariable=self.fl_conc, width=22).pack(side="left", padx=(0, 8), fill="x", expand=True)
-        tk.Label(r1, text="Tipo:", bg=PANEL, fg=TEXT).pack(side="left", padx=(0, 4))
+        tk.Label(r1, text=self._tr("lbl_type"), bg=PANEL, fg=TEXT).pack(side="left", padx=(0, 4))
         ttk.Combobox(r1, textvariable=self.fl_type, values=FLOW_TYPES, state="readonly", width=15).pack(side="left", padx=(0, 8))
-        tk.Label(r1, text="Importe ($):", bg=PANEL, fg=TEXT).pack(side="left", padx=(0, 4))
+        tk.Label(r1, text=self._tr("lbl_amount"), bg=PANEL, fg=TEXT).pack(side="left", padx=(0, 4))
         ttk.Entry(r1, textvariable=self.fl_imp, width=13).pack(side="left")
 
         r2 = tk.Frame(fbox, bg=PANEL)
         r2.pack(fill="x")
-        tk.Label(r2, text="Frecuencia:", bg=PANEL, fg=TEXT).pack(side="left", padx=(0, 4))
+        tk.Label(r2, text=self._tr("lbl_freq"), bg=PANEL, fg=TEXT).pack(side="left", padx=(0, 4))
         ttk.Combobox(r2, textvariable=self.fl_freq, values=FREQUENCY_OPTIONS, state="readonly", width=14).pack(side="left", padx=(0, 8))
-        tk.Label(r2, text="Días (Otro):", bg=PANEL, fg=TEXT).pack(side="left", padx=(0, 4))
+        tk.Label(r2, text=self._tr("lbl_days_other"), bg=PANEL, fg=TEXT).pack(side="left", padx=(0, 4))
         ttk.Entry(r2, textvariable=self.fl_days, width=6).pack(side="left", padx=(0, 8))
-        tk.Label(r2, text="Año Puntual:", bg=PANEL, fg=TEXT).pack(side="left", padx=(0, 4))
+        tk.Label(r2, text=self._tr("lbl_yr_point"), bg=PANEL, fg=TEXT).pack(side="left", padx=(0, 4))
         ttk.Entry(r2, textvariable=self.fl_year, width=5).pack(side="left", padx=(0, 8))
-        tk.Label(r2, text="Gradiente:", bg=PANEL, fg=TEXT).pack(side="left", padx=(0, 4))
+        tk.Label(r2, text=self._tr("lbl_grad"), bg=PANEL, fg=TEXT).pack(side="left", padx=(0, 4))
         ttk.Combobox(r2, textvariable=self.fl_grad_t, values=GRADIENT_TYPES, state="readonly", width=13).pack(side="left", padx=(0, 6))
         ttk.Entry(r2, textvariable=self.fl_grad_v, width=9).pack(side="left", padx=(0, 8))
-        ttk.Button(r2, text="+ Agregar Flujo", style="Success.TButton", command=self._add_flow_line).pack(side="right")
+        ttk.Button(r2, text=self._tr("btn_add_flow"), style="Success.TButton", command=self._add_flow_line).pack(side="right")
 
         fcols = ["conc", "tipo", "imp", "freq", "days", "npag", "rate", "fac", "vp"]
         self.tree_flows = ttk.Treeview(right, columns=fcols, show="headings", height=14)
         for cid, txt, w, anc in [
-            ("conc", "Concepto", 175, "w"),
-            ("tipo", "Tipo Flujo", 110, "w"),
-            ("imp", "Importe ($)", 100, "e"),
-            ("freq", "Frecuencia", 105, "center"),
-            ("days", "Días", 55, "center"),
-            ("npag", "Pagos", 55, "center"),
-            ("rate", "Tasa Per.", 80, "e"),
-            ("fac", "Factor P/A", 80, "e"),
-            ("vp", "Valor Presente ($)", 125, "e"),
+            ("conc", self._tr("fcol_conc"), 175, "w"),
+            ("tipo", self._tr("fcol_tipo"), 110, "w"),
+            ("imp", self._tr("fcol_imp"), 100, "e"),
+            ("freq", self._tr("fcol_freq"), 105, "center"),
+            ("days", self._tr("fcol_days"), 55, "center"),
+            ("npag", self._tr("fcol_npag"), 55, "center"),
+            ("rate", self._tr("fcol_rate"), 80, "e"),
+            ("fac", self._tr("fcol_fac"), 80, "e"),
+            ("vp", self._tr("fcol_vp"), 125, "e"),
         ]:
             self.tree_flows.heading(cid, text=txt, anchor=anc)
             self.tree_flows.column(cid, width=w, anchor=anc)
@@ -573,7 +610,7 @@ class CaueVaeApp(tk.Tk):
 
         fb = tk.Frame(right, bg=CARD)
         fb.pack(fill="x", pady=(6, 0))
-        ttk.Button(fb, text="🗑️ Eliminar Flujo Seleccionado", style="Danger.TButton", command=self._delete_flow_line).pack(side="left")
+        ttk.Button(fb, text=self._tr("btn_del_flow"), style="Danger.TButton", command=self._delete_flow_line).pack(side="left")
 
     # ------------------------------------------------------------------ Tab 3: MCM Replacement Chain & 8 Frequencies
     def _build_mcm_tab(self) -> None:
@@ -586,13 +623,13 @@ class CaueVaeApp(tk.Tk):
         mcols = ["alt", "life", "cyc", "va1", "vam", "eq1", "eqm"]
         self.tree_mcm = ttk.Treeview(top, columns=mcols, show="headings", height=5)
         for cid, txt, w, anc in [
-            ("alt", "Alternativa", 220, "w"),
-            ("life", "Vida Útil", 90, "center"),
-            ("cyc", "Ciclos en MCM", 110, "center"),
-            ("va1", "VAC / VPN (1 Ciclo)", 150, "e"),
-            ("vam", "VAC / VPN (Horizonte MCM)", 170, "e"),
-            ("eq1", "CAUE / VAE (1 Ciclo)", 150, "e"),
-            ("eqm", "CAUE / VAE (Vía MCM)", 150, "e"),
+            ("alt", self._tr("mcol_alt"), 220, "w"),
+            ("life", self._tr("mcol_life"), 90, "center"),
+            ("cyc", self._tr("mcol_cyc"), 110, "center"),
+            ("va1", self._tr("mcol_va1"), 150, "e"),
+            ("vam", self._tr("mcol_vam"), 170, "e"),
+            ("eq1", self._tr("mcol_eq1"), 150, "e"),
+            ("eqm", self._tr("mcol_eqm"), 150, "e"),
         ]:
             self.tree_mcm.heading(cid, text=txt, anchor=anc)
             self.tree_mcm.column(cid, width=w, anchor=anc)
@@ -609,10 +646,10 @@ class CaueVaeApp(tk.Tk):
         # Bottom: 8 Time Periods Equivalency Table
         bot = tk.Frame(self.tab_mcm, bg=CARD, highlightbackground=BORDER, highlightthickness=1, padx=10, pady=8)
         bot.pack(fill="x", padx=6, pady=(0, 6))
-        tk.Label(bot, text="⏱️ ANÁLISIS EQUIVALENTE EN 8 UNIDADES DE TIEMPO (MIGRADO DE COMPARACION_MAQUINAS)", bg=CARD, fg=CYAN, font=("Segoe UI", 9, "bold"), anchor="w").pack(fill="x")
+        tk.Label(bot, text=self._tr("periods_hdr"), bg=CARD, fg=CYAN, font=("Segoe UI", 9, "bold"), anchor="w").pack(fill="x")
         pcols = ["alt"] + [lbl for lbl, _ in EQUIV_DIVISORS]
         self.tree_periods = ttk.Treeview(bot, columns=pcols, show="headings", height=5)
-        self.tree_periods.heading("alt", text="Alternativa", anchor="w")
+        self.tree_periods.heading("alt", text=self._tr("mcol_alt"), anchor="w")
         self.tree_periods.column("alt", width=180, anchor="w")
         for lbl, _ in EQUIV_DIVISORS:
             self.tree_periods.heading(lbl, text=lbl, anchor="e")
@@ -624,7 +661,7 @@ class CaueVaeApp(tk.Tk):
         wrap = tk.Frame(self.tab_presets, bg=BG, padx=12, pady=12)
         wrap.pack(fill="both", expand=True)
 
-        tk.Label(wrap, text="📚 ESCENARIOS PRECARGADOS", bg=BG, fg=CYAN, font=("Segoe UI", 11, "bold"), anchor="w").pack(fill="x", pady=(0, 8))
+        tk.Label(wrap, text=self._tr("presets_hdr"), bg=BG, fg=CYAN, font=("Segoe UI", 11, "bold"), anchor="w").pack(fill="x", pady=(0, 8))
 
         grid = tk.Frame(wrap, bg=BG)
         grid.pack(fill="x")
@@ -634,23 +671,14 @@ class CaueVaeApp(tk.Tk):
             card.grid(row=0, column=idx, sticky="nsew", padx=6)
             tk.Label(card, text=pdata["mode"], bg=CARD, fg=OK if pdata["mode"] == "VAE" else ACCENT, font=("Segoe UI", 8, "bold"), anchor="w").pack(fill="x")
             tk.Label(card, text=pname, bg=CARD, fg=TEXT, font=("Segoe UI", 10, "bold"), wraplength=340, anchor="w", justify="left").pack(fill="x", pady=(3, 6))
-            alts_desc = "\n".join(f"• {a['nombre']} (n={a['vida_util']}a, P={fmt_money(a['inversion_inicial'])})" for a in pdata["alternatives"])
+            alts_desc = "\n".join(f"• {a['nombre']} (n={a['vida_util']}{self._tr('unit_yr_short')}, P={fmt_money(a['inversion_inicial'])})" for a in pdata["alternatives"])
             tk.Label(card, text=alts_desc, bg=CARD, fg=MUTED, font=("Segoe UI", 8), justify="left", anchor="w").pack(fill="both", expand=True, pady=(0, 10))
-            ttk.Button(card, text="⚡ Cargar Escenario", style="Accent.TButton", command=lambda n=pname: self._load_preset(n)).pack(fill="x")
+            ttk.Button(card, text=self._tr("btn_load_preset"), style="Accent.TButton", command=lambda n=pname: self._load_preset(n)).pack(fill="x")
 
         guide = tk.Frame(wrap, bg=CARD, highlightbackground=BORDER, highlightthickness=1, padx=14, pady=12)
         guide.pack(fill="both", expand=True, pady=(14, 0))
-        tk.Label(guide, text="📐 FORMULAS DE INGENIERÍA ECONÓMICA IMPLEMENTADAS", bg=CARD, fg=CYAN, font=("Segoe UI", 10, "bold"), anchor="w").pack(fill="x", pady=(0, 6))
-        formulas = (
-            "1. Tasa periódica equivalente desde TEA (base 360 días):   i_p = (1 + TEA)^(días / 360) - 1\n"
-            "2. Número de pagos en la vida útil n:                      F = ceil((n * 360) / días)\n"
-            "3. Factor serie uniforme (P/A, i_p, F):                    (P/A) = [1 - (1 + i_p)^(-F)] / i_p\n"
-            "4. Factor de Recuperación de Capital (A/P, TEA, n):        (A/P) = TEA / [1 - (1 + TEA)^(-n)]\n"
-            "5. Modo CAUE (Menor Costo gana):                           VAC = Inv_0 + VP_costos + VP_reinv - VP_salv - VP_ing  |  CAUE = VAC * (A/P)\n"
-            "6. Modo VAE (Mayor Beneficio gana):                        VPN = -Inv_0 + VP_ing + VP_salv - VP_costos - VP_reinv  |  VAE  = VPN * (A/P)\n"
-            "7. Valor de Salvamento descontado correctamente a año n:   VP_salv = Salvamento / (1 + TEA)^n"
-        )
-        tk.Label(guide, text=formulas, bg=CARD, fg=TEXT, font=("Consolas", 9), justify="left", anchor="nw").pack(fill="both", expand=True)
+        tk.Label(guide, text=self._tr("formulas_hdr"), bg=CARD, fg=CYAN, font=("Segoe UI", 10, "bold"), anchor="w").pack(fill="x", pady=(0, 6))
+        tk.Label(guide, text=self._tr("formulas_body"), bg=CARD, fg=TEXT, font=("Consolas", 9), justify="left", anchor="nw").pack(fill="both", expand=True)
 
     def _load_preset(self, name: str) -> None:
         self.state_data = deepcopy(self.presets[name])
@@ -661,20 +689,21 @@ class CaueVaeApp(tk.Tk):
         self._load_editor_from_selected()
         self.refresh_all()
         self.nb.select(0)
-        self.status_var.set(f"Escenario '{name}' cargado.")
+        self.status_var.set(self._tr("status_preset", name=name))
 
     # ------------------------------------------------------------------ Refresh UI
     def refresh_all(self) -> None:
         # Refresh scope dropdown & alternatives listbox
         names = [a["nombre"] for a in self.state_data.get("alternatives", [])]
-        self.cb_scope["values"] = ["Global (Todas)"] + names
+        global_lbl = self._tr("scope_global")
+        self.cb_scope["values"] = [global_lbl] + names
         if self.scope_var.get() not in self.cb_scope["values"]:
-            self.scope_var.set("Global (Todas)")
+            self.scope_var.set(global_lbl)
 
         self.lb_alts.delete(0, "end")
         sel_idx = 0
         for idx, a in enumerate(self.state_data.get("alternatives", [])):
-            self.lb_alts.insert("end", f"{a['nombre']}  (n={a['vida_util']}a)")
+            self.lb_alts.insert("end", f"{a['nombre']}  (n={a['vida_util']}{self._tr('unit_yr_short')})")
             if a["id"] == self.selected_alt_id:
                 sel_idx = idx
         if self.state_data.get("alternatives"):
@@ -702,15 +731,15 @@ class CaueVaeApp(tk.Tk):
         w = comp["winner"]
         ru = comp["runner_up"]
         is_vae = mode == "VAE"
-        lbl_metric = "VAE ANUAL" if is_vae else "CAUE ANUAL"
+        lbl_metric = self._tr("kpi_metric_vae") if is_vae else self._tr("kpi_metric_caue")
         lbl_va = "VPN" if is_vae else "VAC"
 
         k_data = [
-            ("ALTERNATIVA GANADORA", w["nombre"][:22] if w else "N/A", "Mayor VAE" if is_vae else "Menor CAUE", OK),
-            (f"{lbl_metric} GANADOR", fmt_money(w["anual_equiv"]) if w else "$ 0", f"Mensual: {fmt_money(w['anual_equiv']/12) if w else '$ 0'}", CYAN),
-            (f"{lbl_va} GANADOR", fmt_money(w["valor_actual"]) if w else "$ 0", f"Vida útil: {w['vida_util']} años" if w else "", ACCENT),
-            ("VENTAJA ANUAL vs 2da", fmt_money(comp["annual_advantage"]), f"vs {ru['nombre'][:18]}" if ru else "Sin 2da alt.", WARN),
-            ("TEA / TMAR APLICADA", fmt_pct(comp["global_tea"], 1), f"Alcance: {self.scope_var.get()[:18]}", PURPLE),
+            (self._tr("kpi_winner"), w["nombre"][:22] if w else "N/A", self._tr("kpi_winner_vae") if is_vae else self._tr("kpi_winner_caue"), OK),
+            (self._tr("kpi_metric_win", metric=lbl_metric), fmt_money(w["anual_equiv"]) if w else "$ 0", self._tr("kpi_monthly", val=fmt_money(w['anual_equiv']/12) if w else '$ 0'), CYAN),
+            (self._tr("kpi_va_win", va=lbl_va), fmt_money(w["valor_actual"]) if w else "$ 0", self._tr("kpi_life_sub", n=w['vida_util']) if w else "", ACCENT),
+            (self._tr("kpi_adv"), fmt_money(comp["annual_advantage"]), f"vs {ru['nombre'][:18]}" if ru else self._tr("kpi_no_2nd"), WARN),
+            (self._tr("kpi_tea"), fmt_pct(comp["global_tea"], 1), self._tr("kpi_scope", sc=self.scope_var.get()[:18]), PURPLE),
         ]
         for (v_t, v_v, v_s, lbl_s, bar), (t, v, s, col) in zip(self.kpi_vars, k_data):
             v_t.set(t)
@@ -747,13 +776,13 @@ class CaueVaeApp(tk.Tk):
         # Sensitivity Curves + Crossover detection
         sens = compute_tea_sensitivity_curves(alts, mode=mode, sliders=sliders, slider_scope=scope_id)
         if sens["crossovers"]:
-            lines = ["⚡ PUNTOS DE CRUCE / INDIFERENCIA (TEA):"]
+            lines = [self._tr("crossover_hdr")]
             for cr in sens["crossovers"][:3]:
-                lines.append(f"• {cr['alt_a'][:14]} = {cr['alt_b'][:14]} en TEA {cr['tea']*100:.2f}%")
+                lines.append(self._tr("crossover_line", a=cr['alt_a'][:14], b=cr['alt_b'][:14], tea=cr['tea']*100))
             self.lbl_crossover_box.configure(text="\n".join(lines), fg=OK)
         else:
             self.lbl_crossover_box.configure(
-                text="ℹ️ Sin cruce de curvas entre TEA 2% y 50% bajo el escenario actual.",
+                text=self._tr("no_crossover"),
                 fg=MUTED,
             )
 
@@ -771,59 +800,59 @@ class CaueVaeApp(tk.Tk):
 
         # 1. CAUE/VAE Anual Comparado
         ax1 = self.comp_fig.add_subplot(2, 2, 1)
-        style_ax(ax1, f"{mode} ANUAL EQUIVALENTE ($)")
+        style_ax(ax1, self._tr("ch_ann_title", mode=mode))
         if res:
             names = [r["nombre"][:16] for r in res]
             vals = [r["anual_equiv"] / 1e6 for r in res]
             cols = [OK if r["nombre"] == winner_name else ACCENT for r in res]
             bars = ax1.bar(names, vals, color=cols, width=0.5)
-            ax1.set_ylabel("Millones ($ M)")
+            ax1.set_ylabel(self._tr("ch_millions"))
             ax1.tick_params(axis="x", rotation=10, labelsize=8)
             for b, v in zip(bars, vals):
                 ax1.text(b.get_x() + b.get_width() / 2, b.get_height(), f"${v:,.1f}M", ha="center", va="bottom", color=TEXT, fontsize=7)
 
         # 2. Curva de Sensibilidad vs TEA
         ax2 = self.comp_fig.add_subplot(2, 2, 2)
-        style_ax(ax2, f"SENSIBILIDAD {mode} vs TEA / TMAR (%)")
+        style_ax(ax2, self._tr("ch_sens_title", mode=mode))
         teas_pct = [t * 100.0 for t in sens["teas"]]
         for idx, (aname, ys) in enumerate(sens["series"].items()):
             ax2.plot(teas_pct, [y / 1e6 for y in ys], linewidth=2, color=PALETTE[idx % len(PALETTE)], label=aname[:15])
         ax2.axvline(comp["global_tea"] * 100.0, color=TEXT, linestyle="--", linewidth=1.2, alpha=0.8)
         for cr in sens["crossovers"]:
             ax2.scatter([cr["tea"] * 100.0], [cr["value"] / 1e6], color=WARN, s=55, zorder=5, marker="*")
-        ax2.set_xlabel("TEA (%)")
-        ax2.set_ylabel("$ Millones")
+        ax2.set_xlabel(self._tr("ch_tea_x"))
+        ax2.set_ylabel(self._tr("ch_dollars_m"))
         if sens["series"]:
             ax2.legend(facecolor=CARD, edgecolor=BORDER, labelcolor=TEXT, fontsize=7)
 
         # 3. Composicion VAC/VPN
         ax3 = self.comp_fig.add_subplot(2, 2, 3)
         lbl_va = "VPN" if mode == "VAE" else "VAC"
-        style_ax(ax3, f"DESGLOSE {lbl_va} ($ M)")
+        style_ax(ax3, self._tr("ch_decomp_title", va=lbl_va))
         if res:
             names = [r["nombre"][:16] for r in res]
             x = np.arange(len(names))
             w = 0.25
-            ax3.bar(x - w, [r["inversion_inicial"] / 1e6 for r in res], width=w, color=ACCENT, label="Inv. Inicial")
-            ax3.bar(x, [(r["vp_costos_op"] + r["vp_reinversion"]) / 1e6 for r in res], width=w, color=WARN, label="VP Costos+Reinv")
+            ax3.bar(x - w, [r["inversion_inicial"] / 1e6 for r in res], width=w, color=ACCENT, label=self._tr("ch_inv"))
+            ax3.bar(x, [(r["vp_costos_op"] + r["vp_reinversion"]) / 1e6 for r in res], width=w, color=WARN, label=self._tr("ch_op_reinv"))
             if mode == "VAE":
-                ax3.bar(x + w, [(r["vp_ingresos"] + r["vp_salvamento"]) / 1e6 for r in res], width=w, color=OK, label="VP Ing.+Salv")
+                ax3.bar(x + w, [(r["vp_ingresos"] + r["vp_salvamento"]) / 1e6 for r in res], width=w, color=OK, label=self._tr("ch_ing_salv"))
             else:
-                ax3.bar(x + w, [r["vp_salvamento"] / 1e6 for r in res], width=w, color=OK, label="VP Salvamento (-)")
+                ax3.bar(x + w, [r["vp_salvamento"] / 1e6 for r in res], width=w, color=OK, label=self._tr("ch_salv_neg"))
             ax3.set_xticks(x)
             ax3.set_xticklabels(names, rotation=10, fontsize=8)
             ax3.legend(facecolor=CARD, edgecolor=BORDER, labelcolor=TEXT, fontsize=7)
 
         # 4. Equivalencia Mensual
         ax4 = self.comp_fig.add_subplot(2, 2, 4)
-        style_ax(ax4, f"EQUIVALENTE MENSUAL {mode} ($ M / MES)")
+        style_ax(ax4, self._tr("ch_mon_title", mode=mode))
         if res:
             names = [r["nombre"][:16] for r in res]
             vals = [(r["anual_equiv"] / 12.0) / 1e6 for r in res]
             cols = [OK if r["nombre"] == winner_name else CYAN for r in res]
             bars = ax4.barh(names, vals, color=cols, height=0.5)
             ax4.invert_yaxis()
-            ax4.set_xlabel("Millones ($ M / mes)")
+            ax4.set_xlabel(self._tr("ch_mon_x"))
             for b, v in zip(bars, vals):
                 ax4.text(b.get_width(), b.get_y() + b.get_height() / 2, f" ${v:,.2f}M", va="center", ha="left", color=TEXT, fontsize=7)
 
@@ -837,10 +866,8 @@ class CaueVaeApp(tk.Tk):
             sliders=self._current_sliders(),
             slider_scope=self._slider_scope_id(),
         )
-        cap_txt = f" (gráfico truncado a {mcm['horizon']} años)" if mcm["capped"] else ""
-        self.var_mcm_hdr.set(
-            f"CADENA DE REEMPLAZO (MCM = {mcm['lcm_raw']} años{cap_txt}) — PRUEBA DE EQUIVALENCIA POR CICLO COMÚN"
-        )
+        cap_txt = self._tr("mcm_cap_fmt", h=mcm["horizon"]) if mcm["capped"] else ""
+        self.var_mcm_hdr.set(self._tr("mcm_hdr_fmt", lcm=mcm["lcm_raw"], cap=cap_txt))
 
         for iid in self.tree_mcm.get_children():
             self.tree_mcm.delete(iid)
@@ -851,7 +878,7 @@ class CaueVaeApp(tk.Tk):
                 "end",
                 values=[
                     r["nombre"],
-                    f"{r['vida_util']} años",
+                    f"{r['vida_util']} {self._tr('unit_yrs')}",
                     cyc_txt,
                     fmt_money(r["va_1_ciclo"]),
                     fmt_money(r["va_mcm"]),
@@ -863,7 +890,7 @@ class CaueVaeApp(tk.Tk):
         # Draw replacement milestones chart across MCM
         self.mcm_fig.clear()
         ax = self.mcm_fig.add_subplot(1, 1, 1)
-        style_ax(ax, f"RENOVACIONES DE INVERSIÓN EN EL HORIZONTE MCM (t = 0..{mcm['horizon']} años)")
+        style_ax(ax, self._tr("mcm_chart_title", h=mcm["horizon"]))
         res = comp["results"]
         if res and mcm["horizon"] > 0:
             horizon = min(60, mcm["horizon"])
@@ -871,14 +898,14 @@ class CaueVaeApp(tk.Tk):
                 n = max(1, int(r["vida_util"]))
                 ts = list(range(0, horizon, n))
                 ys = [idx + 1] * len(ts)
-                ax.scatter(ts, ys, s=90, color=PALETTE[idx % len(PALETTE)], label=f"{r['nombre']} (cada {n}a)")
+                ax.scatter(ts, ys, s=90, color=PALETTE[idx % len(PALETTE)], label=f"{r['nombre']} ({self._tr('mcm_each')} {n}{self._tr('unit_yr_short')})")
                 for t in ts:
-                    ax.text(t, idx + 1.18, f"Año {t}", ha="center", color=TEXT, fontsize=7)
+                    ax.text(t, idx + 1.18, f"{self._tr('mcm_year_lbl')} {t}", ha="center", color=TEXT, fontsize=7)
             ax.set_yticks([i + 1 for i in range(len(res))])
             ax.set_yticklabels([r["nombre"][:18] for r in res])
             ax.set_ylim(0.5, len(res) + 0.8)
             ax.set_xlim(-1, horizon + 1)
-            ax.set_xlabel("Año del horizonte común (MCM)")
+            ax.set_xlabel(self._tr("mcm_chart_xlabel"))
         self.mcm_canvas.draw_idle()
 
         # 8-frequency table
@@ -945,10 +972,10 @@ class CaueVaeApp(tk.Tk):
             )
         self.var_alt_preview.set(
             f"{ev['nombre']}\n"
-            f"• TEA aplicada: {fmt_pct(ev['tea'])}\n"
-            f"• Factor (A/P, TEA, {ev['vida_util']}): {ev['crf']:.6f}\n"
-            f"• VAC / VPN base: {fmt_money(ev['valor_actual'])}\n"
-            f"• {self.mode_var.get()} Anual: {fmt_money(ev['anual_equiv'])}"
+            f"{self._tr('prev_tea', tea=fmt_pct(ev['tea']))}\n"
+            f"{self._tr('prev_crf', n=ev['vida_util'], crf=ev['crf'])}\n"
+            f"{self._tr('prev_va', va=fmt_money(ev['valor_actual']))}\n"
+            f"{self._tr('prev_ann', mode=self.mode_var.get(), ann=fmt_money(ev['anual_equiv']))}"
         )
 
     def _new_alternative(self) -> None:
@@ -956,7 +983,7 @@ class CaueVaeApp(tk.Tk):
         n_idx = len(self.state_data.get("alternatives", [])) + 1
         new_alt = {
             "id": nid,
-            "nombre": f"Alternativa {n_idx}",
+            "nombre": self._tr("default_alt_name", n=n_idx),
             "vida_util": 5,
             "inversion_inicial": 10_000_000.0,
             "valor_salvamento": 0.0,
@@ -976,7 +1003,7 @@ class CaueVaeApp(tk.Tk):
             return
         dup = deepcopy(a)
         dup["id"] = f"alt_{uuid.uuid4().hex[:6]}"
-        dup["nombre"] = f"{a['nombre']} (Copia)"
+        dup["nombre"] = f"{a['nombre']} {self._tr('copy_suffix')}"
         self.state_data["alternatives"].append(dup)
         self.selected_alt_id = dup["id"]
         save_workspace(BASE_DIR, self.state_data)
@@ -986,7 +1013,7 @@ class CaueVaeApp(tk.Tk):
     def _delete_alternative(self) -> None:
         alts = self.state_data.get("alternatives", [])
         if len(alts) <= 1:
-            messagebox.showwarning("Mínimo requerido", "Debe quedar al menos una alternativa.", parent=self)
+            messagebox.showwarning(self._tr("dlg_min_title"), self._tr("dlg_min_msg"), parent=self)
             return
         self.state_data["alternatives"] = [a for a in alts if a["id"] != self.selected_alt_id]
         self.selected_alt_id = self.state_data["alternatives"][0]["id"]
@@ -1007,9 +1034,9 @@ class CaueVaeApp(tk.Tk):
             a["usar_tea_global"] = bool(self.ed_use_global.get())
             save_workspace(BASE_DIR, self.state_data)
             self.refresh_all()
-            self.status_var.set(f"Alternativa '{a['nombre']}' actualizada.")
+            self.status_var.set(self._tr("status_alt_updated", name=a['nombre']))
         except Exception as exc:
-            messagebox.showerror("Error en datos", str(exc), parent=self)
+            messagebox.showerror(self._tr("dlg_data_err"), str(exc), parent=self)
 
     def _add_flow_line(self) -> None:
         a = self._find_selected_alt()
@@ -1017,7 +1044,7 @@ class CaueVaeApp(tk.Tk):
             return
         try:
             line = {
-                "concepto": self.fl_conc.get().strip() or "Flujo Operativo",
+                "concepto": self.fl_conc.get().strip() or self._tr("default_flow_name"),
                 "tipo_flujo": self.fl_type.get(),
                 "importe": float(self.fl_imp.get() or 0.0),
                 "unidad": self.fl_freq.get(),
@@ -1032,9 +1059,9 @@ class CaueVaeApp(tk.Tk):
             self.fl_grad_v.set("0")
             save_workspace(BASE_DIR, self.state_data)
             self.refresh_all()
-            self.status_var.set(f"Flujo '{line['concepto']}' agregado.")
+            self.status_var.set(self._tr("status_flow_added", name=line['concepto']))
         except Exception as exc:
-            messagebox.showerror("Error en flujo", str(exc), parent=self)
+            messagebox.showerror(self._tr("dlg_flow_err"), str(exc), parent=self)
 
     def _delete_flow_line(self) -> None:
         a = self._find_selected_alt()

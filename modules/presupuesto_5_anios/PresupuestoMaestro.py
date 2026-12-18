@@ -23,6 +23,14 @@ import tkinter as tk
 from tkinter import filedialog, messagebox, simpledialog, ttk
 from typing import Dict, List, Tuple
 
+from presupuesto_maestro_i18n import (
+    UI_LANGUAGES,
+    load_ui_lang_pref,
+    save_ui_lang_pref,
+    tr_pm,
+    translate_widget_tree,
+)
+
 try:
     from openpyxl import Workbook
     from openpyxl.styles import Alignment, Font, PatternFill
@@ -562,7 +570,10 @@ class DialogoCosto(tk.Toplevel):
 class AppPresupuestoMaestro5Anios:
     def __init__(self, root: tk.Tk):
         self.root = root
-        self.root.title("Presupuesto Maestro Pro — Modelo Financiero a 5 Años")
+        self.lang_name = load_ui_lang_pref()
+        self.lang_var = tk.StringVar(value=self.lang_name)
+
+        self.root.title(tr_pm(self.lang_name, "Presupuesto Maestro Pro — Modelo Financiero a 5 Años"))
         self.root.geometry("1400x860")
         self.root.minsize(1100, 680)
         self.root.configure(bg=BG)
@@ -588,10 +599,55 @@ class AppPresupuestoMaestro5Anios:
 
         self._configurar_estilo()
         self._construir_ui()
+        translate_widget_tree(self.root, self.lang_name)
         self._refrescar_listas_costos()
         self._refrescar_presupuestos_guardados()
         self.calcular()
         self.root.after(120, self._procesar_cola_ui)
+
+    def _tr(self, text: str) -> str:
+        return tr_pm(self.lang_name, text)
+
+    def _on_language_change(self, _event=None):
+        chosen = self.lang_var.get()
+        if chosen not in UI_LANGUAGES or chosen == self.lang_name:
+            return
+        tab_idx = 0
+        try:
+            tab_idx = self.notebook.index(self.notebook.select())
+        except Exception:
+            pass
+        saved_vars = {k: v.get() for k, v in getattr(self, "vars", {}).items()}
+        saved_modo = self.var_modo_margen.get() if hasattr(self, "var_modo_margen") else "sobre_costo"
+        saved_mc_var = self.var_mc_variable.get() if hasattr(self, "var_mc_variable") else MC_OPCIONES[0][0]
+        saved_mc_iter = self.var_mc_iteraciones.get() if hasattr(self, "var_mc_iteraciones") else "1000"
+        saved_pres = self.var_presupuesto_guardado.get() if hasattr(self, "var_presupuesto_guardado") else ""
+
+        self.lang_name = chosen
+        save_ui_lang_pref(chosen)
+        self.root.title(self._tr("Presupuesto Maestro Pro — Modelo Financiero a 5 Años"))
+        for child in self.root.winfo_children():
+            child.destroy()
+        self._charts_canvas = None
+        self._mc_canvas = None
+        self._construir_ui()
+
+        for k, val in saved_vars.items():
+            if k in self.vars:
+                self.vars[k].set(val)
+        self.var_modo_margen.set(saved_modo)
+        self.var_mc_variable.set(saved_mc_var)
+        self.var_mc_iteraciones.set(saved_mc_iter)
+        self.var_presupuesto_guardado.set(saved_pres)
+
+        translate_widget_tree(self.root, self.lang_name)
+        self._refrescar_listas_costos()
+        self._refrescar_presupuestos_guardados()
+        self.calcular()
+        try:
+            self.notebook.select(tab_idx)
+        except Exception:
+            pass
 
     def _configurar_estilo(self):
         self.style = ttk.Style()
@@ -666,6 +722,23 @@ class AppPresupuestoMaestro5Anios:
 
         hdr_btns = tk.Frame(header, bg=PANEL)
         hdr_btns.pack(side=tk.RIGHT)
+
+        tk.Label(
+            hdr_btns,
+            text=self._tr("Idioma:"),
+            font=("Segoe UI", 9, "bold"),
+            bg=PANEL,
+            fg=MUTED,
+        ).pack(side=tk.LEFT, padx=(0, 4))
+        cb_lang = ttk.Combobox(
+            hdr_btns,
+            textvariable=self.lang_var,
+            values=list(UI_LANGUAGES.keys()),
+            state="readonly",
+            width=10,
+        )
+        cb_lang.pack(side=tk.LEFT, padx=(0, 10))
+        cb_lang.bind("<<ComboboxSelected>>", self._on_language_change)
 
         tk.Button(
             hdr_btns,
@@ -1124,7 +1197,7 @@ class AppPresupuestoMaestro5Anios:
         columnas = ["Concepto"] + periodos + ["Media 5"]
         tree["columns"] = columnas
         for c in columnas:
-            tree.heading(c, text=c)
+            tree.heading(c, text=self._tr(c))
             tree.column(c, width=175 if c == "Concepto" else 118, minwidth=85, anchor="w" if c == "Concepto" else "e", stretch=tk.FALSE)
         for item in tree.get_children():
             tree.delete(item)
@@ -1467,7 +1540,7 @@ class AppPresupuestoMaestro5Anios:
         tree = self.tree_horizontal
         tree["columns"] = cols
         for c in cols:
-            tree.heading(c, text=c)
+            tree.heading(c, text=self._tr(c))
             tree.column(c, width=175 if c == "Concepto" else 110, anchor="w" if c == "Concepto" else "e")
         for item in tree.get_children():
             tree.delete(item)
@@ -1480,7 +1553,7 @@ class AppPresupuestoMaestro5Anios:
         tree = self.tree_vertical
         tree["columns"] = cols
         for c in cols:
-            tree.heading(c, text=c)
+            tree.heading(c, text=self._tr(c))
             tree.column(c, width=175 if c == "Concepto" else 110, anchor="w" if c == "Concepto" else "e")
         for item in tree.get_children():
             tree.delete(item)
@@ -1561,7 +1634,7 @@ class AppPresupuestoMaestro5Anios:
         cols_ratio = ["Concepto", "Seccion"] + periodos + ["Media"]
         tree["columns"] = cols_ratio
         for c in cols_ratio:
-            tree.heading(c, text=c)
+            tree.heading(c, text=self._tr(c))
             tree.column(c, width=185 if c in ("Concepto", "Seccion") else 110, anchor="w" if c in ("Concepto", "Seccion") else "e")
         for item in tree.get_children():
             tree.delete(item)
@@ -1604,7 +1677,7 @@ class AppPresupuestoMaestro5Anios:
         tree = self.tree_valoracion
         tree["columns"] = ["Indicador", "Valor", "Nota"]
         for c in tree["columns"]:
-            tree.heading(c, text=c)
+            tree.heading(c, text=self._tr(c))
             tree.column(c, width=210 if c == "Indicador" else (190 if c == "Valor" else 340), anchor="w" if c != "Valor" else "e")
         for item in tree.get_children():
             tree.delete(item)
@@ -1646,7 +1719,7 @@ class AppPresupuestoMaestro5Anios:
         ax.plot(periodos, ing, marker="o", lw=2, color="#38BDF8", label="Ingresos")
         ax.plot(periodos, cto, marker="o", lw=2, color=WARN, label="Costos tot.")
         ax.plot(periodos, uti, marker="o", lw=2, color=OK, label="Util. neta")
-        ax.set_title("Resultados 5 años (Millones $)", color=TEXT, fontsize=9, fontweight="bold")
+        ax.set_title(self._tr("Resultados 5 años (Millones $)"), color=TEXT, fontsize=9, fontweight="bold")
         leg = ax.legend(fontsize=7, facecolor=CARD, edgecolor=BORDER)
         for t in leg.get_texts():
             t.set_color(TEXT)
@@ -1660,7 +1733,7 @@ class AppPresupuestoMaestro5Anios:
         ax.bar([i + 0.18 for i in x], caja, width=0.35, color=OK, label="Caja final")
         ax.set_xticks(x)
         ax.set_xticklabels(periodos)
-        ax.set_title("EBITDA vs Caja Final (Millones $)", color=TEXT, fontsize=9, fontweight="bold")
+        ax.set_title(self._tr("EBITDA vs Caja Final (Millones $)"), color=TEXT, fontsize=9, fontweight="bold")
         leg = ax.legend(fontsize=7, facecolor=CARD, edgecolor=BORDER)
         for t in leg.get_texts():
             t.set_color(TEXT)
@@ -1675,7 +1748,7 @@ class AppPresupuestoMaestro5Anios:
         ax.bar([i + 0.18 for i in x], pas, width=0.35, bottom=pat, color=ERR, label="Pasivos")
         ax.set_xticks(x)
         ax.set_xticklabels(periodos)
-        ax.set_title("Balance General (Millones $)", color=TEXT, fontsize=9, fontweight="bold")
+        ax.set_title(self._tr("Balance General (Millones $)"), color=TEXT, fontsize=9, fontweight="bold")
         leg = ax.legend(fontsize=7, facecolor=CARD, edgecolor=BORDER)
         for t in leg.get_texts():
             t.set_color(TEXT)
@@ -1694,7 +1767,7 @@ class AppPresupuestoMaestro5Anios:
         if base.get("pe_ebit_und") is not None:
             ax.scatter([pe_u], [(pe_u * p_u) / 1e6], color=WARN, zorder=5, s=40, label=f"P.E. ({pe_u:,.0f} und)")
         ax.axvline(dem_a1, color="#38BDF8", linestyle=":", lw=1.2, label=f"Demanda ({dem_a1:,.0f})")
-        ax.set_title("Punto de Equilibrio Año 1 (Millones $)", color=TEXT, fontsize=9, fontweight="bold")
+        ax.set_title(self._tr("Punto de Equilibrio Año 1 (Millones $)"), color=TEXT, fontsize=9, fontweight="bold")
         leg = ax.legend(fontsize=7, facecolor=CARD, edgecolor=BORDER)
         for t in leg.get_texts():
             t.set_color(TEXT)
@@ -1871,8 +1944,14 @@ class AppPresupuestoMaestro5Anios:
         self.lbl_status.config(text=f"Presupuesto eliminado: {nombre}", fg=ERR)
 
     def _copiar_tabla_activa(self):
+        tab_idx = self.notebook.index(self.notebook.select())
         tab_txt = self.notebook.tab(self.notebook.select(), "text")
-        tree = self._tab_trees.get(tab_txt)
+        idx_map = {
+            0: self.tree_er, 1: self.tree_fc, 2: self.tree_bg, 3: self.tree_ventas_usd,
+            4: self.tree_op, 5: self.tree_horizontal, 6: self.tree_vertical,
+            7: self.tree_ratios, 8: self.tree_valoracion, 10: self.tree_montecarlo,
+        }
+        tree = idx_map.get(tab_idx) or self._tab_trees.get(tab_txt)
         if tree is None:
             messagebox.showinfo("Copiar", "Esta pestaña es grafica; selecciona una tabla para copiar.")
             return
@@ -1995,7 +2074,7 @@ class AppPresupuestoMaestro5Anios:
             max_dif = max(abs(b["diferencia"]) for b in res["balance_general"])
             if max_dif < 1e-6:
                 self.lbl_status.config(
-                    text="Proyeccion 5 años actualizada | Balance General cuadrado en los 5 años (Dif. = $0).",
+                    text=self._tr("Proyeccion 5 años actualizada | Balance General cuadrado en los 5 años (Dif. = $0)."),
                     fg=OK,
                 )
             else:

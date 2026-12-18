@@ -2,7 +2,7 @@
 
 🌐 **Langue :** [English](README.md) | [Español](README.es.md) | [Português](README.pt.md) | **Français** | [Deutsch](README.de.md) | [Italiano](README.it.md) | [日本語](README.ja.md) | [简体中文](README.zh.md)
 
-**Suite Python desktop (`Tkinter + Matplotlib + Pillow + NumPy + OpenPyXL + SQLite`)** unifiant **4 applications** depuis `main.py` : **Budget Directeur 5 Ans & Monte Carlo**, **Budget Restaurant Pro (8 langues)**, **Comparateur CAUE & VAE (Fisher / PPCM)** et **Valeur Actuelle & Future (TVM)**.
+**Suite Python desktop (`Tkinter + Matplotlib + Pillow + NumPy + OpenPyXL + SQLite`)** unifiant **4 applications** en **8 langues en direct** (`ES · EN · PT · FR · DE · IT · JA · ZH`) depuis `main.py` : **Budget Directeur 5 Ans & Monte Carlo**, **Budget Restaurant Pro**, **Comparateur CAUE & VAE (Fisher / PPCM)** et **Valeur Actuelle & Future (TVM)**.
 
 ---
 
@@ -30,10 +30,10 @@
 
 ```mermaid
 flowchart TB
-    L["Lanceur 2x2<br/>main.py"] --> M1["1. Budget 5 Ans"]
-    L --> M2["2. Restaurant Pro"]
-    L --> M3["3. CAUE & VAE"]
-    L --> M4["4. Valeur Actuelle & Future"]
+    L["Lanceur 2x2 (8 Langues)<br/>main.py"] --> M1["1. Budget 5 Ans (8 Langues)"]
+    L --> M2["2. Restaurant Pro (8 Langues)"]
+    L --> M3["3. CAUE & VAE (8 Langues)"]
+    L --> M4["4. Valeur Actuelle & Future (8 Langues)"]
 ```
 
 ---

@@ -43,6 +43,7 @@ from engine.tvm_engine import (
     calc_simple_interest,
     convert_interest_rate_table,
 )
+from i18n_tvm import UI_LANGUAGES, load_ui_lang_pref, save_ui_lang_pref, tr
 
 # Corporate Dark Theme
 BG = "#0F172A"
@@ -60,7 +61,7 @@ PURPLE = "#A855F7"
 BORDER = "#334155"
 SECTION_BG = "#1E3A5F"
 
-matplotlib.rcParams["font.sans-serif"] = ["Segoe UI", "DejaVu Sans"]
+matplotlib.rcParams["font.sans-serif"] = ["Segoe UI", "Microsoft YaHei", "Yu Gothic", "Meiryo", "SimHei", "DejaVu Sans"]
 matplotlib.rcParams["axes.unicode_minus"] = False
 
 IMAGE_FILETYPES = [("Imágenes", "*.png *.jpg *.jpeg *.webp *.bmp"), ("Todos", "*.*")]
@@ -100,12 +101,15 @@ def style_ax(ax, title: str = "") -> None:
 class TvmApp(tk.Tk):
     def __init__(self) -> None:
         super().__init__()
-        self.title("Valor Presente & Valor Futuro Pro — Ingeniería Económica")
+        self.lang_name = load_ui_lang_pref(BASE_DIR)
+        self.lang_var = tk.StringVar(value=self.lang_name)
+
+        self.title(self._tr("win_title"))
         self.geometry("1440x890")
         self.minsize(1220, 740)
         self.configure(bg=BG)
 
-        ico = Path(r"C:\Users\mlope\Desktop\SOLUCIONES\GITHUB\presupuesto_empleo.ico")
+        ico = Path(r"C:\Users\mlope\Desktop\SOLUCIONES\GITHUB\ingenieria_economica.ico")
         try:
             if ico.is_file():
                 self.iconbitmap(str(ico))
@@ -113,7 +117,7 @@ class TvmApp(tk.Tk):
             pass
 
         self.repo = TvmHistoryRepository(BASE_DIR)
-        self.status_var = tk.StringVar(value="Listo. Base de datos SQLite (data/tvm_history.db) conectada.")
+        self.status_var = tk.StringVar(value=self._tr("status_ready"))
         self.latest_results: dict[str, dict[str, Any]] = {}
         self._active_table_bundle: dict[str, Any] = {}
         self.active_photo_rel: str = ""
@@ -122,13 +126,70 @@ class TvmApp(tk.Tk):
         self._modal_photo_tk: ImageTk.PhotoImage | None = None
 
         self._setup_styles()
+        self._build_all()
+        self.bind_all("<Control-Shift-V>", lambda _e: self._paste_clipboard_photo())
+
+    def _tr(self, key: str, **kwargs: Any) -> str:
+        return tr(self.lang_name, key, **kwargs)
+
+    def _build_all(self) -> None:
+        self.title(self._tr("win_title"))
         self._build_header()
         self._build_notebook()
         self._build_footer()
-        self.bind_all("<Control-Shift-V>", lambda _e: self._paste_clipboard_photo())
         self.recalculate_all()
         self._refresh_db_table()
         self._refresh_header_photo_thumb()
+
+    def _snapshot_inputs(self) -> dict[str, Any]:
+        snap: dict[str, Any] = {}
+        for name in ("sim_vf", "sim_vp", "cmp_vf", "cmp_vp", "ann_ui", "ga_ui", "gg_ui"):
+            ui = getattr(self, name, None)
+            if isinstance(ui, dict):
+                snap[name] = {k: v.get() for k, v in ui.items() if isinstance(v, tk.Variable)}
+        for attr in (
+            "cmp_inv_p", "cmp_inv_f", "tb_source", "tb_sys", "tb_monto", "tb_tasa",
+            "tb_n", "tb_um", "tb_ur", "tb_tipo", "tb_mod", "rt_val", "rt_unit",
+            "rt_tipo", "rt_mod", "rt_days", "db_search",
+        ):
+            if hasattr(self, attr):
+                snap[attr] = getattr(self, attr).get()
+        return snap
+
+    def _restore_inputs(self, snap: dict[str, Any]) -> None:
+        for name in ("sim_vf", "sim_vp", "cmp_vf", "cmp_vp", "ann_ui", "ga_ui", "gg_ui"):
+            ui = getattr(self, name, None)
+            saved = snap.get(name, {})
+            if isinstance(ui, dict) and isinstance(saved, dict):
+                for k, val in saved.items():
+                    if k in ui and isinstance(ui[k], tk.Variable):
+                        ui[k].set(val)
+        for attr, val in snap.items():
+            if isinstance(val, str) and hasattr(self, attr):
+                getattr(self, attr).set(val)
+
+    def _on_language_change(self, _event: Any = None) -> None:
+        chosen = self.lang_var.get()
+        if chosen in UI_LANGUAGES and chosen != self.lang_name:
+            tab_idx = 0
+            try:
+                tab_idx = self.nb.index(self.nb.select())
+            except Exception:
+                pass
+            snap = self._snapshot_inputs()
+            self.lang_name = chosen
+            save_ui_lang_pref(BASE_DIR, chosen)
+            for child in self.winfo_children():
+                child.destroy()
+            self._build_all()
+            self._restore_inputs(snap)
+            self.recalculate_all()
+            self._refresh_db_table()
+            try:
+                self.nb.select(tab_idx)
+            except Exception:
+                pass
+            self.status_var.set(self._tr("status_ready"))
 
     def _setup_styles(self) -> None:
         st = ttk.Style(self)
@@ -162,10 +223,10 @@ class TvmApp(tk.Tk):
 
         left = tk.Frame(hdr, bg=PANEL)
         left.pack(side="left", fill="x", expand=True)
-        tk.Label(left, text="Valor Presente & Valor Futuro Pro", bg=PANEL, fg=TEXT, font=("Segoe UI", 14, "bold"), anchor="w").pack(anchor="w")
+        tk.Label(left, text=self._tr("hdr_title"), bg=PANEL, fg=TEXT, font=("Segoe UI", 14, "bold"), anchor="w").pack(anchor="w")
         tk.Label(
             left,
-            text="Estructura VALE_MIA_FINANCIERO.xlsm · Interés Simple, Compuesto, Anualidades, Gradientes & Conversor de Tasas",
+            text=self._tr("hdr_sub"),
             bg=PANEL,
             fg=MUTED,
             font=("Segoe UI", 9),
@@ -175,21 +236,26 @@ class TvmApp(tk.Tk):
         right = tk.Frame(hdr, bg=PANEL)
         right.pack(side="right")
 
+        tk.Label(right, text=self._tr("lbl_lang"), bg=PANEL, fg=MUTED, font=("Segoe UI", 8, "bold")).pack(side="left", padx=(0, 4))
+        cb_lang = ttk.Combobox(right, textvariable=self.lang_var, values=list(UI_LANGUAGES.keys()), state="readonly", width=10)
+        cb_lang.pack(side="left", padx=(0, 8))
+        cb_lang.bind("<<ComboboxSelected>>", self._on_language_change)
+
         # Mini preview of attached exercise photo
         thumb_box = tk.Frame(right, bg=CARD, highlightbackground=ACCENT, highlightthickness=1, width=48, height=48)
         thumb_box.pack(side="left", padx=(0, 8))
         thumb_box.pack_propagate(False)
-        self.lbl_hdr_photo = tk.Label(thumb_box, text="SIN\nFOTO", bg=CARD, fg=MUTED, font=("Segoe UI", 7, "bold"), cursor="hand2")
+        self.lbl_hdr_photo = tk.Label(thumb_box, text=self._tr("no_photo"), bg=CARD, fg=MUTED, font=("Segoe UI", 7, "bold"), cursor="hand2")
         self.lbl_hdr_photo.pack(fill="both", expand=True)
         self.lbl_hdr_photo.bind("<Button-1>", lambda _e: self._open_active_photo_lightbox() if self.active_photo_rel else self._upload_active_photo())
 
-        ttk.Button(right, text="📷 Foto Ejercicio", style="Ghost.TButton", command=self._upload_active_photo).pack(side="left", padx=2)
-        ttk.Button(right, text="📋 Pegar Captura", style="Ghost.TButton", command=self._paste_clipboard_photo).pack(side="left", padx=2)
-        ttk.Button(right, text="🔍 Ver", style="Ghost.TButton", command=self._open_active_photo_lightbox).pack(side="left", padx=(2, 8))
+        ttk.Button(right, text=self._tr("btn_photo"), style="Ghost.TButton", command=self._upload_active_photo).pack(side="left", padx=2)
+        ttk.Button(right, text=self._tr("btn_paste"), style="Ghost.TButton", command=self._paste_clipboard_photo).pack(side="left", padx=2)
+        ttk.Button(right, text=self._tr("btn_view"), style="Ghost.TButton", command=self._open_active_photo_lightbox).pack(side="left", padx=(2, 8))
 
-        ttk.Button(right, text="💾 Registrar en BD", style="Warn.TButton", command=lambda: self._save_current_tab_to_db()).pack(side="left", padx=3)
-        ttk.Button(right, text="🔄 Recalcular", style="Accent.TButton", command=self.recalculate_all).pack(side="left", padx=3)
-        ttk.Button(right, text="📥 Excel (.xlsx)", style="Success.TButton", command=self._export_excel).pack(side="left", padx=3)
+        ttk.Button(right, text=self._tr("btn_save_db"), style="Warn.TButton", command=lambda: self._save_current_tab_to_db()).pack(side="left", padx=3)
+        ttk.Button(right, text=self._tr("btn_recalc"), style="Accent.TButton", command=self.recalculate_all).pack(side="left", padx=3)
+        ttk.Button(right, text=self._tr("btn_excel"), style="Success.TButton", command=self._export_excel).pack(side="left", padx=3)
 
         tk.Frame(self, bg=BORDER, height=1).pack(fill="x")
 
@@ -197,7 +263,7 @@ class TvmApp(tk.Tk):
         tk.Frame(self, bg=BORDER, height=1).pack(fill="x")
         ft = tk.Frame(self, bg=PANEL, padx=12, pady=5)
         ft.pack(fill="x")
-        tk.Label(ft, text="Base comercial 360 días/año · Conversiones automáticas por frecuencia · Fórmulas exactas", bg=PANEL, fg=MUTED, font=("Segoe UI", 8)).pack(side="left")
+        tk.Label(ft, text=self._tr("footer_info"), bg=PANEL, fg=MUTED, font=("Segoe UI", 8)).pack(side="left")
         tk.Label(ft, textvariable=self.status_var, bg=PANEL, fg=CYAN, font=("Segoe UI", 8, "bold")).pack(side="right")
 
     def _build_notebook(self) -> None:
@@ -213,14 +279,14 @@ class TvmApp(tk.Tk):
         self.tab_rates = ttk.Frame(self.nb)
         self.tab_db = ttk.Frame(self.nb)
 
-        self.nb.add(self.tab_simple, text="  📘 Interés Simple  ")
-        self.nb.add(self.tab_comp, text="  📗 Interés Compuesto  ")
-        self.nb.add(self.tab_ann, text="  📙 Anualidades  ")
-        self.nb.add(self.tab_ga, text="  📐 Gradiente Aritmético  ")
-        self.nb.add(self.tab_gg, text="  📈 Gradiente Geométrico  ")
-        self.nb.add(self.tab_tables, text="  📊 Amortización / Capit.  ")
-        self.nb.add(self.tab_rates, text="  🔁 Conversor de Tasas  ")
-        self.nb.add(self.tab_db, text="  🗄️ Base de Datos (Historial)  ")
+        self.nb.add(self.tab_simple, text=self._tr("tab_simple"))
+        self.nb.add(self.tab_comp, text=self._tr("tab_comp"))
+        self.nb.add(self.tab_ann, text=self._tr("tab_ann"))
+        self.nb.add(self.tab_ga, text=self._tr("tab_ga"))
+        self.nb.add(self.tab_gg, text=self._tr("tab_gg"))
+        self.nb.add(self.tab_tables, text=self._tr("tab_tables"))
+        self.nb.add(self.tab_rates, text=self._tr("tab_rates"))
+        self.nb.add(self.tab_db, text=self._tr("tab_db"))
 
         self._build_simple_tab()
         self._build_compound_tab()
@@ -235,7 +301,7 @@ class TvmApp(tk.Tk):
     def _build_conversion_card(self, parent: tk.Frame) -> dict[str, tk.StringVar]:
         box = tk.Frame(parent, bg=PANEL, highlightbackground=BORDER, highlightthickness=1, padx=8, pady=6)
         box.pack(fill="x", pady=(6, 6))
-        tk.Label(box, text="SECCIÓN DE CONVERSIONES", bg=PANEL, fg=CYAN, font=("Segoe UI", 8, "bold"), anchor="w").pack(fill="x", pady=(0, 3))
+        tk.Label(box, text=self._tr("conv_hdr"), bg=PANEL, fg=CYAN, font=("Segoe UI", 8, "bold"), anchor="w").pack(fill="x", pady=(0, 3))
 
         grid = tk.Frame(box, bg=PANEL)
         grid.pack(fill="x")
@@ -250,11 +316,11 @@ class TvmApp(tk.Tk):
             "i_per": tk.StringVar(value="0.0000%"),
         }
         items = [
-            (0, 0, "Días unidad tiempo (m):", vars_out["dm"]),
-            (0, 2, "Días unidad tasa (r):", vars_out["dr"]),
-            (1, 0, "Frecuencia (m/r):", vars_out["freq"]),
-            (1, 2, "Tiempo convertido (N):", vars_out["n_per"]),
-            (2, 0, "Tasa periódica equiv.:", vars_out["i_per"]),
+            (0, 0, self._tr("conv_dm"), vars_out["dm"]),
+            (0, 2, self._tr("conv_dr"), vars_out["dr"]),
+            (1, 0, self._tr("conv_freq"), vars_out["freq"]),
+            (1, 2, self._tr("conv_nper"), vars_out["n_per"]),
+            (2, 0, self._tr("conv_iper"), vars_out["i_per"]),
         ]
         for r, c, lbl, var in items:
             tk.Label(grid, text=lbl, bg=PANEL, fg=MUTED, font=("Segoe UI", 8)).grid(row=r, column=c, sticky="w", padx=(0, 6), pady=1)
@@ -304,34 +370,34 @@ class TvmApp(tk.Tk):
         e_t = ttk.Entry(form, textvariable=v_tasa)
         bind_ent(e_m)
         bind_ent(e_t)
-        add_row(0, defaults["monto_lbl"], e_m, "Tasa i (%):", e_t)
+        add_row(0, defaults["monto_lbl"], e_m, self._tr("lbl_rate_pct"), e_t)
 
         e_n = ttk.Entry(form, textvariable=v_tiempo)
         cb_um = ttk.Combobox(form, textvariable=v_um, values=UNIT_OPTIONS, state="readonly")
         bind_ent(e_n)
         cb_um.bind("<<ComboboxSelected>>", lambda _e: on_change())
-        add_row(1, "Tiempo (n):", e_n, "Unidad tiempo (m):", cb_um)
+        add_row(1, self._tr("lbl_time_n"), e_n, self._tr("lbl_unit_m"), cb_um)
 
         cb_ur = ttk.Combobox(form, textvariable=v_ur, values=UNIT_OPTIONS, state="readonly")
         cb_ur.bind("<<ComboboxSelected>>", lambda _e: on_change())
         e_dmc = ttk.Entry(form, textvariable=v_dm_c)
         bind_ent(e_dmc)
-        add_row(2, "Unidad tasa (r):", cb_ur, "Días 'Otro' (m):", e_dmc)
+        add_row(2, self._tr("lbl_unit_r"), cb_ur, self._tr("lbl_days_m"), e_dmc)
 
         e_drc = ttk.Entry(form, textvariable=v_dr_c)
         bind_ent(e_drc)
         if is_compound:
             cb_tp = ttk.Combobox(form, textvariable=v_tipo, values=["Nominal", "Efectiva"], state="readonly")
             cb_tp.bind("<<ComboboxSelected>>", lambda _e: on_change())
-            add_row(3, "Tipo de tasa (t):", cb_tp, "Días 'Otro' (r):", e_drc)
+            add_row(3, self._tr("lbl_rate_type"), cb_tp, self._tr("lbl_days_r"), e_drc)
 
             cb_md = ttk.Combobox(form, textvariable=v_mod, values=["Vencida", "Anticipada"], state="readonly")
             cb_eb = ttk.Combobox(form, textvariable=v_ebase, values=["En unidad de la tasa (r)", "En unidad de tiempo (m)"], state="readonly")
             cb_md.bind("<<ComboboxSelected>>", lambda _e: on_change())
             cb_eb.bind("<<ComboboxSelected>>", lambda _e: on_change())
-            add_row(4, "Modalidad:", cb_md, "Base Efectiva:", cb_eb)
+            add_row(4, self._tr("lbl_modality"), cb_md, self._tr("lbl_eff_base"), cb_eb)
         else:
-            tk.Label(form, text="Días 'Otro' (r):", bg=CARD, fg=TEXT, font=("Segoe UI", 8)).grid(row=3, column=0, sticky="w", pady=2, padx=(0, 4))
+            tk.Label(form, text=self._tr("lbl_days_r"), bg=CARD, fg=TEXT, font=("Segoe UI", 8)).grid(row=3, column=0, sticky="w", pady=2, padx=(0, 4))
             e_drc.grid(row=3, column=1, sticky="ew", pady=2)
 
         conv_vars = self._build_conversion_card(card)
@@ -406,24 +472,24 @@ class TvmApp(tk.Tk):
 
         self.sim_vf = self._build_pair_block(
             top,
-            "VALOR FUTURO — INTERÉS SIMPLE  [F = P · (1 + i · n)]",
+            self._tr("sim_vf_title"),
             CYAN,
-            {"monto": 1000, "monto_lbl": "Capital (P):", "tasa_pct": 1.0, "n": 10, "um": "Semestral", "ur": "Trimestral", "res_lbl": "VALOR FUTURO (F)"},
+            {"monto": 1000, "monto_lbl": self._tr("lbl_cap_p"), "tasa_pct": 1.0, "n": 10, "um": "Semestral", "ur": "Trimestral", "res_lbl": self._tr("lbl_res_vf")},
             False,
             self._recalc_simple,
         )
         self.sim_vp = self._build_pair_block(
             top,
-            "VALOR PRESENTE — INTERÉS SIMPLE  [P = F / (1 + i · n)]",
+            self._tr("sim_vp_title"),
             WARN,
-            {"monto": 1000, "monto_lbl": "Valor Futuro (F):", "tasa_pct": 15.0, "n": 10, "um": "Anual", "ur": "Trimestral", "res_lbl": "VALOR PRESENTE (P)"},
+            {"monto": 1000, "monto_lbl": self._tr("lbl_fv_f"), "tasa_pct": 15.0, "n": 10, "um": "Anual", "ur": "Trimestral", "res_lbl": self._tr("lbl_res_vp")},
             False,
             self._recalc_simple,
         )
 
         self.tree_sim, self.fig_sim, self.canv_sim = self._build_bottom_schedule_and_chart(
             self.tab_simple,
-            [("per", "Período", 70, "center"), ("flujo", "Capital / Flujo", 120, "e"), ("int", "Interés Simple", 120, "e"), ("sal", "Saldo Acumulado", 130, "e")],
+            [("per", self._tr("col_per"), 70, "center"), ("flujo", self._tr("col_cap_flow"), 120, "e"), ("int", self._tr("col_sim_int"), 120, "e"), ("sal", self._tr("col_acc_bal"), 130, "e")],
         )
 
     def _recalc_simple(self) -> None:
@@ -440,8 +506,8 @@ class TvmApp(tk.Tk):
             )
             self._fill_conv(self.sim_vf["conv"], r_vf)
             self.sim_vf["v_res"].set(fmt_money(r_vf["resultado"]))
-            self.sim_vf["v_fac"].set(f"Factor de capitalización: {r_vf['factor']:.6f}")
-            self.sim_vf["v_int"].set(f"Interés generado: {fmt_money(r_vf['interes_total'])}")
+            self.sim_vf["v_fac"].set(self._tr("fac_cap", f=r_vf['factor']))
+            self.sim_vf["v_int"].set(self._tr("int_gen", v=fmt_money(r_vf['interes_total'])))
             self.latest_results["Interes_Simple_VF"] = r_vf
 
             r_vp = calc_simple_interest(
@@ -456,8 +522,8 @@ class TvmApp(tk.Tk):
             )
             self._fill_conv(self.sim_vp["conv"], r_vp)
             self.sim_vp["v_res"].set(fmt_money(r_vp["resultado"]))
-            self.sim_vp["v_fac"].set(f"Factor de actualización: {r_vp['factor']:.6f}")
-            self.sim_vp["v_int"].set(f"Descuento / Interés: {fmt_money(r_vp['interes_total'])}")
+            self.sim_vp["v_fac"].set(self._tr("fac_upd", f=r_vp['factor']))
+            self.sim_vp["v_int"].set(self._tr("disc_int", v=fmt_money(r_vp['interes_total'])))
             self.latest_results["Interes_Simple_VP"] = r_vp
 
             for iid in self.tree_sim.get_children():
@@ -467,18 +533,18 @@ class TvmApp(tk.Tk):
 
             self.fig_sim.clear()
             ax = self.fig_sim.add_subplot(1, 1, 1)
-            style_ax(ax, "EVOLUCIÓN LINEAL DEL CAPITAL (INTERÉS SIMPLE — VF)")
+            style_ax(ax, self._tr("ch_sim_title"))
             xs = [s["periodo"] for s in r_vf["schedule"]]
             ys = [s["saldo"] for s in r_vf["schedule"]]
-            ax.plot(xs, ys, color=OK, linewidth=2.2, label="Saldo Acumulado")
+            ax.plot(xs, ys, color=OK, linewidth=2.2, label=self._tr("ch_acc_bal"))
             ax.fill_between(xs, r_vf["capital_inicial"], ys, color=OK, alpha=0.14)
-            ax.axhline(r_vf["capital_inicial"], color=ACCENT, linestyle="--", label="Capital Inicial (P)")
-            ax.set_xlabel("Períodos (N)")
+            ax.axhline(r_vf["capital_inicial"], color=ACCENT, linestyle="--", label=self._tr("ch_init_p"))
+            ax.set_xlabel(self._tr("ch_per_x"))
             ax.set_ylabel("$")
             ax.legend(facecolor=CARD, edgecolor=BORDER, labelcolor=TEXT, fontsize=8)
             self.canv_sim.draw_idle()
         except Exception as exc:
-            self.status_var.set(f"Interés Simple: {exc}")
+            self.status_var.set(f"{self._tr('tab_simple').strip()}: {exc}")
 
     # ------------------------------------------------------------------ Tab 2: Interes Compuesto
     def _build_compound_tab(self) -> None:
@@ -487,17 +553,17 @@ class TvmApp(tk.Tk):
 
         self.cmp_vf = self._build_pair_block(
             top,
-            "VALOR FUTURO — INTERÉS COMPUESTO  [F = P · (1 + i)^n]",
+            self._tr("cmp_vf_title"),
             CYAN,
-            {"monto": 1000, "monto_lbl": "Capital (P):", "tasa_pct": 30.0, "n": 10, "um": "Anual", "ur": "Semestral", "tipo": "Nominal", "res_lbl": "VALOR FUTURO (F)"},
+            {"monto": 1000, "monto_lbl": self._tr("lbl_cap_p"), "tasa_pct": 30.0, "n": 10, "um": "Anual", "ur": "Semestral", "tipo": "Nominal", "res_lbl": self._tr("lbl_res_vf")},
             True,
             self._recalc_compound,
         )
         self.cmp_vp = self._build_pair_block(
             top,
-            "VALOR PRESENTE — INTERÉS COMPUESTO  [P = F / (1 + i)^n]",
+            self._tr("cmp_vp_title"),
             WARN,
-            {"monto": 1000, "monto_lbl": "Valor Futuro (F):", "tasa_pct": 15.0, "n": 10, "um": "Anual", "ur": "Trimestral", "tipo": "Nominal", "res_lbl": "VALOR PRESENTE (P)"},
+            {"monto": 1000, "monto_lbl": self._tr("lbl_fv_f"), "tasa_pct": 15.0, "n": 10, "um": "Anual", "ur": "Trimestral", "tipo": "Nominal", "res_lbl": self._tr("lbl_res_vp")},
             True,
             self._recalc_compound,
         )
@@ -508,7 +574,7 @@ class TvmApp(tk.Tk):
         self.cmp_inv_p = tk.StringVar(value="1000")
         self.cmp_inv_f = tk.StringVar(value="2500")
         self.cmp_inv_out = tk.StringVar(value="")
-        tk.Label(inv_bar, text="🧮 DESPEJE RÁPIDO (P ↔ F):", bg=PANEL, fg=CYAN, font=("Segoe UI", 8, "bold")).pack(side="left", padx=(0, 8))
+        tk.Label(inv_bar, text=self._tr("inv_bar"), bg=PANEL, fg=CYAN, font=("Segoe UI", 8, "bold")).pack(side="left", padx=(0, 8))
         tk.Label(inv_bar, text="P:", bg=PANEL, fg=TEXT).pack(side="left")
         ep = ttk.Entry(inv_bar, textvariable=self.cmp_inv_p, width=12)
         ep.pack(side="left", padx=(2, 8))
@@ -521,7 +587,7 @@ class TvmApp(tk.Tk):
 
         self.tree_cmp, self.fig_cmp, self.canv_cmp = self._build_bottom_schedule_and_chart(
             self.tab_comp,
-            [("per", "Período", 65, "center"), ("flujo", "Capital", 110, "e"), ("int", "Interés Compuesto", 125, "e"), ("sal", "Saldo Compuesto", 130, "e"), ("sim", "Ref. Simple", 115, "e")],
+            [("per", self._tr("col_per"), 65, "center"), ("flujo", self._tr("col_cap"), 110, "e"), ("int", self._tr("col_cmp_int"), 125, "e"), ("sal", self._tr("col_cmp_bal"), 130, "e"), ("sim", self._tr("col_sim_ref"), 115, "e")],
         )
 
     def _recalc_compound(self) -> None:
@@ -541,8 +607,8 @@ class TvmApp(tk.Tk):
             )
             self._fill_conv(self.cmp_vf["conv"], r_vf)
             self.cmp_vf["v_res"].set(fmt_money(r_vf["resultado"]))
-            self.cmp_vf["v_fac"].set(f"Factor de capitalización: {r_vf['factor']:.6f}")
-            self.cmp_vf["v_int"].set(f"Interés compuesto total: {fmt_money(r_vf['interes_total'])}")
+            self.cmp_vf["v_fac"].set(self._tr("fac_cap", f=r_vf['factor']))
+            self.cmp_vf["v_int"].set(self._tr("int_cmp_tot", v=fmt_money(r_vf['interes_total'])))
             self.latest_results["Interes_Compuesto_VF"] = r_vf
 
             r_vp = calc_compound_interest(
@@ -560,8 +626,8 @@ class TvmApp(tk.Tk):
             )
             self._fill_conv(self.cmp_vp["conv"], r_vp)
             self.cmp_vp["v_res"].set(fmt_money(r_vp["resultado"]))
-            self.cmp_vp["v_fac"].set(f"Factor de descuento: {r_vp['factor']:.6f}")
-            self.cmp_vp["v_int"].set(f"Descuento / Interés: {fmt_money(r_vp['interes_total'])}")
+            self.cmp_vp["v_fac"].set(self._tr("fac_disc", f=r_vp['factor']))
+            self.cmp_vp["v_int"].set(self._tr("disc_int", v=fmt_money(r_vp['interes_total'])))
             self.latest_results["Interes_Compuesto_VP"] = r_vp
 
             # Despejes P -> F
@@ -579,8 +645,15 @@ class TvmApp(tk.Tk):
                     self.cmp_vf["v_tipo"].get(), self.cmp_vf["v_mod"].get(), self.cmp_vf["v_ebase"].get(), vf_objetivo=f_desp
                 )
                 self.cmp_inv_out.set(
-                    f"Con tasa {fmt_pct(r_vf['tasa_periodica'], 2)}: N = {n_s['n_periodos']:.2f} períodos ({n_s['resultado']:.2f} {self.cmp_vf['v_um'].get()})   |   "
-                    f"Con N={r_vf['n_periodos']:.1f}: i periódica req. = {fmt_pct(i_s['resultado'], 3)}"
+                    self._tr(
+                        "inv_out",
+                        rate=fmt_pct(r_vf["tasa_periodica"], 2),
+                        np=n_s["n_periodos"],
+                        res=n_s["resultado"],
+                        um=self.cmp_vf["v_um"].get(),
+                        n_ref=r_vf["n_periodos"],
+                        ireq=fmt_pct(i_s["resultado"], 3),
+                    )
                 )
 
             for iid in self.tree_cmp.get_children():
@@ -590,18 +663,18 @@ class TvmApp(tk.Tk):
 
             self.fig_cmp.clear()
             ax = self.fig_cmp.add_subplot(1, 1, 1)
-            style_ax(ax, "CAPITALIZACIÓN EXPONENCIAL (COMPUESTO vs SIMPLE)")
+            style_ax(ax, self._tr("ch_cmp_title"))
             xs = [s["periodo"] for s in r_vf["schedule"]]
             yc = [s["saldo"] for s in r_vf["schedule"]]
             ys = [s["saldo_simple"] for s in r_vf["schedule"]]
-            ax.plot(xs, yc, color=OK, linewidth=2.3, label="Interés Compuesto")
-            ax.plot(xs, ys, color=WARN, linestyle="--", linewidth=1.8, label="Interés Simple (ref.)")
-            ax.set_xlabel("Períodos (N)")
+            ax.plot(xs, yc, color=OK, linewidth=2.3, label=self._tr("ch_cmp_lbl"))
+            ax.plot(xs, ys, color=WARN, linestyle="--", linewidth=1.8, label=self._tr("ch_sim_lbl"))
+            ax.set_xlabel(self._tr("ch_per_x"))
             ax.set_ylabel("$")
             ax.legend(facecolor=CARD, edgecolor=BORDER, labelcolor=TEXT, fontsize=8)
             self.canv_cmp.draw_idle()
         except Exception as exc:
-            self.status_var.set(f"Interés Compuesto: {exc}")
+            self.status_var.set(f"{self._tr('tab_comp').strip()}: {exc}")
 
     # ------------------------------------------------------------------ Shared Series Tab (Anualidades & Gradientes)
     def _build_series_tab(
@@ -652,36 +725,36 @@ class TvmApp(tk.Tk):
             return e
 
         # Row 0
-        tk.Label(form, text="Objetivo:", bg=CARD, fg=TEXT).grid(row=0, column=0, sticky="w", pady=2, padx=(0, 4))
+        tk.Label(form, text=self._tr("lbl_objective"), bg=CARD, fg=TEXT).grid(row=0, column=0, sticky="w", pady=2, padx=(0, 4))
         mk_cb(v_obj, objectives).grid(row=0, column=1, sticky="ew", pady=2, padx=(0, 8))
-        tk.Label(form, text="Modalidad:", bg=CARD, fg=TEXT).grid(row=0, column=2, sticky="w", pady=2, padx=(0, 4))
+        tk.Label(form, text=self._tr("lbl_modality"), bg=CARD, fg=TEXT).grid(row=0, column=2, sticky="w", pady=2, padx=(0, 4))
         mk_cb(v_mod, ["Vencida", "Anticipada"]).grid(row=0, column=3, sticky="ew", pady=2, padx=(0, 8))
-        tk.Label(form, text="Tipo Tasa:", bg=CARD, fg=TEXT).grid(row=0, column=4, sticky="w", pady=2, padx=(0, 4))
+        tk.Label(form, text=self._tr("lbl_rate_type_s"), bg=CARD, fg=TEXT).grid(row=0, column=4, sticky="w", pady=2, padx=(0, 4))
         mk_cb(v_tipo, ["Nominal", "Efectiva"]).grid(row=0, column=5, sticky="ew", pady=2)
 
         # Row 1
         tk.Label(form, text=defaults["monto_lbl"], bg=CARD, fg=TEXT).grid(row=1, column=0, sticky="w", pady=2, padx=(0, 4))
         mk_ent(v_monto).grid(row=1, column=1, sticky="ew", pady=2, padx=(0, 8))
-        tk.Label(form, text="Tasa i (%):", bg=CARD, fg=TEXT).grid(row=1, column=2, sticky="w", pady=2, padx=(0, 4))
+        tk.Label(form, text=self._tr("lbl_rate_pct"), bg=CARD, fg=TEXT).grid(row=1, column=2, sticky="w", pady=2, padx=(0, 4))
         mk_ent(v_tasa).grid(row=1, column=3, sticky="ew", pady=2, padx=(0, 8))
-        tk.Label(form, text="Tiempo (n):", bg=CARD, fg=TEXT).grid(row=1, column=4, sticky="w", pady=2, padx=(0, 4))
+        tk.Label(form, text=self._tr("lbl_time_n"), bg=CARD, fg=TEXT).grid(row=1, column=4, sticky="w", pady=2, padx=(0, 4))
         mk_ent(v_tiempo).grid(row=1, column=5, sticky="ew", pady=2)
 
         # Row 2
-        tk.Label(form, text="Unidad tiempo (m):", bg=CARD, fg=TEXT).grid(row=2, column=0, sticky="w", pady=2, padx=(0, 4))
+        tk.Label(form, text=self._tr("lbl_unit_m"), bg=CARD, fg=TEXT).grid(row=2, column=0, sticky="w", pady=2, padx=(0, 4))
         mk_cb(v_um, UNIT_OPTIONS).grid(row=2, column=1, sticky="ew", pady=2, padx=(0, 8))
-        tk.Label(form, text="Unidad tasa (r):", bg=CARD, fg=TEXT).grid(row=2, column=2, sticky="w", pady=2, padx=(0, 4))
+        tk.Label(form, text=self._tr("lbl_unit_r"), bg=CARD, fg=TEXT).grid(row=2, column=2, sticky="w", pady=2, padx=(0, 4))
         mk_cb(v_ur, UNIT_OPTIONS).grid(row=2, column=3, sticky="ew", pady=2, padx=(0, 8))
-        tk.Label(form, text="Base Efectiva:", bg=CARD, fg=TEXT).grid(row=2, column=4, sticky="w", pady=2, padx=(0, 4))
+        tk.Label(form, text=self._tr("lbl_eff_base"), bg=CARD, fg=TEXT).grid(row=2, column=4, sticky="w", pady=2, padx=(0, 4))
         mk_cb(v_ebase, ["En unidad de la tasa (r)", "En unidad de tiempo (m)"]).grid(row=2, column=5, sticky="ew", pady=2)
 
         # Row 3
         if extra_label:
             tk.Label(form, text=extra_label, bg=CARD, fg=WARN, font=("Segoe UI", 8, "bold")).grid(row=3, column=0, sticky="w", pady=2, padx=(0, 4))
             mk_ent(v_extra).grid(row=3, column=1, sticky="ew", pady=2, padx=(0, 8))
-        tk.Label(form, text="Días 'Otro' (m):", bg=CARD, fg=TEXT).grid(row=3, column=2, sticky="w", pady=2, padx=(0, 4))
+        tk.Label(form, text=self._tr("lbl_days_m"), bg=CARD, fg=TEXT).grid(row=3, column=2, sticky="w", pady=2, padx=(0, 4))
         mk_ent(v_dm_c).grid(row=3, column=3, sticky="ew", pady=2, padx=(0, 8))
-        tk.Label(form, text="Días 'Otro' (r):", bg=CARD, fg=TEXT).grid(row=3, column=4, sticky="w", pady=2, padx=(0, 4))
+        tk.Label(form, text=self._tr("lbl_days_r"), bg=CARD, fg=TEXT).grid(row=3, column=4, sticky="w", pady=2, padx=(0, 4))
         mk_ent(v_dr_c).grid(row=3, column=5, sticky="ew", pady=2)
 
         right = tk.Frame(top, bg=CARD)
@@ -690,7 +763,7 @@ class TvmApp(tk.Tk):
 
         banner = tk.Frame(right, bg=SECTION_BG, highlightbackground=OK, highlightthickness=1, padx=10, pady=6)
         banner.pack(fill="both", expand=True)
-        v_r_title = tk.StringVar(value="RESULTADO PRINCIPAL")
+        v_r_title = tk.StringVar(value=self._tr("res_main"))
         v_r_main = tk.StringVar(value="$ 0.00")
         v_r_sub = tk.StringVar(value="")
         tk.Label(banner, textvariable=v_r_title, bg=SECTION_BG, fg=CYAN, font=("Segoe UI", 8, "bold")).pack(anchor="w")
@@ -712,12 +785,12 @@ class TvmApp(tk.Tk):
         objs = ["VP", "VF", "A_DESDE_VP", "A_DESDE_VF", "N_DESDE_VP", "N_DESDE_VF", "I_DESDE_VP"]
         self.ann_ui = self._build_series_tab(
             self.tab_ann,
-            "📙 ANUALIDADES VENCIDAS Y ANTICIPADAS (VP · VF · CUOTA A · TIEMPO N · TASA i)",
+            self._tr("ann_title"),
             objs,
-            {"monto": 500000, "monto_lbl": "Cuota A o VP/VF:", "tasa_pct": 18.0, "n": 5, "um": "Anual", "ur": "Mensual", "tipo": "Nominal", "extra": "500000"},
-            "Cuota A (si despeja N/i):",
+            {"monto": 500000, "monto_lbl": self._tr("ann_monto_lbl"), "tasa_pct": 18.0, "n": 5, "um": "Anual", "ur": "Mensual", "tipo": "Nominal", "extra": "500000"},
+            self._tr("ann_extra_lbl"),
             self._recalc_annuity,
-            [("per", "Período", 65, "center"), ("flujo", "Cuota (A)", 120, "e"), ("int", "Interés", 120, "e"), ("sal", "Saldo", 130, "e")],
+            [("per", self._tr("col_per"), 65, "center"), ("flujo", self._tr("col_pmt_a"), 120, "e"), ("int", self._tr("col_int"), 120, "e"), ("sal", self._tr("col_bal"), 130, "e")],
         )
 
     def _recalc_annuity(self) -> None:
@@ -740,48 +813,48 @@ class TvmApp(tk.Tk):
             self._fill_conv(ui["conv"], res)
             obj = res["objetivo"]
             if obj in ("N_DESDE_VP", "N_DESDE_VF"):
-                ui["v_r_title"].set(f"N° PERÍODOS ({res['modalidad'].upper()})")
-                ui["v_r_main"].set(f"{res['resultado']:,.2f} pagos")
+                ui["v_r_title"].set(self._tr("ann_nper_hdr", mod=res['modalidad'].upper()))
+                ui["v_r_main"].set(self._tr("ann_pmts", v=res['resultado']))
             elif obj == "I_DESDE_VP":
-                ui["v_r_title"].set(f"TASA PERIÓDICA ({res['modalidad'].upper()})")
+                ui["v_r_title"].set(self._tr("ann_rate_hdr", mod=res['modalidad'].upper()))
                 ui["v_r_main"].set(fmt_pct(res["resultado"], 4))
             else:
                 ui["v_r_title"].set(f"{obj} ({res['modalidad'].upper()})")
                 ui["v_r_main"].set(fmt_money(res["resultado"]))
 
-            ui["v_r_sub"].set(f"VP: {fmt_money(res['vp'])}   |   VF: {fmt_money(res['vf'])}   |   Cuota A: {fmt_money(res['cuota'])}")
+            ui["v_r_sub"].set(self._tr("ann_sub", vp=fmt_money(res['vp']), vf=fmt_money(res['vf']), a=fmt_money(res['cuota'])))
             self.latest_results["Anualidades"] = res
 
-            tr = ui["tree"]
-            for iid in tr.get_children():
-                tr.delete(iid)
+            tr_w = ui["tree"]
+            for iid in tr_w.get_children():
+                tr_w.delete(iid)
             for row in res["schedule"]:
-                tr.insert("", "end", values=[row["periodo"], fmt_money(row["flujo"]), fmt_money(row["interes"]), fmt_money(row["saldo"])])
+                tr_w.insert("", "end", values=[row["periodo"], fmt_money(row["flujo"]), fmt_money(row["interes"]), fmt_money(row["saldo"])])
 
             fig = ui["fig"]
             fig.clear()
             ax = fig.add_subplot(1, 1, 1)
-            style_ax(ax, f"EVOLUCIÓN DE SALDO — ANUALIDAD {res['modalidad'].upper()}")
+            style_ax(ax, self._tr("ann_ch_title", mod=res['modalidad'].upper()))
             xs = [r["periodo"] for r in res["schedule"]]
             ys = [r["saldo"] for r in res["schedule"]]
             ax.bar(xs, ys, color=ACCENT, alpha=0.82, width=0.65)
-            ax.set_xlabel("Período")
-            ax.set_ylabel("Saldo ($)")
+            ax.set_xlabel(self._tr("col_per"))
+            ax.set_ylabel(self._tr("ann_ch_y"))
             ui["canv"].draw_idle()
         except Exception as exc:
-            self.status_var.set(f"Anualidades: {exc}")
+            self.status_var.set(f"{self._tr('tab_ann').strip()}: {exc}")
 
     # ------------------------------------------------------------------ Tab 4: Gradiente Aritmetico
     def _build_ga_tab(self) -> None:
         objs = ["VP", "VF", "A1_DESDE_VP", "A1_DESDE_VF"]
         self.ga_ui = self._build_series_tab(
             self.tab_ga,
-            "📐 GRADIENTE ARITMÉTICO VENCIDO / ANTICIPADO  [A_k = A1 + (k - 1)·G]",
+            self._tr("ga_title"),
             objs,
-            {"monto": 200000, "monto_lbl": "Primer pago A1 (o VP/VF):", "tasa_pct": 15.0, "n": 5, "um": "Anual", "ur": "Trimestral", "tipo": "Nominal", "extra": "25000"},
-            "Gradiente lineal G ($):",
+            {"monto": 200000, "monto_lbl": self._tr("g_monto_lbl"), "tasa_pct": 15.0, "n": 5, "um": "Anual", "ur": "Trimestral", "tipo": "Nominal", "extra": "25000"},
+            self._tr("ga_extra_lbl"),
             self._recalc_ga,
-            [("per", "Período", 60, "center"), ("flujo", "Cuota (A_k)", 115, "e"), ("int", "Interés", 105, "e"), ("vp", "VP del flujo", 115, "e"), ("sal", "Saldo VF", 120, "e")],
+            [("per", self._tr("col_per"), 60, "center"), ("flujo", self._tr("col_pmt_ak"), 115, "e"), ("int", self._tr("col_int"), 105, "e"), ("vp", self._tr("col_vp_flow"), 115, "e"), ("sal", self._tr("col_fv_bal"), 120, "e")],
         )
 
     def _recalc_ga(self) -> None:
@@ -802,7 +875,7 @@ class TvmApp(tk.Tk):
                 float(ui["v_dr_c"].get() or 30),
             )
             self._fill_conv(ui["conv"], res)
-            ui["v_r_title"].set(f"{res['objetivo']} — GRADIENTE ARITMÉTICO ({res['modalidad'].upper()})")
+            ui["v_r_title"].set(f"{res['objetivo']} — {self._tr('tab_ga').strip().upper()} ({res['modalidad'].upper()})")
             ui["v_r_main"].set(fmt_money(res["resultado"]))
             ui["v_r_sub"].set(
                 f"VP: {fmt_money(res['vp'])}  |  VF: {fmt_money(res['vf'])}  |  A1: {fmt_money(res['a1'])}\n"
@@ -810,36 +883,36 @@ class TvmApp(tk.Tk):
             )
             self.latest_results["Gradiente_Aritmetico"] = res
 
-            tr = ui["tree"]
-            for iid in tr.get_children():
-                tr.delete(iid)
+            tr_w = ui["tree"]
+            for iid in tr_w.get_children():
+                tr_w.delete(iid)
             for row in res["schedule"]:
-                tr.insert("", "end", values=[row["periodo"], fmt_money(row["flujo"]), fmt_money(row["interes"]), fmt_money(row["vp_flujo"]), fmt_money(row["saldo"])])
+                tr_w.insert("", "end", values=[row["periodo"], fmt_money(row["flujo"]), fmt_money(row["interes"]), fmt_money(row["vp_flujo"]), fmt_money(row["saldo"])])
 
             fig = ui["fig"]
             fig.clear()
             ax = fig.add_subplot(1, 1, 1)
-            style_ax(ax, "FLUJOS PERIÓDICOS LINEALES A_k (GRADIENTE ARITMÉTICO)")
+            style_ax(ax, self._tr("ga_ch_title"))
             xs = [r["periodo"] for r in res["schedule"]]
             yf = [r["flujo"] for r in res["schedule"]]
-            ax.bar(xs, yf, color=WARN, width=0.6, label="Flujo A_k")
-            ax.set_xlabel("Período")
-            ax.set_ylabel("Flujo ($)")
+            ax.bar(xs, yf, color=WARN, width=0.6)
+            ax.set_xlabel(self._tr("col_per"))
+            ax.set_ylabel(self._tr("ch_flow_y"))
             ui["canv"].draw_idle()
         except Exception as exc:
-            self.status_var.set(f"Gradiente Aritmético: {exc}")
+            self.status_var.set(f"{self._tr('tab_ga').strip()}: {exc}")
 
     # ------------------------------------------------------------------ Tab 5: Gradiente Geometrico
     def _build_gg_tab(self) -> None:
         objs = ["VP", "VF", "A1_DESDE_VP", "A1_DESDE_VF"]
         self.gg_ui = self._build_series_tab(
             self.tab_gg,
-            "📈 GRADIENTE GEOMÉTRICO VENCIDO / ANTICIPADO  [A_k = A1 · (1 + g)^(k - 1)]",
+            self._tr("gg_title"),
             objs,
-            {"monto": 200000, "monto_lbl": "Primer pago A1 (o VP/VF):", "tasa_pct": 18.0, "n": 4, "um": "Anual", "ur": "Mensual", "tipo": "Nominal", "extra": "2.0"},
-            "Gradiente g (%):",
+            {"monto": 200000, "monto_lbl": self._tr("g_monto_lbl"), "tasa_pct": 18.0, "n": 4, "um": "Anual", "ur": "Mensual", "tipo": "Nominal", "extra": "2.0"},
+            self._tr("gg_extra_lbl"),
             self._recalc_gg,
-            [("per", "Período", 60, "center"), ("flujo", "Cuota (A_k)", 115, "e"), ("int", "Interés", 105, "e"), ("vp", "VP del flujo", 115, "e"), ("sal", "Saldo VF", 120, "e")],
+            [("per", self._tr("col_per"), 60, "center"), ("flujo", self._tr("col_pmt_ak"), 115, "e"), ("int", self._tr("col_int"), 105, "e"), ("vp", self._tr("col_vp_flow"), 115, "e"), ("sal", self._tr("col_fv_bal"), 120, "e")],
         )
 
     def _recalc_gg(self) -> None:
@@ -860,7 +933,7 @@ class TvmApp(tk.Tk):
                 float(ui["v_dr_c"].get() or 30),
             )
             self._fill_conv(ui["conv"], res)
-            ui["v_r_title"].set(f"{res['objetivo']} — GRADIENTE GEOMÉTRICO ({res['modalidad'].upper()})")
+            ui["v_r_title"].set(f"{res['objetivo']} — {self._tr('tab_gg').strip().upper()} ({res['modalidad'].upper()})")
             ui["v_r_main"].set(fmt_money(res["resultado"]))
             ui["v_r_sub"].set(
                 f"VP: {fmt_money(res['vp'])}  |  VF: {fmt_money(res['vf'])}  |  A1: {fmt_money(res['a1'])}\n"
@@ -868,24 +941,24 @@ class TvmApp(tk.Tk):
             )
             self.latest_results["Gradiente_Geometrico"] = res
 
-            tr = ui["tree"]
-            for iid in tr.get_children():
-                tr.delete(iid)
+            tr_w = ui["tree"]
+            for iid in tr_w.get_children():
+                tr_w.delete(iid)
             for row in res["schedule"]:
-                tr.insert("", "end", values=[row["periodo"], fmt_money(row["flujo"]), fmt_money(row["interes"]), fmt_money(row["vp_flujo"]), fmt_money(row["saldo"])])
+                tr_w.insert("", "end", values=[row["periodo"], fmt_money(row["flujo"]), fmt_money(row["interes"]), fmt_money(row["vp_flujo"]), fmt_money(row["saldo"])])
 
             fig = ui["fig"]
             fig.clear()
             ax = fig.add_subplot(1, 1, 1)
-            style_ax(ax, "FLUJOS EXPONENCIALES A_k (GRADIENTE GEOMÉTRICO)")
+            style_ax(ax, self._tr("gg_ch_title"))
             xs = [r["periodo"] for r in res["schedule"]]
             yf = [r["flujo"] for r in res["schedule"]]
             ax.bar(xs, yf, color=OK, width=0.6)
-            ax.set_xlabel("Período")
-            ax.set_ylabel("Flujo ($)")
+            ax.set_xlabel(self._tr("col_per"))
+            ax.set_ylabel(self._tr("ch_flow_y"))
             ui["canv"].draw_idle()
         except Exception as exc:
-            self.status_var.set(f"Gradiente Geométrico: {exc}")
+            self.status_var.set(f"{self._tr('tab_gg').strip()}: {exc}")
 
     # ------------------------------------------------------------------ Tab 6: Tablas Amortizacion & Capitalizacion
     def _build_tables_tab(self) -> None:
@@ -903,18 +976,18 @@ class TvmApp(tk.Tk):
             "Sincronizar: Interés Compuesto (VF)",
             "Sincronizar: Interés Simple (VF)",
         ]
-        tk.Label(r0, text="Fuente de Tabla:", bg=CARD, fg=CYAN, font=("Segoe UI", 9, "bold")).pack(side="left", padx=(0, 6))
+        tk.Label(r0, text=self._tr("tb_src_lbl"), bg=CARD, fg=CYAN, font=("Segoe UI", 9, "bold")).pack(side="left", padx=(0, 6))
         cb_src = ttk.Combobox(r0, textvariable=self.tb_source, values=src_vals, state="readonly", width=36)
         cb_src.pack(side="left", padx=(0, 12))
         cb_src.bind("<<ComboboxSelected>>", lambda _e: self._recalc_tables())
 
         self.tb_sys = tk.StringVar(value=AMORT_SYSTEMS[0])
-        tk.Label(r0, text="Sistema:", bg=CARD, fg=TEXT, font=("Segoe UI", 9)).pack(side="left", padx=(0, 4))
+        tk.Label(r0, text=self._tr("tb_sys_lbl"), bg=CARD, fg=TEXT, font=("Segoe UI", 9)).pack(side="left", padx=(0, 4))
         cb_sys = ttk.Combobox(r0, textvariable=self.tb_sys, values=AMORT_SYSTEMS, state="readonly", width=44)
         cb_sys.pack(side="left", padx=(0, 8))
         cb_sys.bind("<<ComboboxSelected>>", lambda _e: self._recalc_tables())
 
-        ttk.Button(r0, text="💾 Guardar Tabla en BD", style="Warn.TButton", command=lambda: self._save_current_tab_to_db("Tablas Amort./Cap.")).pack(side="right")
+        ttk.Button(r0, text=self._tr("tb_save_btn"), style="Warn.TButton", command=lambda: self._save_current_tab_to_db("Tablas Amort./Cap.")).pack(side="right")
 
         r1 = tk.Frame(top, bg=CARD)
         r1.pack(fill="x")
@@ -927,13 +1000,13 @@ class TvmApp(tk.Tk):
         self.tb_mod = tk.StringVar(value="Vencida")
 
         for lbl, w in [
-            ("Monto / Meta ($):", ttk.Entry(r1, textvariable=self.tb_monto, width=14)),
-            ("Tasa (%):", ttk.Entry(r1, textvariable=self.tb_tasa, width=8)),
-            ("Tiempo (n):", ttk.Entry(r1, textvariable=self.tb_n, width=6)),
-            ("Unid. tiempo:", ttk.Combobox(r1, textvariable=self.tb_um, values=UNIT_OPTIONS, state="readonly", width=11)),
-            ("Unid. pago/tasa:", ttk.Combobox(r1, textvariable=self.tb_ur, values=UNIT_OPTIONS, state="readonly", width=11)),
-            ("Tipo:", ttk.Combobox(r1, textvariable=self.tb_tipo, values=["Nominal", "Efectiva"], state="readonly", width=10)),
-            ("Modalidad:", ttk.Combobox(r1, textvariable=self.tb_mod, values=["Vencida", "Anticipada"], state="readonly", width=11)),
+            (self._tr("tb_monto_lbl"), ttk.Entry(r1, textvariable=self.tb_monto, width=14)),
+            (self._tr("tb_tasa_lbl"), ttk.Entry(r1, textvariable=self.tb_tasa, width=8)),
+            (self._tr("lbl_time_n"), ttk.Entry(r1, textvariable=self.tb_n, width=6)),
+            (self._tr("tb_u_time"), ttk.Combobox(r1, textvariable=self.tb_um, values=UNIT_OPTIONS, state="readonly", width=11)),
+            (self._tr("tb_u_rate"), ttk.Combobox(r1, textvariable=self.tb_ur, values=UNIT_OPTIONS, state="readonly", width=11)),
+            (self._tr("tb_type"), ttk.Combobox(r1, textvariable=self.tb_tipo, values=["Nominal", "Efectiva"], state="readonly", width=10)),
+            (self._tr("lbl_modality"), ttk.Combobox(r1, textvariable=self.tb_mod, values=["Vencida", "Anticipada"], state="readonly", width=11)),
         ]:
             tk.Label(r1, text=lbl, bg=CARD, fg=TEXT, font=("Segoe UI", 8, "bold")).pack(side="left", padx=(4, 2))
             w.pack(side="left", padx=(0, 6))
@@ -948,7 +1021,7 @@ class TvmApp(tk.Tk):
         for i in range(4):
             krow.columnconfigure(i, weight=1, uniform="tkpi")
         self.tb_kpis: list[tuple[tk.StringVar, tk.StringVar]] = []
-        for idx, (tit, col) in enumerate([("TIPO DE TABLA", CYAN), ("TOTAL PAGADO / APORTADO", ACCENT), ("TOTAL INTERESES", WARN), ("SALDO FINAL COMPROBADO", OK)]):
+        for idx, (tit, col) in enumerate([(self._tr("tb_kpi_1"), CYAN), (self._tr("tb_kpi_2"), ACCENT), (self._tr("tb_kpi_3"), WARN), (self._tr("tb_kpi_4"), OK)]):
             c = tk.Frame(krow, bg=CARD, highlightbackground=BORDER, highlightthickness=1)
             c.grid(row=0, column=idx, sticky="nsew", padx=3)
             tk.Frame(c, bg=col, height=3).pack(fill="x")
@@ -962,12 +1035,12 @@ class TvmApp(tk.Tk):
             self.tb_kpis.append((v_val, v_sub))
 
         cols = [
-            ("per", "Período", 60, "center"),
-            ("si", "Saldo Inicial", 120, "e"),
-            ("flujo", "Pago / Aporte", 120, "e"),
-            ("int", "Interés", 110, "e"),
-            ("amort", "Amortización / Incr.", 130, "e"),
-            ("sf", "Saldo Final", 125, "e"),
+            ("per", self._tr("col_per"), 60, "center"),
+            ("si", self._tr("tb_col_si"), 120, "e"),
+            ("flujo", self._tr("tb_col_fl"), 120, "e"),
+            ("int", self._tr("col_int"), 110, "e"),
+            ("amort", self._tr("tb_col_am"), 130, "e"),
+            ("sf", self._tr("tb_col_sf"), 125, "e"),
         ]
         self.tree_tables, self.fig_tables, self.canv_tables = self._build_bottom_schedule_and_chart(self.tab_tables, cols)
 
@@ -1002,17 +1075,17 @@ class TvmApp(tk.Tk):
             )
 
         self.tb_kpis[0][0].set(tabla_tipo.upper())
-        self.tb_kpis[0][1].set(f"{len(sched)} períodos | Tasa: {fmt_pct(meta.get('tasa_periodica', 0.0), 3)}")
+        self.tb_kpis[0][1].set(self._tr("tb_sub_1", n=len(sched), rate=fmt_pct(meta.get('tasa_periodica', 0.0), 3)))
         self.tb_kpis[1][0].set(fmt_money(tot_flujo))
         self.tb_kpis[1][1].set(title[:32])
         self.tb_kpis[2][0].set(fmt_money(tot_int))
-        self.tb_kpis[2][1].set(f"Amortización/Incr.: {fmt_money(tot_amort)}")
+        self.tb_kpis[2][1].set(self._tr("tb_sub_3", v=fmt_money(tot_amort)))
         self.tb_kpis[3][0].set(fmt_money(saldo_fin))
-        self.tb_kpis[3][1].set("Cierre en $0.00" if tabla_tipo == "Amortización" else "Meta acumulada (VF)")
+        self.tb_kpis[3][1].set(self._tr("tb_close_0") if tabla_tipo == "Amortización" else self._tr("tb_goal_fv"))
 
         self.fig_tables.clear()
         ax = self.fig_tables.add_subplot(1, 1, 1)
-        style_ax(ax, f"TABLA DE {tabla_tipo.upper()} — INTERÉS vs CAPITAL POR PERÍODO")
+        style_ax(ax, self._tr("tb_ch_title", kind=tabla_tipo.upper()))
         if sched:
             # Skip period 0 for stacked bars if 0-indexed initial deposit
             plot_rows = [r for r in sched if int(r["periodo"]) >= 1]
@@ -1020,9 +1093,9 @@ class TvmApp(tk.Tk):
                 xs = [r["periodo"] for r in plot_rows]
                 y_int = [float(r.get("interes", 0.0)) for r in plot_rows]
                 y_cap = [abs(float(r.get("amortizacion", 0.0))) for r in plot_rows]
-                ax.bar(xs, y_cap, color=OK, label="Amortización / Capital")
-                ax.bar(xs, y_int, bottom=y_cap, color=WARN, label="Interés")
-                ax.set_xlabel("Período")
+                ax.bar(xs, y_cap, color=OK, label=self._tr("tb_ch_cap"))
+                ax.bar(xs, y_int, bottom=y_cap, color=WARN, label=self._tr("col_int"))
+                ax.set_xlabel(self._tr("col_per"))
                 ax.set_ylabel("$")
                 ax.legend(facecolor=CARD, edgecolor=BORDER, labelcolor=TEXT, fontsize=8)
         self.canv_tables.draw_idle()
@@ -1067,7 +1140,7 @@ class TvmApp(tk.Tk):
         top = tk.Frame(self.tab_rates, bg=CARD, highlightbackground=BORDER, highlightthickness=1, padx=14, pady=12)
         top.pack(fill="x", padx=8, pady=8)
 
-        tk.Label(top, text="🔁 CONVERSOR UNIVERSAL DE TASAS DE INTERÉS (EFECTIVA · NOMINAL · VENCIDA · ANTICIPADA)", bg=CARD, fg=CYAN, font=("Segoe UI", 10, "bold")).pack(anchor="w", pady=(0, 8))
+        tk.Label(top, text=self._tr("rt_title"), bg=CARD, fg=CYAN, font=("Segoe UI", 10, "bold")).pack(anchor="w", pady=(0, 8))
 
         row = tk.Frame(top, bg=CARD)
         row.pack(fill="x")
@@ -1079,11 +1152,11 @@ class TvmApp(tk.Tk):
         self.rt_tea = tk.StringVar(value="TEA (EA): 0.0000%")
 
         for lbl, w in [
-            ("Tasa origen (%):", ttk.Entry(row, textvariable=self.rt_val, width=10)),
-            ("Periodicidad origen:", ttk.Combobox(row, textvariable=self.rt_unit, values=UNIT_OPTIONS, state="readonly", width=14)),
-            ("Tipo:", ttk.Combobox(row, textvariable=self.rt_tipo, values=["Efectiva", "Nominal"], state="readonly", width=11)),
-            ("Modalidad:", ttk.Combobox(row, textvariable=self.rt_mod, values=["Vencida", "Anticipada"], state="readonly", width=12)),
-            ("Días ('Otro'):", ttk.Entry(row, textvariable=self.rt_days, width=8)),
+            (self._tr("rt_val"), ttk.Entry(row, textvariable=self.rt_val, width=10)),
+            (self._tr("rt_unit"), ttk.Combobox(row, textvariable=self.rt_unit, values=UNIT_OPTIONS, state="readonly", width=14)),
+            (self._tr("tb_type"), ttk.Combobox(row, textvariable=self.rt_tipo, values=["Efectiva", "Nominal"], state="readonly", width=11)),
+            (self._tr("lbl_modality"), ttk.Combobox(row, textvariable=self.rt_mod, values=["Vencida", "Anticipada"], state="readonly", width=12)),
+            (self._tr("rt_days"), ttk.Entry(row, textvariable=self.rt_days, width=8)),
         ]:
             tk.Label(row, text=lbl, bg=CARD, fg=TEXT, font=("Segoe UI", 9, "bold")).pack(side="left", padx=(6, 4))
             w.pack(side="left", padx=(0, 8))
@@ -1097,13 +1170,13 @@ class TvmApp(tk.Tk):
         cols = ["uni", "dias", "m", "ev", "ea", "nv", "na"]
         self.tree_rates = ttk.Treeview(self.tab_rates, columns=cols, show="headings", height=12)
         for cid, txt, w, anc in [
-            ("uni", "Periodicidad", 170, "w"),
-            ("dias", "Días", 80, "center"),
-            ("m", "Freq. / Año", 95, "center"),
-            ("ev", "Efectiva Periódica Vencida", 190, "e"),
-            ("ea", "Efectiva Periódica Anticipada", 190, "e"),
-            ("nv", "Nominal Anual Vencida", 180, "e"),
-            ("na", "Nominal Anual Anticipada", 180, "e"),
+            ("uni", self._tr("rt_col_uni"), 170, "w"),
+            ("dias", self._tr("rt_col_days"), 80, "center"),
+            ("m", self._tr("rt_col_m"), 95, "center"),
+            ("ev", self._tr("rt_col_ev"), 190, "e"),
+            ("ea", self._tr("rt_col_ea"), 190, "e"),
+            ("nv", self._tr("rt_col_nv"), 180, "e"),
+            ("na", self._tr("rt_col_na"), 180, "e"),
         ]:
             self.tree_rates.heading(cid, text=txt, anchor=anc)
             self.tree_rates.column(cid, width=w, anchor=anc)
@@ -1118,7 +1191,7 @@ class TvmApp(tk.Tk):
                 self.rt_mod.get(),
                 float(self.rt_days.get() or 360),
             )
-            self.rt_tea.set(f"TASA EFECTIVA ANUAL EQUIVALENTE (TEA / EA): {fmt_pct(res['tea'], 4)}")
+            self.rt_tea.set(self._tr("rt_tea_lbl", tea=fmt_pct(res['tea'], 4)))
             for iid in self.tree_rates.get_children():
                 self.tree_rates.delete(iid)
             for r in res["rows"]:
@@ -1143,21 +1216,22 @@ class TvmApp(tk.Tk):
         top = tk.Frame(self.tab_db, bg=PANEL, highlightbackground=BORDER, highlightthickness=1, padx=10, pady=8)
         top.pack(fill="x", padx=6, pady=6)
 
-        tk.Label(top, text="🗄️ BASE DE DATOS DE CÁLCULOS & FOTOS (data/tvm_history.db)", bg=PANEL, fg=CYAN, font=("Segoe UI", 10, "bold")).pack(side="left", padx=(0, 14))
+        tk.Label(top, text=self._tr("db_title"), bg=PANEL, fg=CYAN, font=("Segoe UI", 10, "bold")).pack(side="left", padx=(0, 14))
 
-        self.db_filter = tk.StringVar(value="Todos")
+        all_lbl = self._tr("db_all")
+        self.db_filter = tk.StringVar(value=all_lbl)
         self.db_search = tk.StringVar(value="")
-        mods = ["Todos", "Interés Simple (VF)", "Interés Simple (VP)", "Interés Compuesto (VF)", "Interés Compuesto (VP)", "Anualidades", "Gradiente Aritmético", "Gradiente Geométrico", "Tablas Amort./Cap."]
+        mods = [all_lbl, "Interés Simple (VF)", "Interés Simple (VP)", "Interés Compuesto (VF)", "Interés Compuesto (VP)", "Anualidades", "Gradiente Aritmético", "Gradiente Geométrico", "Tablas Amort./Cap."]
         cb_f = ttk.Combobox(top, textvariable=self.db_filter, values=mods, state="readonly", width=24)
         cb_f.pack(side="left", padx=4)
         cb_f.bind("<<ComboboxSelected>>", lambda _e: self._refresh_db_table())
 
-        tk.Label(top, text="Buscar:", bg=PANEL, fg=TEXT).pack(side="left", padx=(10, 4))
+        tk.Label(top, text=self._tr("db_search"), bg=PANEL, fg=TEXT).pack(side="left", padx=(10, 4))
         es = ttk.Entry(top, textvariable=self.db_search, width=20)
         es.pack(side="left", padx=(0, 10))
         es.bind("<KeyRelease>", lambda _e: self._refresh_db_table())
 
-        ttk.Button(top, text="📥 Exportar BD a Excel (con Fotos)", style="Success.TButton", command=self._export_db_excel).pack(side="right", padx=4)
+        ttk.Button(top, text=self._tr("db_export"), style="Success.TButton", command=self._export_db_excel).pack(side="right", padx=4)
 
         paned = tk.PanedWindow(self.tab_db, orient="horizontal", bg=BG, sashwidth=6, sashrelief="flat")
         paned.pack(fill="both", expand=True, padx=6, pady=(0, 6))
@@ -1172,15 +1246,15 @@ class TvmApp(tk.Tk):
         for cid, txt, w, anc in [
             ("id", "ID", 40, "center"),
             ("foto", "📷", 42, "center"),
-            ("dt", "Fecha / Hora", 125, "center"),
-            ("lbl", "Etiqueta / Ejercicio", 180, "w"),
-            ("mod", "Módulo", 135, "w"),
-            ("obj", "Objetivo", 105, "w"),
-            ("np", "Períodos", 65, "e"),
-            ("rate", "Tasa Per.", 75, "e"),
+            ("dt", self._tr("db_col_dt"), 125, "center"),
+            ("lbl", self._tr("db_col_lbl"), 180, "w"),
+            ("mod", self._tr("db_col_mod"), 135, "w"),
+            ("obj", self._tr("db_col_obj"), 105, "w"),
+            ("np", self._tr("db_col_np"), 65, "e"),
+            ("rate", self._tr("db_col_rate"), 75, "e"),
             ("vp", "VP / P", 105, "e"),
             ("vf", "VF / F", 105, "e"),
-            ("res", "Resultado", 115, "e"),
+            ("res", self._tr("db_col_res"), 115, "e"),
         ]:
             self.tree_db.heading(cid, text=txt, anchor=anc)
             self.tree_db.column(cid, width=w, anchor=anc)
@@ -1190,37 +1264,40 @@ class TvmApp(tk.Tk):
 
         bot = tk.Frame(left_pane, bg=BG, pady=6)
         bot.pack(fill="x")
-        ttk.Button(bot, text="📥 Cargar en Calculadora", style="Accent.TButton", command=self._load_selected_from_db).pack(side="left", padx=(0, 6))
-        ttk.Button(bot, text="📊 Ver Tabla Amort./Cap.", style="Success.TButton", command=self._view_selected_table_from_db).pack(side="left", padx=(0, 6))
-        ttk.Button(bot, text="🗑️ Eliminar Registro", style="Danger.TButton", command=self._delete_selected_from_db).pack(side="right")
+        ttk.Button(bot, text=self._tr("db_btn_load"), style="Accent.TButton", command=self._load_selected_from_db).pack(side="left", padx=(0, 6))
+        ttk.Button(bot, text=self._tr("db_btn_view"), style="Success.TButton", command=self._view_selected_table_from_db).pack(side="left", padx=(0, 6))
+        ttk.Button(bot, text=self._tr("db_btn_del"), style="Danger.TButton", command=self._delete_selected_from_db).pack(side="right")
 
         # Right: Photo Viewer for selected DB calculation
-        tk.Label(right_pane, text="📷 FOTO DEL EJERCICIO ANEXADA", bg=CARD, fg=CYAN, font=("Segoe UI", 10, "bold")).pack(anchor="w")
-        self.var_db_photo_title = tk.StringVar(value="Selecciona un registro para ver su foto")
+        tk.Label(right_pane, text=self._tr("db_photo_hdr"), bg=CARD, fg=CYAN, font=("Segoe UI", 10, "bold")).pack(anchor="w")
+        self.var_db_photo_title = tk.StringVar(value=self._tr("db_photo_sel"))
         tk.Label(right_pane, textvariable=self.var_db_photo_title, bg=CARD, fg=MUTED, font=("Segoe UI", 8), wraplength=320, justify="left").pack(anchor="w", pady=(2, 6))
 
         preview_box = tk.Frame(right_pane, bg=BG, highlightbackground=ACCENT, highlightthickness=1, height=340)
         preview_box.pack(fill="both", expand=True, pady=(0, 8))
         preview_box.pack_propagate(False)
-        self.lbl_db_photo = tk.Label(preview_box, text="Sin foto en este registro\n\nUsa 'Anexar Foto' o 'Pegar Captura'", bg=BG, fg=MUTED, font=("Segoe UI", 9))
+        self.lbl_db_photo = tk.Label(preview_box, text=self._tr("db_photo_empty"), bg=BG, fg=MUTED, font=("Segoe UI", 9))
         self.lbl_db_photo.pack(fill="both", expand=True)
         self.lbl_db_photo.bind("<Double-1>", lambda _e: self._open_selected_db_lightbox())
 
         rbtns1 = tk.Frame(right_pane, bg=CARD)
         rbtns1.pack(fill="x", pady=(0, 4))
-        ttk.Button(rbtns1, text="📷 Anexar / Cambiar Foto", style="Accent.TButton", command=self._attach_photo_to_selected_db).pack(side="left", fill="x", expand=True, padx=(0, 4))
-        ttk.Button(rbtns1, text="📋 Pegar Captura", style="Ghost.TButton", command=self._paste_photo_to_selected_db).pack(side="left")
+        ttk.Button(rbtns1, text=self._tr("db_btn_attach"), style="Accent.TButton", command=self._attach_photo_to_selected_db).pack(side="left", fill="x", expand=True, padx=(0, 4))
+        ttk.Button(rbtns1, text=self._tr("btn_paste"), style="Ghost.TButton", command=self._paste_photo_to_selected_db).pack(side="left")
 
         rbtns2 = tk.Frame(right_pane, bg=CARD)
         rbtns2.pack(fill="x")
-        ttk.Button(rbtns2, text="🔍 Ampliar Foto", style="Success.TButton", command=self._open_selected_db_lightbox).pack(side="left", fill="x", expand=True, padx=(0, 4))
-        ttk.Button(rbtns2, text="🗑️ Quitar Foto", style="Danger.TButton", command=self._remove_photo_from_selected_db).pack(side="left")
+        ttk.Button(rbtns2, text=self._tr("db_btn_zoom"), style="Success.TButton", command=self._open_selected_db_lightbox).pack(side="left", fill="x", expand=True, padx=(0, 4))
+        ttk.Button(rbtns2, text=self._tr("db_btn_rm_photo"), style="Danger.TButton", command=self._remove_photo_from_selected_db).pack(side="left")
 
     def _refresh_db_table(self) -> None:
         for iid in self.tree_db.get_children():
             self.tree_db.delete(iid)
-        for r in self.repo.list_calculations(self.db_filter.get(), self.db_search.get()):
-            has_pic = "📷 Sí" if self.repo.resolve_media_path(r.get("photo_rel_path")) else "—"
+        filt = self.db_filter.get()
+        if filt == self._tr("db_all"):
+            filt = "Todos"
+        for r in self.repo.list_calculations(filt, self.db_search.get()):
+            has_pic = f"📷 {self._tr('yes')}" if self.repo.resolve_media_path(r.get("photo_rel_path")) else "—"
             self.tree_db.insert(
                 "",
                 "end",
@@ -1250,18 +1327,18 @@ class TvmApp(tk.Tk):
             self.lbl_hdr_photo.configure(image=img, text="")
         else:
             self._hdr_photo_tk = None
-            self.lbl_hdr_photo.configure(image="", text="SIN\nFOTO")
+            self.lbl_hdr_photo.configure(image="", text=self._tr("no_photo"))
 
     def _upload_active_photo(self) -> None:
-        path = filedialog.askopenfilename(title="Seleccionar foto del ejercicio", filetypes=IMAGE_FILETYPES, parent=self)
+        path = filedialog.askopenfilename(title=self._tr("dlg_photo_pick"), filetypes=IMAGE_FILETYPES, parent=self)
         if not path:
             return
         try:
             self.active_photo_rel = self.repo.save_exercise_photo(path)
             self._refresh_header_photo_thumb()
-            self.status_var.set("Foto del ejercicio lista para anexar al guardar el cálculo.")
+            self.status_var.set(self._tr("st_photo_ready"))
         except Exception as exc:
-            messagebox.showerror("Error al cargar foto", str(exc), parent=self)
+            messagebox.showerror(self._tr("dlg_photo_err"), str(exc), parent=self)
 
     def _grab_clipboard_image(self) -> Image.Image | None:
         try:
@@ -1284,18 +1361,18 @@ class TvmApp(tk.Tk):
     def _paste_clipboard_photo(self) -> None:
         im = self._grab_clipboard_image()
         if im is None:
-            messagebox.showinfo("Portapapeles sin imagen", "Copia una captura o imagen primero (ej. Win + Shift + S o clic derecho → Copiar imagen).", parent=self)
+            messagebox.showinfo(self._tr("dlg_clip_title"), self._tr("dlg_clip_msg"), parent=self)
             return
         self.active_photo_rel = self.repo.save_exercise_pil_image(im)
         self._refresh_header_photo_thumb()
-        self.status_var.set("Captura pegada desde portapapeles y lista para registrar en BD.")
+        self.status_var.set(self._tr("st_clip_ready"))
 
     def _open_lightbox(self, img_path: Path | None, title: str) -> None:
         if not img_path or not img_path.is_file():
-            messagebox.showinfo("Sin foto", "No hay ninguna foto anexada todavía.", parent=self)
+            messagebox.showinfo(self._tr("dlg_nophoto_t"), self._tr("dlg_nophoto_m"), parent=self)
             return
         win = tk.Toplevel(self)
-        win.title(f"Foto del Ejercicio — {title}")
+        win.title(self._tr("dlg_lb_title", title=title))
         win.geometry("920x680")
         win.configure(bg=BG)
         tk_img = load_tk_image(img_path, (880, 620))
@@ -1310,14 +1387,14 @@ class TvmApp(tk.Tk):
 
     def _open_active_photo_lightbox(self) -> None:
         p = self.repo.resolve_media_path(self.active_photo_rel)
-        self._open_lightbox(p, "Ejercicio Activo")
+        self._open_lightbox(p, self._tr("dlg_active_ex"))
 
     def _on_db_row_selected(self) -> None:
         sel = self.tree_db.selection()
         if not sel:
             self._db_photo_tk = None
-            self.lbl_db_photo.configure(image="", text="Selecciona un registro para ver su foto")
-            self.var_db_photo_title.set("Selecciona un registro")
+            self.lbl_db_photo.configure(image="", text=self._tr("db_photo_sel"))
+            self.var_db_photo_title.set(self._tr("db_photo_sel"))
             return
         rec = self.repo.get_calculation(int(sel[0]))
         if not rec:
@@ -1330,15 +1407,15 @@ class TvmApp(tk.Tk):
             self.lbl_db_photo.configure(image=img, text="")
         else:
             self._db_photo_tk = None
-            self.lbl_db_photo.configure(image="", text="Sin foto en este registro\n\nUsa 'Anexar Foto' o 'Pegar Captura'")
+            self.lbl_db_photo.configure(image="", text=self._tr("db_photo_empty"))
 
     def _attach_photo_to_selected_db(self) -> None:
         sel = self.tree_db.selection()
         if not sel:
-            messagebox.showwarning("Selección", "Selecciona primero un registro en la tabla.", parent=self)
+            messagebox.showwarning(self._tr("dlg_sel_t"), self._tr("dlg_sel_m"), parent=self)
             return
         cid = int(sel[0])
-        path = filedialog.askopenfilename(title="Anexar foto del ejercicio", filetypes=IMAGE_FILETYPES, parent=self)
+        path = filedialog.askopenfilename(title=self._tr("dlg_photo_pick"), filetypes=IMAGE_FILETYPES, parent=self)
         if not path:
             return
         rel = self.repo.save_exercise_photo(path)
@@ -1346,16 +1423,16 @@ class TvmApp(tk.Tk):
         self._refresh_db_table()
         self.tree_db.selection_set(str(cid))
         self._on_db_row_selected()
-        self.status_var.set(f"Foto anexada al registro #{cid}.")
+        self.status_var.set(self._tr("st_photo_attached", cid=cid))
 
     def _paste_photo_to_selected_db(self) -> None:
         sel = self.tree_db.selection()
         if not sel:
-            messagebox.showwarning("Selección", "Selecciona primero un registro en la tabla.", parent=self)
+            messagebox.showwarning(self._tr("dlg_sel_t"), self._tr("dlg_sel_m"), parent=self)
             return
         im = self._grab_clipboard_image()
         if im is None:
-            messagebox.showinfo("Portapapeles sin imagen", "Copia primero una captura o imagen.", parent=self)
+            messagebox.showinfo(self._tr("dlg_clip_title"), self._tr("dlg_clip_msg"), parent=self)
             return
         cid = int(sel[0])
         rel = self.repo.save_exercise_pil_image(im)
@@ -1363,7 +1440,7 @@ class TvmApp(tk.Tk):
         self._refresh_db_table()
         self.tree_db.selection_set(str(cid))
         self._on_db_row_selected()
-        self.status_var.set(f"Captura pegada y guardada en registro #{cid}.")
+        self.status_var.set(self._tr("st_clip_attached", cid=cid))
 
     def _remove_photo_from_selected_db(self) -> None:
         sel = self.tree_db.selection()
@@ -1409,7 +1486,7 @@ class TvmApp(tk.Tk):
     def _save_current_tab_to_db(self, forced_module: str | None = None) -> None:
         tab_idx = self.nb.index(self.nb.select()) if forced_module is None else 5
         if forced_module is None and tab_idx == 0:
-            which = "VP" if messagebox.askyesno("Elegir bloque", "En Interés Simple tienes VF (izq) y VP (der).\n\n¿Guardar el cálculo de VALOR PRESENTE? (No = Valor Futuro)", parent=self) else "VF"
+            which = "VP" if messagebox.askyesno(self._tr("dlg_choose_blk"), self._tr("dlg_choose_sim"), parent=self) else "VF"
             res = self.latest_results.get(f"Interes_Simple_{which}")
             mod_key = f"simple_{which.lower()}"
             mod_name = f"Interés Simple ({which})"
@@ -1417,7 +1494,7 @@ class TvmApp(tk.Tk):
             vp_v, vf_v, cuo_v = res["capital_inicial"], res["valor_futuro"], 0.0
             res_txt = fmt_money(res["resultado"])
         elif forced_module is None and tab_idx == 1:
-            which = "VP" if messagebox.askyesno("Elegir bloque", "En Interés Compuesto tienes VF (izq) y VP (der).\n\n¿Guardar VALOR PRESENTE? (No = Valor Futuro)", parent=self) else "VF"
+            which = "VP" if messagebox.askyesno(self._tr("dlg_choose_blk"), self._tr("dlg_choose_cmp"), parent=self) else "VF"
             res = self.latest_results.get(f"Interes_Compuesto_{which}")
             mod_key = f"comp_{which.lower()}"
             mod_name = f"Interés Compuesto ({which})"
@@ -1463,10 +1540,10 @@ class TvmApp(tk.Tk):
             res_txt = f"{b.get('tabla_tipo', 'Tabla')} ({len(b.get('schedule', []))}p)"
 
         if not res:
-            messagebox.showwarning("Sin cálculo", "Ejecuta un cálculo primero.", parent=self)
+            messagebox.showwarning(self._tr("dlg_nocalc_t"), self._tr("dlg_nocalc_m"), parent=self)
             return
 
-        label = simpledialog.askstring("Registrar en Base de Datos", f"Nombre / etiqueta para este cálculo ({mod_name}):", parent=self)
+        label = simpledialog.askstring(self._tr("dlg_save_t"), self._tr("dlg_save_p", mod=mod_name), parent=self)
         if label is None:
             return
         cid = self.repo.save_calculation(
@@ -1486,7 +1563,7 @@ class TvmApp(tk.Tk):
             photo_rel_path=self.active_photo_rel,
         )
         self._refresh_db_table()
-        self.status_var.set(f"Cálculo #{cid} guardado en base de datos SQLite.")
+        self.status_var.set(self._tr("st_saved_cid", cid=cid))
 
     def _load_selected_from_db(self) -> None:
         sel = self.tree_db.selection()
@@ -1521,7 +1598,7 @@ class TvmApp(tk.Tk):
             self.nb.select(5)
         self.active_photo_rel = rec.get("photo_rel_path", "")
         self._refresh_header_photo_thumb()
-        self.status_var.set(f"Cálculo #{rec['id']} '{rec['label']}' cargado.")
+        self.status_var.set(self._tr("st_loaded_cid", cid=rec['id'], lbl=rec['label']))
 
     def _view_selected_table_from_db(self) -> None:
         sel = self.tree_db.selection()
@@ -1539,11 +1616,11 @@ class TvmApp(tk.Tk):
             return
         self.repo.delete_calculation(int(sel[0]))
         self._refresh_db_table()
-        self.status_var.set("Registro eliminado de la base de datos.")
+        self.status_var.set(self._tr("st_deleted"))
 
     def _export_db_excel(self) -> None:
         path = filedialog.asksaveasfilename(
-            title="Exportar Base de Datos a Excel",
+            title=self._tr("dlg_exp_db_t"),
             defaultextension=".xlsx",
             filetypes=[("Excel Workbook", "*.xlsx")],
             initialfile="historial_base_datos_tvm.xlsx",
@@ -1552,7 +1629,7 @@ class TvmApp(tk.Tk):
         if not path:
             return
         self.repo.export_history_excel(path)
-        self.status_var.set(f"Historial BD exportado: {Path(path).name}")
+        self.status_var.set(self._tr("st_exp_db", name=Path(path).name))
 
     # ------------------------------------------------------------------ Global Actions
     def recalculate_all(self) -> None:
@@ -1563,11 +1640,11 @@ class TvmApp(tk.Tk):
         self._recalc_gg()
         self._recalc_tables()
         self._recalc_rates()
-        self.status_var.set("Todos los módulos recalculados correctamente.")
+        self.status_var.set(self._tr("status_recalc"))
 
     def _export_excel(self) -> None:
         path = filedialog.asksaveasfilename(
-            title="Exportar Valor Presente & Futuro a Excel",
+            title=self._tr("dlg_exp_t"),
             defaultextension=".xlsx",
             filetypes=[("Excel Workbook", "*.xlsx")],
             initialfile="reporte_valor_presente_futuro.xlsx",
@@ -1577,10 +1654,10 @@ class TvmApp(tk.Tk):
             return
         try:
             export_tvm_excel(path, self.latest_results)
-            self.status_var.set(f"Excel exportado: {Path(path).name}")
-            messagebox.showinfo("Exportación exitosa", f"Libro Excel guardado en:\n{path}", parent=self)
+            self.status_var.set(self._tr("st_exp_ok", name=Path(path).name))
+            messagebox.showinfo(self._tr("dlg_exp_ok"), self._tr("dlg_exp_saved", path=path), parent=self)
         except Exception as exc:
-            messagebox.showerror("Error exportando", str(exc), parent=self)
+            messagebox.showerror(self._tr("dlg_exp_err"), str(exc), parent=self)
 
 
 def main() -> None:

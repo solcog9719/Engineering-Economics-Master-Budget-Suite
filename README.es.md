@@ -2,7 +2,7 @@
 
 🌐 **Idioma:** [English](README.md) | **Español** | [Português](README.pt.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Italiano](README.it.md) | [日本語](README.ja.md) | [简体中文](README.zh.md)
 
-**Suite financiera modular en Python (`Tkinter + Matplotlib + Pillow + NumPy + OpenPyXL + SQLite`)** que centraliza **4 aplicaciones independientes** desde un launcher corporativo (`main.py`): **Presupuesto Maestro a 5 Años + Monte Carlo**, **Presupuesto Restaurante Pro (8 idiomas)**, **Comparador CAUE & VAE (Vidas Distintas / Fisher)** y **Valor Presente & Futuro Pro (TVM)**.
+**Suite financiera modular en Python (`Tkinter + Matplotlib + Pillow + NumPy + OpenPyXL + SQLite`)** que centraliza **4 aplicaciones independientes** en **8 idiomas en vivo** (`ES · EN · PT · FR · DE · IT · JA · ZH`) desde un launcher corporativo (`main.py`): **Presupuesto Maestro a 5 Años + Monte Carlo**, **Presupuesto Restaurante Pro**, **Comparador CAUE & VAE (Vidas Distintas / Fisher)** y **Valor Presente & Futuro Pro (TVM)**.
 
 ---
 
@@ -38,10 +38,10 @@
 
 ```mermaid
 flowchart TB
-    L["Launcher Corporativo 2x2<br/>main.py / launch_suite.py"] --> M1["1. Presupuesto Maestro 5 Años<br/>PresupuestoMaestro.py (11 Pestañas)"]
+    L["Launcher Corporativo 2x2 (8 Idiomas)<br/>main.py / launch_suite.py"] --> M1["1. Presupuesto Maestro 5 Años<br/>PresupuestoMaestro.py (11 Pestañas, 8 Idiomas)"]
     L --> M2["2. Presupuesto Restaurante Pro<br/>restaurant_app.py (8 Pestañas, 8 Idiomas)"]
-    L --> M3["3. CAUE & VAE Comparator<br/>caue_vae_comparator/desktop_app.py"]
-    L --> M4["4. Valor Presente & Futuro (TVM)<br/>valor_presente_futuro/desktop_app.py"]
+    L --> M3["3. CAUE & VAE Comparator<br/>caue_vae_comparator/desktop_app.py (8 Idiomas)"]
+    L --> M4["4. Valor Presente & Futuro (TVM)<br/>valor_presente_futuro/desktop_app.py (8 Idiomas)"]
 ```
 
 ---

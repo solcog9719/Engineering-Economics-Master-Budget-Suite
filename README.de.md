@@ -2,7 +2,7 @@
 
 🌐 **Sprache:** [English](README.md) | [Español](README.es.md) | [Português](README.pt.md) | [Français](README.fr.md) | **Deutsch** | [Italiano](README.it.md) | [日本語](README.ja.md) | [简体中文](README.zh.md)
 
-**Modulare Python-Suite (`Tkinter + Matplotlib + Pillow + NumPy + OpenPyXL + SQLite`)** mit **4 Desktop-Apps** unter `main.py`: **5-Jahres-Masterbudget & Monte Carlo**, **Restaurant Budget Pro (8 Sprachen)**, **CAUE/VAE-Komparator (Fisher / KGV)** und **Bar- & Endwert TVM Pro**.
+**Modulare Python-Suite (`Tkinter + Matplotlib + Pillow + NumPy + OpenPyXL + SQLite`)** mit **4 Desktop-Apps** in **8 Live-Sprachen** (`ES · EN · PT · FR · DE · IT · JA · ZH`) unter `main.py`: **5-Jahres-Masterbudget & Monte Carlo**, **Restaurant Budget Pro**, **CAUE/VAE-Komparator (Fisher / KGV)** und **Bar- & Endwert TVM Pro**.
 
 ---
 
@@ -30,10 +30,10 @@
 
 ```mermaid
 flowchart TB
-    L["Launcher 2x2<br/>main.py"] --> M1["1. 5-Jahres-Budget"]
-    L --> M2["2. Restaurant Pro"]
-    L --> M3["3. CAUE & VAE"]
-    L --> M4["4. Barwert & Endwert"]
+    L["Launcher 2x2 (8 Sprachen)<br/>main.py"] --> M1["1. 5-Jahres-Budget (8 Sprachen)"]
+    L --> M2["2. Restaurant Pro (8 Sprachen)"]
+    L --> M3["3. CAUE & VAE (8 Sprachen)"]
+    L --> M4["4. Barwert & Endwert (8 Sprachen)"]
 ```
 
 ---
